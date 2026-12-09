@@ -1,0 +1,156 @@
+---
+import { LCA_HOTSPOTS, LCA_LEED_METRICS, LCA_STAGES } from '../data/services';
+import { withBase } from '../utils/url';
+
+const stagesJson = JSON.stringify(LCA_STAGES);
+const initialStage = LCA_STAGES[0];
+---
+
+<div class="lca-widget">
+  <script type="application/json" data-lca-stages set:html={stagesJson}></script>
+
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+    <!-- Left 6 cols: Clean White Architectural Plate + Borderless Hotspot Bars -->
+    <div class="lg:col-span-6 space-y-7">
+      <div class="bg-pure p-6 sm:p-8 flex items-center justify-center">
+        <img
+          src={withBase('/images/svc-lca-axonometric.webp')}
+          alt="建筑全生命周期四层结构轴测隐含碳拆解图"
+          loading="lazy"
+          class="max-h-[340px] w-auto object-contain"
+        />
+      </div>
+
+      <div class="space-y-4">
+        <div class="flex items-baseline justify-between text-[13px] pb-2 border-b border-hairline">
+          <span class="font-medium text-ink">核心构件隐含碳热点占比（典型框架-核心筒案例）</span>
+          <span class="font-mono-tech text-[12px] text-moss">540 → 451 kg CO₂e/m²</span>
+        </div>
+        <div class="space-y-3">
+          {LCA_HOTSPOTS.map((item) => (
+            <div>
+              <div class="flex items-center justify-between text-[13px] mb-1.5">
+                <span class="text-ink-sec">{item.name}</span>
+                <span class="font-mono-tech text-ink">{item.share}%</span>
+              </div>
+              <div class="h-[3px] bg-hairline w-full overflow-hidden">
+                <div class="h-full" style={`width: ${item.share}%; background-color: ${item.color};`}></div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- Right 6 cols: Bare Underline EN 15978 Tabs + LEED 6-Category Bar Comparison -->
+    <div class="lg:col-span-6 space-y-8">
+      <!-- Bare Underline EN 15978 Stage Selector -->
+      <div>
+        <div class="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-ink-mute mb-3">
+          EN 15978 LIFE-CYCLE BOUNDARY · 点击切换评价阶段
+        </div>
+        <div class="flex flex-wrap gap-6 border-b border-hairline" role="tablist" aria-label="EN 15978 阶段选择">
+          {LCA_STAGES.map((st, idx) => (
+            <button
+              type="button"
+              data-lca-btn={st.id}
+              class:list={[
+                'pb-3 font-mono-tech text-[14px] transition-colors cursor-pointer -mb-[1px]',
+                idx === 0
+                  ? 'text-ink font-semibold border-b-2 border-moss'
+                  : 'text-ink-mute hover:text-ink border-b-2 border-transparent',
+              ]}
+            >
+              {st.code}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- Active Stage Editorial Readout -->
+      <div class="space-y-4">
+        <div class="flex items-baseline justify-between gap-4">
+          <h3 class="text-[20px] font-medium text-ink" data-lca-name>{initialStage.name}</h3>
+          <span class="font-mono-tech text-[12.5px] text-moss shrink-0" data-lca-share>
+            典型占比 {initialStage.share}
+          </span>
+        </div>
+        <p class="text-[14.5px] text-ink-sec leading-[1.8]" data-lca-desc>{initialStage.description}</p>
+        <ul class="space-y-2 pt-2 border-t border-hairline" data-lca-levers>
+          {initialStage.levers.map((lv) => (
+            <li class="flex items-start gap-3 text-[14px] text-ink-sec">
+              <span class="font-mono-tech text-champagne">—</span>
+              <span>{lv}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Minimalist LEED 6-Category Comparison Bars -->
+      <div class="pt-6 border-t border-hairline">
+        <div class="flex items-baseline justify-between gap-2 mb-5">
+          <div class="text-[14.5px] font-medium text-ink">LEED 六项环境影响类别减碳对比（优化 vs 基准）</div>
+          <span class="font-mono-tech text-[11.5px] text-moss">满足 ≥10% 门槛</span>
+        </div>
+        <div class="grid grid-cols-3 sm:grid-cols-6 gap-3 items-end">
+          {LCA_LEED_METRICS.map((m) => {
+            const optHeight = Math.round(100 + m.reduction);
+            return (
+              <div class="flex flex-col items-center">
+                <div class="font-mono-tech text-[11px] text-moss mb-2">{m.reduction}%</div>
+                <div class="w-full h-24 flex items-end justify-center gap-1.5 border-b border-hairline pb-1">
+                  <div class="w-2.5 bg-gold/65 h-full" title="基准方案 100%"></div>
+                  <div class="w-2.5 bg-moss" style={`height: ${optHeight}%;`} title={`低碳优化方案 ${optHeight}%`}></div>
+                </div>
+                <div class="font-mono-tech text-[11.5px] font-medium text-ink mt-2">{m.code}</div>
+                <div class="text-[10.5px] text-ink-mute text-center mt-0.5">{m.label.slice(0, 4)}</div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.lca-widget').forEach((root) => {
+    const raw = root.querySelector<HTMLScriptElement>('[data-lca-stages]')?.textContent;
+    if (!raw) return;
+    const stages = JSON.parse(raw);
+
+    const btns = root.querySelectorAll<HTMLButtonElement>('[data-lca-btn]');
+    const shareEl = root.querySelector<HTMLElement>('[data-lca-share]');
+    const nameEl = root.querySelector<HTMLElement>('[data-lca-name]');
+    const descEl = root.querySelector<HTMLElement>('[data-lca-desc]');
+    const leversEl = root.querySelector<HTMLElement>('[data-lca-levers]');
+
+    function selectStage(id: string) {
+      const st = stages.find((x: any) => x.id === id);
+      if (!st) return;
+
+      btns.forEach((b) => {
+        const active = b.dataset.lcaBtn === id;
+        b.className = active
+          ? 'pb-3 font-mono-tech text-[14px] transition-colors cursor-pointer -mb-[1px] text-ink font-semibold border-b-2 border-moss'
+          : 'pb-3 font-mono-tech text-[14px] transition-colors cursor-pointer -mb-[1px] text-ink-mute hover:text-ink border-b-2 border-transparent';
+      });
+
+      if (shareEl) shareEl.textContent = `典型占比 ${st.share}`;
+      if (nameEl) nameEl.textContent = st.name;
+      if (descEl) descEl.textContent = st.description;
+      if (leversEl) {
+        leversEl.innerHTML = st.levers
+          .map(
+            (lv: string) =>
+              `<li class="flex items-start gap-3 text-[14px] text-ink-sec"><span class="font-mono-tech text-champagne">—</span><span>${lv}</span></li>`
+          )
+          .join('');
+      }
+    }
+
+    btns.forEach((b) => {
+      b.addEventListener('click', () => selectStage(b.dataset.lcaBtn || 'a1-a3'));
+    });
+  });
+</script>

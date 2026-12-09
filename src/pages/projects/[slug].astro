@@ -1,0 +1,181 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { PROJECTS, type ProjectItem } from '../../data/projects';
+import { SITE } from '../../data/site';
+import { withBase } from '../../utils/url';
+
+export function getStaticPaths() {
+  const detailProjects = PROJECTS.filter((p) => p.hasDetailPage);
+  return detailProjects.map((project, index) => ({
+    params: { slug: project.slug },
+    props: {
+      project,
+      prevProject: detailProjects[(index - 1 + detailProjects.length) % detailProjects.length],
+      nextProject: detailProjects[(index + 1) % detailProjects.length],
+    },
+  }));
+}
+
+interface Props {
+  project: ProjectItem;
+  prevProject: ProjectItem;
+  nextProject: ProjectItem;
+}
+
+const { project, prevProject, nextProject } = Astro.props;
+---
+
+<BaseLayout
+  title={`${project.name}｜项目案例｜${SITE.brandShortZh}`}
+  description={`${project.name}（${project.city}）：${project.roleSummary}`}
+  currentPath="/projects"
+>
+  <article class="bg-canvas">
+    <!-- Minimalist Breadcrumb + Monumental Title -->
+    <section class="pt-14 pb-12 border-b border-hairline">
+      <div class="max-w-[1320px] mx-auto px-6 sm:px-10 lg:px-14">
+        <nav class="flex items-center gap-2.5 font-mono-tech text-[12px] text-ink-mute mb-8" aria-label="面包屑导航">
+          <a href={withBase('/')} class="hover:text-ink">HOME</a>
+          <span>/</span>
+          <a href={withBase('/projects')} class="hover:text-ink">PROJECTS</a>
+          <span>/</span>
+          <span class="text-ink">{project.name}</span>
+        </nav>
+
+        <div class="font-mono-tech text-[12px] tracking-[0.14em] text-moss uppercase mb-3">
+          {project.certifications.join('  ·  ')}
+        </div>
+
+        <h1 class="text-[32px] sm:text-[44px] lg:text-[52px] font-medium text-ink tracking-[-0.025em] leading-[1.18]">
+          {project.name}
+        </h1>
+        {project.enName && (
+          <div class="font-mono-tech text-[13px] text-ink-mute tracking-[0.08em] mt-2">{project.enName}</div>
+        )}
+
+        <!-- Unboxed 4-Column Hairline Spec Strip -->
+        <div class="mt-10 pt-8 border-t border-hairline grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0 lg:divide-x lg:divide-hairline">
+          <div class="lg:pr-8">
+            <div class="font-mono-tech text-[10.5px] uppercase tracking-[0.16em] text-ink-mute">LOCATION</div>
+            <div class="text-[15px] font-medium text-ink mt-1.5">{project.city}</div>
+          </div>
+          <div class="lg:px-8">
+            <div class="font-mono-tech text-[10.5px] uppercase tracking-[0.16em] text-ink-mute">SECTOR</div>
+            <div class="text-[15px] font-medium text-ink mt-1.5">{project.sector}</div>
+          </div>
+          <div class="lg:px-8">
+            <div class="font-mono-tech text-[10.5px] uppercase tracking-[0.16em] text-ink-mute">SCALE</div>
+            <div class="text-[15px] font-medium text-ink mt-1.5">{project.area || project.year || '代表项目'}</div>
+          </div>
+          <div class="lg:pl-8">
+            <div class="font-mono-tech text-[10.5px] uppercase tracking-[0.16em] text-ink-mute">DISCIPLINE</div>
+            <div class="text-[15px] font-medium text-moss mt-1.5">{project.serviceTag}</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Dossier Body -->
+    <section class="py-14 sm:py-20">
+      <div class="max-w-[1320px] mx-auto px-6 sm:px-10 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <!-- Left Photo & Metrics (5 cols) -->
+        <div class="lg:col-span-5 space-y-8">
+          {project.image && (
+            <button
+              type="button"
+              data-lightbox-src={withBase(project.image)}
+              data-lightbox-caption={`${project.name} · ${project.city}`}
+              class="group w-full text-left block cursor-zoom-in"
+            >
+              <div class="aspect-[4/3.4] overflow-hidden bg-sand">
+                <img
+                  src={withBase(project.image)}
+                  alt={project.imageAlt || project.name}
+                  class="w-full h-full object-cover gallery-img"
+                />
+              </div>
+              <div class="mt-3 flex items-center justify-between text-[12px] text-ink-mute">
+                <span>{project.imageAlt || project.name}</span>
+                <span class="font-mono-tech group-hover:text-moss">点击放大 ↗</span>
+              </div>
+            </button>
+          )}
+
+          {project.metrics && project.metrics.length > 0 && (
+            <div class="pt-6 border-t border-hairline">
+              <div class="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-ink-mute mb-3">
+                SPECIFICATIONS
+              </div>
+              <dl class="divide-y divide-hairline">
+                {project.metrics.map((m) => (
+                  <div class="py-3 flex items-baseline justify-between gap-4 text-[14px]">
+                    <dt class="text-ink-mute shrink-0">{m.label}</dt>
+                    <dd class="font-medium text-ink text-right">{m.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          )}
+        </div>
+
+        <!-- Right Engineering Narrative (7 cols) -->
+        <div class="lg:col-span-7 space-y-10">
+          <div>
+            <div class="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-ink-mute mb-3">01 — OVERVIEW</div>
+            <p class="text-[16px] text-ink leading-[1.9]">{project.overview || project.roleSummary}</p>
+          </div>
+
+          {project.scopeItems && project.scopeItems.length > 0 && (
+            <div class="pt-8 border-t border-hairline">
+              <div class="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-ink-mute mb-5">02 — SCOPE OF WORK</div>
+              <div class="divide-y divide-hairline border-y border-hairline">
+                {project.scopeItems.map((item, idx) => (
+                  <div class="py-5 flex items-baseline gap-5">
+                    <span class="font-mono-tech text-[13px] text-moss shrink-0">0{idx + 1}</span>
+                    <p class="text-[15px] text-ink-sec leading-[1.82]">{item}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {project.engineeringValue && (
+            <div class="pt-2">
+              <div class="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-moss mb-2.5">03 — OUTCOME</div>
+              <p class="text-[15px] text-ink-sec leading-[1.85]">{project.engineeringValue}</p>
+            </div>
+          )}
+
+          <div class="pt-6 flex flex-wrap items-center gap-8">
+            <a
+              href={withBase('/contact')}
+              class="inline-flex items-center gap-3 px-6 py-3 bg-ink text-white text-[14px] font-medium hover:bg-moss transition-colors"
+            >
+              <span>咨询同类项目方案</span>
+              <span>→</span>
+            </a>
+            <a href={withBase('/projects')} class="editorial-link text-[14px] text-ink-sec hover:text-ink">
+              <span>返回项目档案库</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Prev / Next Case Navigation -->
+    <section class="border-t border-hairline bg-pure">
+      <div class="max-w-[1320px] mx-auto px-6 sm:px-10 lg:px-14 grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-hairline">
+        <a href={withBase(`/projects/${prevProject.slug}`)} class="py-9 sm:pr-10 group block">
+          <div class="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-ink-mute mb-2">← PREVIOUS</div>
+          <div class="text-[18px] font-medium text-ink group-hover:text-moss transition-colors">{prevProject.name}</div>
+          <div class="text-[13px] text-ink-mute mt-1">{prevProject.city}</div>
+        </a>
+        <a href={withBase(`/projects/${nextProject.slug}`)} class="py-9 sm:pl-10 sm:text-right group block">
+          <div class="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-ink-mute mb-2">NEXT →</div>
+          <div class="text-[18px] font-medium text-ink group-hover:text-moss transition-colors">{nextProject.name}</div>
+          <div class="text-[13px] text-ink-mute mt-1">{nextProject.city}</div>
+        </a>
+      </div>
+    </section>
+  </article>
+</BaseLayout>

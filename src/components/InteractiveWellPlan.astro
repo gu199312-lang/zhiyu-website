@@ -1,0 +1,348 @@
+---
+import { WELL_DIMENSIONS, WELL_WORKFLOW_STEPS } from '../data/services';
+
+interface Props {
+  showTimeline?: boolean;
+}
+
+const { showTimeline = true } = Astro.props;
+const dimsJson = JSON.stringify(WELL_DIMENSIONS);
+const firstDim = WELL_DIMENSIONS[0];
+---
+
+<div class="well-plan-widget">
+  <script type="application/json" data-well-dims set:html={dimsJson}></script>
+
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+    <!-- Left 7 cols: Clean Architectural CAD Floor-Plan Plate -->
+    <div class="lg:col-span-7">
+      <div class="bg-pure p-5 sm:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-hairline-lt text-[12px] text-ink-mute">
+          <span class="font-mono-tech uppercase tracking-[0.14em]">SAMPLING PLAN · 典型办公楼层分区布点示意</span>
+          <button
+            type="button"
+            data-dim-btn="ALL"
+            class="font-mono-tech text-[11.5px] text-ink-mute hover:text-ink underline underline-offset-4 cursor-pointer"
+          >
+            显示全部 5 维测点
+          </button>
+        </div>
+
+        <svg
+          viewBox="0 0 680 326"
+          class="w-full h-auto select-none"
+          role="img"
+          aria-label="WELL 性能验证典型办公楼层分区布点平面示意图"
+        >
+          <defs>
+            <pattern id="core-hatch-a" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+              <line x1="0" y1="0" x2="0" y2="8" stroke="#DDD8CD" stroke-width="1" />
+            </pattern>
+          </defs>
+
+          <!-- Coordinate Grid Axes -->
+          <g font-family="SF Mono, Consolas, monospace" font-size="10.5" fill="#9A9488" font-weight="500">
+            <text x="42" y="18" text-anchor="middle">A</text>
+            <line x1="42" y1="24" x2="42" y2="34" stroke="#D4CFC4" stroke-width="1" />
+            <text x="256" y="18" text-anchor="middle">B</text>
+            <line x1="256" y1="24" x2="256" y2="34" stroke="#D4CFC4" stroke-width="1" />
+            <text x="372" y="18" text-anchor="middle">C</text>
+            <line x1="372" y1="24" x2="372" y2="34" stroke="#D4CFC4" stroke-width="1" />
+            <text x="654" y="18" text-anchor="middle">D</text>
+            <line x1="654" y1="24" x2="654" y2="34" stroke="#D4CFC4" stroke-width="1" />
+
+            <text x="14" y="42" text-anchor="middle">1</text>
+            <line x1="24" y1="38" x2="35" y2="38" stroke="#D4CFC4" stroke-width="1" />
+            <text x="14" y="218" text-anchor="middle">2</text>
+            <line x1="24" y1="214" x2="35" y2="214" stroke="#D4CFC4" stroke-width="1" />
+            <text x="14" y="302" text-anchor="middle">3</text>
+            <line x1="24" y1="298" x2="35" y2="298" stroke="#D4CFC4" stroke-width="1" />
+          </g>
+
+          <!-- Room Zones -->
+          <rect x="42" y="38" width="330" height="176" fill="#FFFFFF" />
+          <rect x="42" y="214" width="214" height="84" fill="#FAF9F5" />
+          <rect x="256" y="214" width="116" height="84" fill="#F2F0EA" />
+          <rect x="256" y="214" width="116" height="84" fill="url(#core-hatch-a)" />
+          <rect x="372" y="38" width="282" height="136" fill="#F5F7F4" />
+          <rect x="372" y="174" width="282" height="124" fill="#F9F6EE" />
+
+          <!-- Minimalist CAD Furniture -->
+          <g fill="#F6F4EE" stroke="#DFDBD1" stroke-width="1">
+            <rect x="64" y="80" width="122" height="24" />
+            <line x1="105" y1="80" x2="105" y2="104" />
+            <line x1="146" y1="80" x2="146" y2="104" />
+            <rect x="212" y="80" width="122" height="24" />
+            <line x1="253" y1="80" x2="253" y2="104" />
+            <line x1="294" y1="80" x2="294" y2="104" />
+
+            <rect x="64" y="142" width="122" height="24" />
+            <line x1="105" y1="142" x2="105" y2="166" />
+            <line x1="146" y1="142" x2="146" y2="166" />
+            <rect x="212" y="142" width="122" height="24" />
+            <line x1="253" y1="142" x2="253" y2="166" />
+            <line x1="294" y1="142" x2="294" y2="166" />
+          </g>
+
+          <rect x="424" y="80" width="182" height="62" rx="10" fill="#FFFFFF" stroke="#CAD4CB" stroke-width="1.4" />
+          <rect x="628" y="190" width="20" height="102" fill="#EFEBE2" stroke="#DFDBD1" stroke-width="1" />
+          <rect x="404" y="274" width="224" height="18" fill="#EFEBE2" stroke="#DFDBD1" stroke-width="1" />
+          <rect x="66" y="254" width="90" height="18" rx="4" fill="#EFEBE2" stroke="#DFDBD1" stroke-width="1" />
+
+          <!-- Curtain-wall glazing perimeter -->
+          <rect x="42" y="34" width="612" height="6" fill="#BACDBA" />
+          <rect x="38" y="38" width="6" height="260" fill="#BACDBA" />
+          <g stroke="#4E6852" stroke-width="1.3">
+            <line x1="88" y1="34" x2="88" y2="40" />
+            <line x1="146" y1="34" x2="146" y2="40" />
+            <line x1="204" y1="34" x2="204" y2="40" />
+            <line x1="262" y1="34" x2="262" y2="40" />
+            <line x1="320" y1="34" x2="320" y2="40" />
+            <line x1="430" y1="34" x2="430" y2="40" />
+            <line x1="490" y1="34" x2="490" y2="40" />
+            <line x1="550" y1="34" x2="550" y2="40" />
+            <line x1="610" y1="34" x2="610" y2="40" />
+          </g>
+
+          <!-- Partition walls -->
+          <rect x="42" y="38" width="612" height="260" fill="none" stroke="#5A6B5C" stroke-width="2" />
+          <line x1="372" y1="38" x2="372" y2="298" stroke="#5A6B5C" stroke-width="2" />
+          <line x1="377" y1="38" x2="377" y2="174" stroke="#96AA98" stroke-width="1.3" />
+          <line x1="42" y1="214" x2="372" y2="214" stroke="#5A6B5C" stroke-width="2" />
+          <line x1="256" y1="214" x2="256" y2="298" stroke="#5A6B5C" stroke-width="2" />
+          <line x1="372" y1="174" x2="654" y2="174" stroke="#5A6B5C" stroke-width="2" />
+
+          <!-- CAD Door swings -->
+          <rect x="370" y="140" width="9" height="22" fill="#F5F7F4" />
+          <line x1="377" y1="140" x2="399" y2="140" stroke="#7E9180" stroke-width="1.2" />
+          <path d="M 399 140 A 22 22 0 0 1 377 162" fill="none" stroke="#9AAA9C" stroke-width="1.1" />
+
+          <rect x="370" y="190" width="4" height="22" fill="#F9F6EE" />
+          <line x1="372" y1="212" x2="394" y2="212" stroke="#9A8E7D" stroke-width="1.2" />
+          <path d="M 372 190 A 22 22 0 0 1 394 212" fill="none" stroke="#B4A896" stroke-width="1.1" />
+
+          <rect x="218" y="212" width="22" height="4" fill="#FAF9F5" />
+          <line x1="218" y1="214" x2="218" y2="236" stroke="#9A8E7D" stroke-width="1.2" />
+          <path d="M 240 214 A 22 22 0 0 1 218 236" fill="none" stroke="#B4A896" stroke-width="1.1" />
+
+          <!-- Room Labels -->
+          <g font-family="Noto Sans SC, Microsoft YaHei, sans-serif">
+            <text x="56" y="61" font-size="12" font-weight="600" fill="#4E574F">开放办公区</text>
+            <text x="128" y="61" font-size="10.5" fill="#7B9076">幕墙采光带</text>
+            <text x="390" y="61" font-size="12" font-weight="600" fill="#4E6852">多功能会议室</text>
+            <text x="390" y="196" font-size="12" font-weight="600" fill="#8A6C46">茶水间 · 饮水末端（POU）</text>
+            <text x="56" y="236" font-size="12" font-weight="600" fill="#4E574F">大堂接待区</text>
+            <rect x="268" y="246" width="92" height="20" fill="#F7F5F0" />
+            <text x="314" y="260" text-anchor="middle" font-size="10.5" font-weight="500" fill="#525753">核心筒 / 新风井</text>
+          </g>
+
+          <!-- Interactive Sampling Pins -->
+          <g font-family="SF Mono, Consolas, monospace" font-size="12" font-weight="700" text-anchor="middle">
+            <g class="svg-pin is-active" data-pin-dim="A" tabindex="0" role="button" aria-label="空气采样点 A1">
+              <circle cx="136" cy="112" r="15" fill="#FFFFFF" stroke="#E2DFD8" stroke-width="1" />
+              <circle cx="136" cy="112" r="12.5" fill="#4E6852" />
+              <text x="136" y="116" fill="#FFFFFF">A</text>
+            </g>
+            <g class="svg-pin is-active" data-pin-dim="A" tabindex="0" role="button" aria-label="空气采样点 A2">
+              <circle cx="192" cy="262" r="15" fill="#FFFFFF" stroke="#E2DFD8" stroke-width="1" />
+              <circle cx="192" cy="262" r="12.5" fill="#4E6852" />
+              <text x="192" y="266" fill="#FFFFFF">A</text>
+            </g>
+
+            <g class="svg-pin is-dimmed" data-pin-dim="L" tabindex="0" role="button" aria-label="照明测点 L1">
+              <circle cx="246" cy="88" r="15" fill="#FFFFFF" stroke="#E2DFD8" stroke-width="1" />
+              <circle cx="246" cy="88" r="12.5" fill="#A98C64" />
+              <text x="246" y="92" fill="#FFFFFF">L</text>
+            </g>
+            <g class="svg-pin is-dimmed" data-pin-dim="L" tabindex="0" role="button" aria-label="照明测点 L2">
+              <circle cx="278" cy="158" r="15" fill="#FFFFFF" stroke="#E2DFD8" stroke-width="1" />
+              <circle cx="278" cy="158" r="12.5" fill="#A98C64" />
+              <text x="278" y="162" fill="#FFFFFF">L</text>
+            </g>
+
+            <g class="svg-pin is-dimmed" data-pin-dim="S" tabindex="0" role="button" aria-label="声学测点 S1">
+              <circle cx="338" cy="108" r="15" fill="#FFFFFF" stroke="#E2DFD8" stroke-width="1" />
+              <circle cx="338" cy="108" r="12.5" fill="#7B9076" />
+              <text x="338" y="112" fill="#FFFFFF">S</text>
+            </g>
+            <g class="svg-pin is-dimmed" data-pin-dim="S" tabindex="0" role="button" aria-label="声学测点 S2">
+              <circle cx="566" cy="112" r="15" fill="#FFFFFF" stroke="#E2DFD8" stroke-width="1" />
+              <circle cx="566" cy="112" r="12.5" fill="#7B9076" />
+              <text x="566" y="116" fill="#FFFFFF">S</text>
+            </g>
+
+            <g class="svg-pin is-dimmed" data-pin-dim="T" tabindex="0" role="button" aria-label="热舒适测点 T1">
+              <circle cx="98" cy="166" r="15" fill="#FFFFFF" stroke="#E2DFD8" stroke-width="1" />
+              <circle cx="98" cy="166" r="12.5" fill="#967858" />
+              <text x="98" y="170" fill="#FFFFFF">T</text>
+            </g>
+            <g class="svg-pin is-dimmed" data-pin-dim="T" tabindex="0" role="button" aria-label="热舒适测点 T2">
+              <circle cx="468" cy="112" r="15" fill="#FFFFFF" stroke="#E2DFD8" stroke-width="1" />
+              <circle cx="468" cy="112" r="12.5" fill="#967858" />
+              <text x="468" y="116" fill="#FFFFFF">T</text>
+            </g>
+
+            <g class="svg-pin is-dimmed" data-pin-dim="W" tabindex="0" role="button" aria-label="饮水测点 W1">
+              <circle cx="472" cy="238" r="15" fill="#FFFFFF" stroke="#E2DFD8" stroke-width="1" />
+              <circle cx="472" cy="238" r="12.5" fill="#4E7A86" />
+              <text x="472" y="242" fill="#FFFFFF">W</text>
+            </g>
+            <g class="svg-pin is-dimmed" data-pin-dim="W" tabindex="0" role="button" aria-label="饮水测点 W2">
+              <circle cx="568" cy="238" r="15" fill="#FFFFFF" stroke="#E2DFD8" stroke-width="1" />
+              <circle cx="568" cy="238" r="12.5" fill="#4E7A86" />
+              <text x="568" y="242" fill="#FFFFFF">W</text>
+            </g>
+          </g>
+        </svg>
+
+        <div class="mt-4 pt-3.5 border-t border-hairline-lt flex flex-wrap items-center justify-between gap-2 text-[12px] text-ink-mute">
+          <span>点击平面图任意测点或右侧五维列表即可切换</span>
+          <span class="font-mono-tech">IWBI PV Guidebook · ISO/IEC 17025</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right 5 cols: Bare Hairline 5-Dimension Index + Clean Specification Readout -->
+    <div class="lg:col-span-5 flex flex-col justify-between gap-7">
+      <!-- Borderless 5-Row Architectural Index -->
+      <div class="border-t border-hairline" role="tablist" aria-label="WELL 五维测点切换">
+        {WELL_DIMENSIONS.map((dim, idx) => (
+          <button
+            type="button"
+            data-dim-btn={dim.code}
+            class:list={[
+              'w-full py-3.5 px-2 border-b border-hairline flex items-center justify-between text-left transition-colors cursor-pointer',
+              idx === 0 ? 'text-ink bg-pure/70' : 'text-ink-sec hover:text-ink',
+            ]}
+          >
+            <span class="flex items-center gap-4">
+              <span
+                class="font-mono-tech text-[17px] font-semibold w-5 text-center"
+                style={`color: ${dim.color};`}
+              >
+                {dim.code}
+              </span>
+              <span class="h-4 w-[1px] bg-hairline"></span>
+              <span class:list={['text-[16px]', idx === 0 ? 'font-medium text-ink' : '']}>{dim.name}</span>
+              <span class="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-ink-mute">{dim.enName}</span>
+            </span>
+            <span class="font-mono-tech text-[13px] text-ink-mute" data-dim-arrow>
+              {idx === 0 ? '●' : '→'}
+            </span>
+          </button>
+        ))}
+      </div>
+
+      <!-- Open Unboxed Live Readout -->
+      <div class="space-y-4">
+        <div class="flex items-baseline justify-between gap-3">
+          <h3 class="text-[20px] font-medium text-ink" data-well-name>{firstDim.name}</h3>
+          <span class="font-mono-tech text-[11.5px] text-moss" data-well-standard>{firstDim.standard}</span>
+        </div>
+
+        <p class="text-[13.5px] text-ink-mute">
+          典型布点区位：<span class="text-ink" data-well-zone>{firstDim.zoneHint}</span>
+        </p>
+
+        <div class="text-[14px] text-ink leading-relaxed" data-well-params>
+          {firstDim.parameters.join(' · ')}
+        </div>
+
+        <p class="text-[14px] text-ink-sec leading-[1.8]" data-well-method>{firstDim.method}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Optional Minimal Hairline Milestone Strip -->
+  {showTimeline && (
+    <div class="mt-12 pt-8 border-t border-hairline">
+      <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-6">
+        <span class="font-mono-tech text-[11.5px] uppercase tracking-[0.16em] text-ink-mute">
+          STANDARD SCHEDULE · 标准执行周期与节点
+        </span>
+        <span class="text-[13px] text-ink-mute">建议正式 PV 前 2–4 周启动 Pre-PV 预检测排查</span>
+      </div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+        {WELL_WORKFLOW_STEPS.map((st, idx) => (
+          <div class="border-t border-hairline pt-4">
+            <div class:list={['font-mono-tech text-[18px] font-light tracking-tight', idx % 2 === 0 ? 'text-moss' : 'text-champagne']}>
+              {st.timing}
+            </div>
+            <div class="text-[14.5px] font-medium text-ink mt-1">{st.shortTiming}</div>
+            <p class="text-[12.5px] text-ink-mute mt-1 leading-relaxed">{st.title}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  )}
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.well-plan-widget').forEach((root) => {
+    const raw = root.querySelector<HTMLScriptElement>('[data-well-dims]')?.textContent;
+    if (!raw) return;
+    const dims = JSON.parse(raw);
+
+    const btns = root.querySelectorAll<HTMLButtonElement>('[data-dim-btn]');
+    const pins = root.querySelectorAll<SVGGElement>('[data-pin-dim]');
+
+    const nameEl = root.querySelector<HTMLElement>('[data-well-name]');
+    const zoneEl = root.querySelector<HTMLElement>('[data-well-zone]');
+    const paramsEl = root.querySelector<HTMLElement>('[data-well-params]');
+    const methodEl = root.querySelector<HTMLElement>('[data-well-method]');
+    const stdEl = root.querySelector<HTMLElement>('[data-well-standard]');
+
+    function selectCode(code: string) {
+      btns.forEach((b) => {
+        if (b.dataset.dimBtn === 'ALL') return;
+        const active = b.dataset.dimBtn === code;
+        b.className = active
+          ? 'w-full py-3.5 px-2 border-b border-hairline flex items-center justify-between text-left transition-colors cursor-pointer text-ink bg-pure/70'
+          : 'w-full py-3.5 px-2 border-b border-hairline flex items-center justify-between text-left transition-colors cursor-pointer text-ink-sec hover:text-ink';
+        const arrow = b.querySelector<HTMLElement>('[data-dim-arrow]');
+        if (arrow) arrow.textContent = active ? '●' : '→';
+      });
+
+      pins.forEach((p) => {
+        const match = code === 'ALL' || p.dataset.pinDim === code;
+        p.classList.toggle('is-active', match);
+        p.classList.toggle('is-dimmed', !match);
+      });
+
+      if (code === 'ALL') {
+        if (nameEl) nameEl.textContent = 'WELL 五维全景布点总览';
+        if (zoneEl) zoneEl.textContent = '开放办公区、会议室、茶水间饮水末端及大堂全覆盖分区抽样';
+        if (paramsEl) paramsEl.textContent = dims.map((d: any) => `${d.code} ${d.name}`).join(' · ');
+        if (methodEl) {
+          methodEl.textContent =
+            '由 IWBI 认证 WELL PTA 工程师携计量溯源直读仪器与采样泵驻场执行，水样与空气吸附管按 CoC 监管链冷链送交 ISO/IEC 17025 认可实验室，一站递交 IWBI 评审。';
+        }
+        if (stdEl) stdEl.textContent = 'IWBI PV Guidebook · WELL v2 / Core';
+        return;
+      }
+
+      const d = dims.find((x: any) => x.code === code);
+      if (!d) return;
+      if (nameEl) nameEl.textContent = d.name;
+      if (zoneEl) zoneEl.textContent = d.zoneHint;
+      if (paramsEl) paramsEl.textContent = d.parameters.join(' · ');
+      if (methodEl) methodEl.textContent = d.method;
+      if (stdEl) stdEl.textContent = d.standard;
+    }
+
+    btns.forEach((b) => {
+      b.addEventListener('click', () => selectCode(b.dataset.dimBtn || 'A'));
+    });
+
+    pins.forEach((p) => {
+      const code = p.dataset.pinDim || 'A';
+      p.addEventListener('click', () => selectCode(code));
+      p.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          selectCode(code);
+        }
+      });
+    });
+  });
+</script>

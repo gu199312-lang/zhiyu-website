@@ -1,0 +1,68 @@
+<!-- Accessible Lightbox Modal for Official Certificates & High-Res Engineering Plates -->
+<div
+  id="zhiyu-lightbox"
+  class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/82 backdrop-blur-xs p-4 sm:p-8"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="lightbox-caption"
+>
+  <div class="relative max-w-5xl w-full bg-white border border-hairline shadow-2xl overflow-hidden">
+    <div class="h-[3px] w-full w2-grad-bar"></div>
+    <div class="flex items-center justify-between px-5 py-3 border-b border-hairline bg-sand-lt">
+      <div id="lightbox-caption" class="text-[14px] font-semibold text-ink"></div>
+      <button
+        type="button"
+        id="lightbox-close"
+        class="inline-flex items-center gap-1.5 px-3 py-1 text-[13px] font-medium text-ink-sec hover:text-ink border border-hairline bg-white hover:bg-sand transition-colors cursor-pointer"
+      >
+        <span>关闭</span>
+        <span class="font-mono-tech text-[11px]">ESC</span>
+      </button>
+    </div>
+    <div class="bg-white p-4 sm:p-6 flex items-center justify-center max-h-[78vh] overflow-auto">
+      <img id="lightbox-img" src="" alt="" class="max-h-[70vh] w-auto object-contain border border-hairline-lt" />
+    </div>
+  </div>
+</div>
+
+<script>
+  const modal = document.getElementById('zhiyu-lightbox');
+  const modalImg = document.getElementById('lightbox-img') as HTMLImageElement | null;
+  const modalCap = document.getElementById('lightbox-caption');
+  const closeBtn = document.getElementById('lightbox-close');
+
+  function openLightbox(src: string, caption: string) {
+    if (!modal || !modalImg || !modalCap) return;
+    modalImg.src = src;
+    modalImg.alt = caption;
+    modalCap.textContent = caption;
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    if (!modal) return;
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    document.body.style.overflow = '';
+  }
+
+  document.addEventListener('click', (e) => {
+    const target = (e.target as HTMLElement | null)?.closest<HTMLElement>('[data-lightbox-src]');
+    if (target) {
+      e.preventDefault();
+      const src = target.getAttribute('data-lightbox-src') || '';
+      const cap = target.getAttribute('data-lightbox-caption') || '';
+      if (src) openLightbox(src, cap);
+    }
+  });
+
+  closeBtn?.addEventListener('click', closeLightbox);
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) closeLightbox();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeLightbox();
+  });
+</script>

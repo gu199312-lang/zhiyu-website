@@ -1,0 +1,202 @@
+---
+import { LIFECYCLE_TRACKS } from '../data/services';
+import { withBase } from '../utils/url';
+
+interface Props {
+  instanceId?: string;
+}
+
+const { instanceId = 'lifecycle-main' } = Astro.props;
+const initialTrack = LIFECYCLE_TRACKS.newBuild;
+const initialStage = initialTrack.stages[0];
+
+const serializedData = JSON.stringify({
+  base: withBase('/services#'),
+  tracks: LIFECYCLE_TRACKS,
+});
+---
+
+<div class="lifecycle-widget" data-lifecycle-id={instanceId}>
+  <script type="application/json" data-lifecycle-payload set:html={serializedData}></script>
+
+  <!-- Minimal Underline Track Switcher -->
+  <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-hairline">
+    <div class="flex flex-wrap gap-6 sm:gap-10" role="tablist" aria-label="项目类型切换">
+      <button
+        type="button"
+        role="tab"
+        aria-selected="true"
+        data-track-btn="newBuild"
+        class="pb-2 text-[15px] font-medium text-ink border-b-2 border-moss transition-colors cursor-pointer"
+      >
+        新建开发（BD+C / 住宅）
+      </button>
+      <button
+        type="button"
+        role="tab"
+        aria-selected="false"
+        data-track-btn="existingTenant"
+        class="pb-2 text-[15px] text-ink-mute hover:text-ink border-b-2 border-transparent transition-colors cursor-pointer"
+      >
+        既有建筑与租户（ID+C / O+M）
+      </button>
+    </div>
+    <p class="text-[13.5px] text-ink-mute" data-track-subtitle>{initialTrack.subtitle}</p>
+  </div>
+
+  <!-- 5-Stage Bare Architectural Index Tabs -->
+  <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 border-b border-hairline" data-stage-buttons>
+    {initialTrack.stages.map((stage, idx) => (
+      <button
+        type="button"
+        data-stage-idx={idx}
+        class:list={[
+          'text-left py-5 pr-4 transition-colors cursor-pointer border-b-2 -mb-[1px]',
+          idx === 0 ? 'border-ink text-ink' : 'border-transparent text-ink-mute hover:text-ink',
+        ]}
+      >
+        <div class="font-mono-tech text-[11.5px] tracking-[0.14em] mb-1.5" data-stage-num>
+          STAGE {stage.step}
+        </div>
+        <div class="text-[15px] font-medium leading-snug" data-stage-name>{stage.name}</div>
+      </button>
+    ))}
+  </div>
+
+  <!-- Open Unboxed Two-Column Readout -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 pt-8 sm:pt-10">
+    <div class="lg:col-span-7 space-y-5">
+      <div class="flex items-baseline gap-4">
+        <span class="font-mono-tech text-[34px] font-light text-moss leading-none" data-detail-step>
+          {initialStage.step}
+        </span>
+        <h3 class="text-[22px] font-medium text-ink" data-detail-title>{initialStage.name}</h3>
+      </div>
+      <p class="text-[15.5px] text-ink-sec leading-[1.8]" data-detail-focus>{initialStage.focus}</p>
+
+      <ul class="space-y-3 pt-2" data-detail-actions>
+        {initialStage.actions.map((act) => (
+          <li class="flex items-start gap-3 text-[14.5px] text-ink-sec leading-relaxed">
+            <span class="font-mono-tech text-moss">—</span>
+            <span>{act}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="lg:col-span-5 lg:border-l lg:border-hairline lg:pl-10 flex flex-col justify-between gap-6">
+      <div class="space-y-6">
+        <div>
+          <div class="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-ink-mute mb-3">
+            KEY DELIVERABLES · 核心交付件
+          </div>
+          <ul class="divide-y divide-hairline border-y border-hairline" data-detail-deliverables>
+            {initialStage.deliverables.map((del) => (
+              <li class="py-3 text-[14.5px] text-ink">{del}</li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <div class="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-ink-mute mb-2">STANDARDS</div>
+          <div class="font-mono-tech text-[12.5px] text-ink-sec leading-relaxed" data-detail-standards>
+            {initialStage.standards.join('  ·  ')}
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-3">
+        <a
+          href={withBase(`/services#${initialStage.linkedServiceId}`)}
+          data-detail-link
+          class="editorial-link text-[14.5px] font-medium text-moss hover:text-ink"
+        >
+          <span data-detail-link-text>查看「{initialStage.linkedServiceName}」详解</span>
+          <span>→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.lifecycle-widget').forEach((root) => {
+    const payloadEl = root.querySelector<HTMLScriptElement>('[data-lifecycle-payload]');
+    if (!payloadEl?.textContent) return;
+    const { base, tracks } = JSON.parse(payloadEl.textContent);
+
+    let currentTrackKey: 'newBuild' | 'existingTenant' = 'newBuild';
+    let currentStageIdx = 0;
+
+    const trackBtns = root.querySelectorAll<HTMLButtonElement>('[data-track-btn]');
+    const stageBtns = root.querySelectorAll<HTMLButtonElement>('[data-stage-idx]');
+    const subtitleEl = root.querySelector<HTMLElement>('[data-track-subtitle]');
+    const stepEl = root.querySelector<HTMLElement>('[data-detail-step]');
+    const titleEl = root.querySelector<HTMLElement>('[data-detail-title]');
+    const focusEl = root.querySelector<HTMLElement>('[data-detail-focus]');
+    const actionsEl = root.querySelector<HTMLElement>('[data-detail-actions]');
+    const deliverablesEl = root.querySelector<HTMLElement>('[data-detail-deliverables]');
+    const standardsEl = root.querySelector<HTMLElement>('[data-detail-standards]');
+    const linkEl = root.querySelector<HTMLAnchorElement>('[data-detail-link]');
+    const linkTextEl = root.querySelector<HTMLElement>('[data-detail-link-text]');
+
+    function render() {
+      const track = tracks[currentTrackKey];
+      const stage = track.stages[currentStageIdx];
+
+      if (subtitleEl) subtitleEl.textContent = track.subtitle;
+
+      trackBtns.forEach((btn) => {
+        const active = btn.dataset.trackBtn === currentTrackKey;
+        btn.setAttribute('aria-selected', String(active));
+        btn.className = active
+          ? 'pb-2 text-[15px] font-medium text-ink border-b-2 border-moss transition-colors cursor-pointer'
+          : 'pb-2 text-[15px] text-ink-mute hover:text-ink border-b-2 border-transparent transition-colors cursor-pointer';
+      });
+
+      stageBtns.forEach((btn, idx) => {
+        const s = track.stages[idx];
+        const active = idx === currentStageIdx;
+        btn.className = active
+          ? 'text-left py-5 pr-4 transition-colors cursor-pointer border-b-2 -mb-[1px] border-ink text-ink'
+          : 'text-left py-5 pr-4 transition-colors cursor-pointer border-b-2 -mb-[1px] border-transparent text-ink-mute hover:text-ink';
+        const name = btn.querySelector<HTMLElement>('[data-stage-name]');
+        if (name) name.textContent = s.name;
+      });
+
+      if (stepEl) stepEl.textContent = stage.step;
+      if (titleEl) titleEl.textContent = stage.name;
+      if (focusEl) focusEl.textContent = stage.focus;
+      if (actionsEl) {
+        actionsEl.innerHTML = stage.actions
+          .map(
+            (a: string) =>
+              `<li class="flex items-start gap-3 text-[14.5px] text-ink-sec leading-relaxed"><span class="font-mono-tech text-moss">—</span><span>${a}</span></li>`
+          )
+          .join('');
+      }
+      if (deliverablesEl) {
+        deliverablesEl.innerHTML = stage.deliverables
+          .map((d: string) => `<li class="py-3 text-[14.5px] text-ink">${d}</li>`)
+          .join('');
+      }
+      if (standardsEl) standardsEl.textContent = stage.standards.join('  ·  ');
+      if (linkEl) linkEl.href = `${base}${stage.linkedServiceId}`;
+      if (linkTextEl) linkTextEl.textContent = `查看「${stage.linkedServiceName}」详解`;
+    }
+
+    trackBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentTrackKey = (btn.dataset.trackBtn as 'newBuild' | 'existingTenant') || 'newBuild';
+        render();
+      });
+    });
+
+    stageBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentStageIdx = Number(btn.dataset.stageIdx || 0);
+        render();
+      });
+    });
+  });
+</script>

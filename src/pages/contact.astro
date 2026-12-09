@@ -1,0 +1,291 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import { COOPERATION_MODES, KICKOFF_STEPS, SITE } from '../data/site';
+
+const serviceOptions = [
+  '绿色建筑全过程咨询（LEED / WELL / 绿建）',
+  'WELL 官方性能验证（PV）与预检测（Pre-PV）',
+  '建筑声学检测与隔声诊断',
+  '建筑材料检测、工厂尽调与采购规范',
+  '机电与外围护调试（Cx/BECx）及气密红外诊断',
+  '建筑全生命周期评价（LCA）与低碳比选',
+  '室内空气质量（IAQ）7×24 实时监测',
+];
+
+const hasContact = Boolean(
+  SITE.contact.email || SITE.contact.phone || SITE.contact.shanghaiAddress || SITE.contact.hkAddress
+);
+---
+
+<BaseLayout
+  title={`合作模式与项目对接｜${SITE.brandShortZh}`}
+  description="了解智禹全周期打包与专项切入合作模式，在线梳理项目业态、面积与技术服务需求并一键生成标准项目对接摘要。"
+  currentPath="/contact"
+>
+  <section class="pt-16 pb-24 bg-canvas">
+    <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
+      <SectionHeader
+        as="h1"
+        indexLabel="04 — CONTACT"
+        title="合作模式与项目启程"
+        subtitle="支持新建开发全周期打包，也支持针对在建或在用项目独立切入 WELL 官方性能验证、建筑声学、外围护红外气密诊断或建筑 LCA 专项服务。"
+      />
+
+      <!-- 4 Borderless Cooperation Columns -->
+      <div class="py-12 border-b border-hairline grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-0 lg:divide-x lg:divide-hairline">
+        {COOPERATION_MODES.map((mode, idx) => (
+          <div class:list={[idx > 0 ? 'lg:pl-8' : '', idx < 3 ? 'lg:pr-8' : '']}>
+            <div class="font-mono-tech text-[11.5px] text-ink-mute mb-3">{mode.code} · {mode.tag}</div>
+            <h2 class="text-[17.5px] font-medium text-ink leading-snug mb-2.5">{mode.title}</h2>
+            <p class="text-[13.5px] text-ink-sec leading-[1.8]">{mode.description}</p>
+          </div>
+        ))}
+      </div>
+
+      <!-- Main Split: Left Clean Brief Builder + Right Official Info & Kickoff -->
+      <div class="pt-14 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <!-- Left 7 cols: Project Scope Brief Builder -->
+        <div class="lg:col-span-7">
+          <div class="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-ink-mute mb-2">
+            PROJECT BRIEF BUILDER
+          </div>
+          <h2 class="text-[24px] font-medium text-ink mb-2">项目需求快速梳理</h2>
+          <p class="text-[14.5px] text-ink-sec leading-relaxed mb-8">
+            填写项目基本信息并勾选拟咨询专项，即可生成标准结构化需求摘要并一键复制，便于后续与技术团队高效对接。
+          </p>
+
+          <form id="brief-form" class="space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div>
+                <label for="bf-type" class="block font-mono-tech text-[11px] uppercase tracking-[0.14em] text-ink-mute mb-2">
+                  项目类型
+                </label>
+                <select id="bf-type" class="w-full pb-2.5 bg-transparent border-b border-hairline text-[14.5px] text-ink focus:outline-none focus:border-ink">
+                  <option value="新建甲级写字楼 / 商办综合体">新建甲级写字楼 / 商办综合体</option>
+                  <option value="企业总部 / 租户办公装潢">企业总部 / 租户办公装潢</option>
+                  <option value="既有商业 / 写字楼升级或诊断">既有商业 / 写字楼升级或诊断</option>
+                  <option value="工业厂房 / 研发制造基地">工业厂房 / 研发制造基地</option>
+                  <option value="高端健康住宅 / 多户社区">高端健康住宅 / 多户社区</option>
+                  <option value="国际学校 / 医疗生命科学空间">国际学校 / 医疗生命科学空间</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="bf-city" class="block font-mono-tech text-[11px] uppercase tracking-[0.14em] text-ink-mute mb-2">
+                  所在城市 / 区域
+                </label>
+                <input
+                  id="bf-city"
+                  type="text"
+                  placeholder="如：上海 / 香港 / 曼谷"
+                  class="w-full pb-2.5 bg-transparent border-b border-hairline text-[14.5px] text-ink placeholder:text-ink-mute/70 focus:outline-none focus:border-ink"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div>
+                <label for="bf-area" class="block font-mono-tech text-[11px] uppercase tracking-[0.14em] text-ink-mute mb-2">
+                  大致建筑面积（m²）
+                </label>
+                <input
+                  id="bf-area"
+                  type="text"
+                  placeholder="如：3,000 m² 或 50,000 m²"
+                  class="w-full pb-2.5 bg-transparent border-b border-hairline text-[14.5px] text-ink placeholder:text-ink-mute/70 focus:outline-none focus:border-ink"
+                />
+              </div>
+              <div>
+                <label for="bf-timeline" class="block font-mono-tech text-[11px] uppercase tracking-[0.14em] text-ink-mute mb-2">
+                  预计交付或检测窗口
+                </label>
+                <input
+                  id="bf-timeline"
+                  type="text"
+                  placeholder="如：2027 Q2 竣工 / 下月启动 Pre-PV"
+                  class="w-full pb-2.5 bg-transparent border-b border-hairline text-[14.5px] text-ink placeholder:text-ink-mute/70 focus:outline-none focus:border-ink"
+                />
+              </div>
+            </div>
+
+            <div class="pt-2">
+              <div class="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-ink-mute mb-3">
+                拟对接技术专项（可多选）
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5">
+                {serviceOptions.map((opt, idx) => (
+                  <label class="flex items-start gap-2.5 py-2 border-b border-hairline-lt cursor-pointer text-[13.5px] text-ink-sec hover:text-ink">
+                    <input type="checkbox" name="services" value={opt} checked={idx === 1} class="mt-0.5 accent-moss" />
+                    <span>{opt}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <label for="bf-notes" class="block font-mono-tech text-[11px] uppercase tracking-[0.14em] text-ink-mute mb-2">
+                补充说明（可选）
+              </label>
+              <textarea
+                id="bf-notes"
+                rows="3"
+                placeholder="如：目标认证等级（WELL 金级 / LEED 铂金等）、现场特殊工况或重点关注问题"
+                class="w-full py-2.5 bg-transparent border-b border-hairline text-[14.5px] text-ink placeholder:text-ink-mute/70 focus:outline-none focus:border-ink"
+              ></textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <button
+                type="submit"
+                class="px-7 py-3.5 bg-ink text-white text-[14px] font-medium tracking-[0.04em] hover:bg-moss transition-colors cursor-pointer"
+              >
+                生成结构化需求摘要
+              </button>
+              <button
+                type="button"
+                id="copy-brief-btn"
+                class="hidden px-5 py-3.5 border border-ink text-ink text-[14px] font-medium hover:bg-sand transition-colors cursor-pointer"
+              >
+                一键复制摘要
+              </button>
+              <span id="copy-feedback" class="hidden text-[13px] font-medium text-moss">已复制到剪贴板</span>
+            </div>
+          </form>
+
+          <div id="brief-output-wrap" class="hidden mt-8 pt-6 border-t border-hairline">
+            <div class="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-moss mb-2.5">
+              GENERATED PROJECT BRIEF
+            </div>
+            <pre
+              id="brief-output"
+              class="p-5 bg-pure border border-hairline text-[13.5px] text-ink leading-relaxed whitespace-pre-wrap font-sans"
+            ></pre>
+          </div>
+        </div>
+
+        <!-- Right 5 cols: Restrained Unpopulated Official Channels + Kickoff Process -->
+        <div class="lg:col-span-5 lg:border-l lg:border-hairline lg:pl-12 space-y-12">
+          <div>
+            <div class="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-ink-mute mb-2">
+              OFFICIAL CHANNELS
+            </div>
+            <h2 class="text-[20px] font-medium text-ink mb-5">{SITE.brandZh}</h2>
+
+            <dl class="divide-y divide-hairline border-y border-hairline text-[14px]">
+              <div class="py-3.5 flex items-baseline justify-between gap-4">
+                <dt class="text-ink-mute shrink-0">官方网站</dt>
+                <dd class="font-mono-tech text-ink">{SITE.domain}</dd>
+              </div>
+              <div class="py-3.5 flex items-baseline justify-between gap-4">
+                <dt class="text-ink-mute shrink-0">服务覆盖</dt>
+                <dd class="text-ink text-right">上海 · 香港 · 中国内地及东南亚</dd>
+              </div>
+              <div class="py-3.5 flex items-baseline justify-between gap-4">
+                <dt class="text-ink-mute shrink-0">商务邮箱</dt>
+                <dd class="text-right">
+                  {SITE.contact.email ? (
+                    <a href={`mailto:${SITE.contact.email}`} class="font-mono-tech text-moss hover:underline">
+                      {SITE.contact.email}
+                    </a>
+                  ) : (
+                    <span class="font-mono-tech text-ink-mute">—</span>
+                  )}
+                </dd>
+              </div>
+              <div class="py-3.5 flex items-baseline justify-between gap-4">
+                <dt class="text-ink-mute shrink-0">办公地址</dt>
+                <dd class="text-right">
+                  {SITE.contact.shanghaiAddress || SITE.contact.hkAddress ? (
+                    <span class="text-ink">
+                      {[SITE.contact.shanghaiAddress, SITE.contact.hkAddress].filter(Boolean).join(' / ')}
+                    </span>
+                  ) : (
+                    <span class="font-mono-tech text-ink-mute">—</span>
+                  )}
+                </dd>
+              </div>
+            </dl>
+
+            {!hasContact && (
+              <p class="mt-4 text-[13px] text-ink-mute leading-relaxed">
+                官方联系渠道持续更新中，您可先通过左侧需求梳理工具整理项目基本信息与拟对接技术专项。
+              </p>
+            )}
+          </div>
+
+          <div>
+            <div class="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-ink-mute mb-4">
+              KICKOFF PROCESS · 四步启动流程
+            </div>
+            <div class="divide-y divide-hairline border-y border-hairline">
+              {KICKOFF_STEPS.map((st) => (
+                <div class="py-4 flex items-baseline gap-4">
+                  <span class="font-mono-tech text-[12.5px] text-moss shrink-0">{st.step}</span>
+                  <div>
+                    <div class="text-[15px] font-medium text-ink">{st.title}</div>
+                    <p class="text-[13px] text-ink-sec mt-1 leading-relaxed">{st.detail}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.getElementById('brief-form') as HTMLFormElement | null;
+  const outputWrap = document.getElementById('brief-output-wrap');
+  const outputPre = document.getElementById('brief-output');
+  const copyBtn = document.getElementById('copy-brief-btn');
+  const copyFb = document.getElementById('copy-feedback');
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const type = (document.getElementById('bf-type') as HTMLSelectElement)?.value || '';
+    const city = (document.getElementById('bf-city') as HTMLInputElement)?.value.trim() || '待补充';
+    const area = (document.getElementById('bf-area') as HTMLInputElement)?.value.trim() || '待补充';
+    const timeline = (document.getElementById('bf-timeline') as HTMLInputElement)?.value.trim() || '待补充';
+    const notes = (document.getElementById('bf-notes') as HTMLTextAreaElement)?.value.trim() || '无';
+    const checked = Array.from(form.querySelectorAll<HTMLInputElement>('input[name="services"]:checked')).map(
+      (el) => `· ${el.value}`
+    );
+
+    const brief = [
+      '【智禹项目技术对接需求摘要】',
+      `1. 项目类型：${type}`,
+      `2. 所在城市：${city}`,
+      `3. 建筑面积：${area}`,
+      `4. 目标节点：${timeline}`,
+      '5. 拟对接技术专项：',
+      checked.length > 0 ? checked.join('\n') : '· 待技术团队协助评估建议',
+      `6. 补充说明：${notes}`,
+    ].join('\n');
+
+    if (outputPre) outputPre.textContent = brief;
+    outputWrap?.classList.remove('hidden');
+    copyBtn?.classList.remove('hidden');
+    copyFb?.classList.add('hidden');
+  });
+
+  copyBtn?.addEventListener('click', async () => {
+    const txt = outputPre?.textContent || '';
+    if (!txt) return;
+    try {
+      await navigator.clipboard.writeText(txt);
+      copyFb?.classList.remove('hidden');
+      setTimeout(() => copyFb?.classList.add('hidden'), 2500);
+    } catch {
+      const range = document.createRange();
+      if (outputPre) {
+        range.selectNodeContents(outputPre);
+        const sel = window.getSelection();
+        sel?.removeAllRanges();
+        sel?.addRange(range);
+      }
+    }
+  });
+</script>

@@ -1,0 +1,96 @@
+---
+import { SITE } from '../data/site';
+import { SERVICE_PILLARS } from '../data/services';
+import { withBase } from '../utils/url';
+
+const hasContact = Boolean(
+  SITE.contact.email || SITE.contact.phone || SITE.contact.shanghaiAddress || SITE.contact.hkAddress
+);
+---
+
+<footer class="border-t border-hairline bg-canvas text-ink">
+  <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 pt-16 pb-12">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-12 pb-14 border-b border-hairline">
+      <!-- Brand Identity -->
+      <div class="md:col-span-5 space-y-5">
+        <a href={withBase('/')} class="inline-flex items-center gap-3.5">
+          <img
+            src={withBase('/images/brand-c-mark.png')}
+            alt="智禹品牌标志"
+            width="36"
+            height="41"
+            class="h-9 w-auto object-contain"
+          />
+          <div>
+            <div class="text-[16px] font-medium tracking-[0.04em] text-ink">{SITE.brandZh}</div>
+            <div class="font-mono-tech text-[10.5px] tracking-[0.14em] text-ink-mute uppercase mt-1">{SITE.brandEn}</div>
+          </div>
+        </a>
+        <p class="text-[14px] leading-[1.85] text-ink-sec max-w-md">
+          2012 年创立于上海，专注绿色与健康建筑全过程咨询、建筑物理模拟、机电与外围护调试及官方现场性能验证测试。
+        </p>
+        <div class="font-mono-tech text-[11px] tracking-[0.14em] text-ink-mute uppercase pt-1">
+          IWBI WELL PTO · USGBC MEMBER · LEED RESIDENTIAL PROVIDER
+        </div>
+      </div>
+
+      <!-- Sparse Navigation -->
+      <div class="md:col-span-2">
+        <div class="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-ink-mute mb-5">Index</div>
+        <ul class="space-y-3 text-[14px]">
+          <li><a href={withBase('/')} class="text-ink-sec hover:text-ink transition-colors">首页</a></li>
+          <li><a href={withBase('/about')} class="text-ink-sec hover:text-ink transition-colors">关于智禹</a></li>
+          <li><a href={withBase('/services')} class="text-ink-sec hover:text-ink transition-colors">技术服务</a></li>
+          <li><a href={withBase('/projects')} class="text-ink-sec hover:text-ink transition-colors">项目案例</a></li>
+          <li><a href={withBase('/contact')} class="text-ink-sec hover:text-ink transition-colors">合作对接</a></li>
+        </ul>
+      </div>
+
+      <!-- Technical Disciplines -->
+      <div class="md:col-span-3">
+        <div class="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-ink-mute mb-5">Disciplines</div>
+        <ul class="space-y-3 text-[14px]">
+          {SERVICE_PILLARS.map((svc) => (
+            <li>
+              <a href={withBase(`/services#${svc.id}`)} class="text-ink-sec hover:text-ink transition-colors">
+                <span class="font-mono-tech text-[11px] text-ink-mute mr-2.5">{svc.code}</span>
+                {svc.shortTitle}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Contact (Cleanly Unpopulated by Default) -->
+      <div class="md:col-span-2">
+        <div class="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-ink-mute mb-5">Contact</div>
+        <div class="space-y-3 text-[13.5px] text-ink-sec">
+          <div class="font-mono-tech text-ink">{SITE.domain}</div>
+          {hasContact ? (
+            <>
+              {SITE.contact.email && <div>{SITE.contact.email}</div>}
+              {SITE.contact.phone && <div>{SITE.contact.phone}</div>}
+              {SITE.contact.shanghaiAddress && <div>{SITE.contact.shanghaiAddress}</div>}
+              {SITE.contact.hkAddress && <div>{SITE.contact.hkAddress}</div>}
+            </>
+          ) : (
+            <p class="text-[13px] text-ink-mute leading-relaxed">
+              如需项目咨询与业绩清单，请前往
+              <a href={withBase('/contact')} class="text-ink underline underline-offset-4 hover:text-moss">
+                合作对接
+              </a>
+              整理项目需求。
+            </p>
+          )}
+        </div>
+      </div>
+    </div>
+
+    <div class="pt-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-[12px] text-ink-mute">
+      <div>© {new Date().getFullYear()} {SITE.brandZh}</div>
+      <div class="font-mono-tech tracking-[0.12em] uppercase">
+        SHANGHAI · HONG KONG · SE ASIA {SITE.contact.icpRecord ? `· ${SITE.contact.icpRecord}` : ''}
+      </div>
+    </div>
+  </div>
+</footer>

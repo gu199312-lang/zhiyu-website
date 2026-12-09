@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+@theme {
+  /* Direction A · Architectural Monograph Daylight Palette (Alabaster + Graphite + Restrained Moss) */
+  --color-canvas: #FAFAF8;
+  --color-pure: #FFFFFF;
+  --color-sand: #F3F1EC;
+  --color-sand-lt: #F7F5F0;
+  --color-sage-mist: #EFF2EE;
+  --color-hairline: #E2DFD8;
+  --color-hairline-lt: #ECEAE3;
+  --color-arc: #E6E3DB;
+  --color-moss: #4E6852;
+  --color-moss-mid: #58725C;
+  --color-sage: #7B9076;
+  --color-champagne: #A98C64;
+  --color-gold: #C9AE84;
+  --color-ink: #141715;
+  --color-ink-sec: #525753;
+  --color-ink-mute: #828783;
+  --color-pill-bg: #EDF1EC;
+  --color-pill-fg: #3E5642;
+  --color-pill-sand-bg: #F5F0E6;
+  --color-pill-sand-fg: #7B5F3B;
+  --color-water-slate: #4E7A86;
+
+  --font-sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "SF Mono", "Cascadia Mono", "Consolas", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: #E7EDE6;
+    color: #141715;
+  }
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.w2-grad-bar {
+  background: linear-gradient(90deg, #4E6852 0%, #7B9076 52%, #C9AE84 100%);
+}
+
+/* Editorial link underline draw */
+.editorial-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0.32);
+  transform-origin: left center;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.editorial-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* Borderless architectural photograph hover zoom */
+.gallery-img {
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .gallery-img {
+  transform: scale(1.03);
+}
+
+/* Subtle editorial scroll reveal (exponential ease-out-quart) */
+.reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .gallery-img {
+    transition: none;
+  }
+}
+
+/* Interactive floor-plan SVG pin states */
+.svg-pin {
+  cursor: pointer;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.svg-pin:hover {
+  transform: scale(1.14);
+}
+
+.svg-pin.is-active {
+  transform: scale(1.18);
+}
+
+.svg-pin.is-dimmed {
+  opacity: 0.28;
+}

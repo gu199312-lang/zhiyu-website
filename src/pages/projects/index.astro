@@ -1,0 +1,322 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionHeader from '../../components/SectionHeader.astro';
+import { ALL_REGIONS, ALL_SECTORS, ALL_SERVICE_TAGS, PROJECTS } from '../../data/projects';
+import { SITE } from '../../data/site';
+import { withBase } from '../../utils/url';
+---
+
+<BaseLayout
+  title={`项目案例与跨业态履历｜${SITE.brandShortZh}`}
+  description="按业态、技术服务类别与城市区域即时筛选智禹代表项目，覆盖甲级写字楼、跨国金融办公、生命科学、工业调试、高端健康住宅与商业更新。"
+  currentPath="/projects"
+>
+  <section class="pt-16 pb-24 bg-canvas">
+    <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
+      <SectionHeader
+        as="h1"
+        indexLabel="03 — ARCHIVE"
+        title="跨业态代表项目库（节选 21 项）"
+        subtitle="涵盖香港、上海、北京、南京、沈阳、重庆与中山等地的甲级写字楼、跨国金融办公、生命科学、工业厂房、高端健康住宅与商业更新实践。"
+      />
+
+      <!-- Minimalist Architectural Filter Bar (Zero Boxy Background Clutter) -->
+      <div class="py-8 border-b border-hairline mb-12 space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div>
+            <label for="filter-sector" class="block font-mono-tech text-[11px] uppercase tracking-[0.16em] text-ink-mute mb-2">
+              SECTOR · 业态
+            </label>
+            <select
+              id="filter-sector"
+              class="w-full pb-2.5 bg-transparent border-b border-hairline text-[15px] text-ink focus:outline-none focus:border-ink cursor-pointer"
+            >
+              <option value="ALL">全部业态（6 类）</option>
+              {ALL_SECTORS.map((s) => <option value={s}>{s}</option>)}
+            </select>
+          </div>
+
+          <div>
+            <label for="filter-service" class="block font-mono-tech text-[11px] uppercase tracking-[0.16em] text-ink-mute mb-2">
+              DISCIPLINE · 服务专项
+            </label>
+            <select
+              id="filter-service"
+              class="w-full pb-2.5 bg-transparent border-b border-hairline text-[15px] text-ink focus:outline-none focus:border-ink cursor-pointer"
+            >
+              <option value="ALL">全部服务专项</option>
+              {ALL_SERVICE_TAGS.map((s) => <option value={s}>{s}</option>)}
+            </select>
+          </div>
+
+          <div>
+            <label for="filter-region" class="block font-mono-tech text-[11px] uppercase tracking-[0.16em] text-ink-mute mb-2">
+              REGION · 区域
+            </label>
+            <select
+              id="filter-region"
+              class="w-full pb-2.5 bg-transparent border-b border-hairline text-[15px] text-ink focus:outline-none focus:border-ink cursor-pointer"
+            >
+              <option value="ALL">全部区域</option>
+              {ALL_REGIONS.map((r) => <option value={r}>{r}</option>)}
+            </select>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+          <div class="flex items-center gap-4 text-[13.5px] text-ink-sec">
+            <span>
+              显示 <strong id="project-match-count" class="font-mono-tech text-ink font-medium">{PROJECTS.length}</strong> / {PROJECTS.length} 项代表项目
+            </span>
+            <button
+              type="button"
+              id="filter-reset"
+              class="hidden text-[13px] text-moss underline underline-offset-4 hover:text-ink cursor-pointer"
+            >
+              重置筛选
+            </button>
+          </div>
+
+          <!-- Underline View Switcher -->
+          <div class="flex items-center gap-6" role="tablist" aria-label="视图切换">
+            <button
+              type="button"
+              data-view-btn="grid"
+              aria-selected="true"
+              class="pb-1 text-[13.5px] font-medium text-ink border-b border-ink cursor-pointer"
+            >
+              画册视图
+            </button>
+            <button
+              type="button"
+              data-view-btn="table"
+              aria-selected="false"
+              class="pb-1 text-[13.5px] text-ink-mute hover:text-ink border-b border-transparent cursor-pointer"
+            >
+              履历清单
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 1: BORDERLESS ARCHITECTURAL GALLERY GRID (12 Photo Plates + 9 Typographic Plates) -->
+      <div id="projects-grid-view" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14">
+        {PROJECTS.map((project, idx) => {
+          const inner = (
+            <>
+              {project.image ? (
+                <div class="aspect-[16/10] overflow-hidden bg-sand">
+                  <img
+                    src={withBase(project.image)}
+                    alt={project.imageAlt || project.name}
+                    loading="lazy"
+                    class="w-full h-full object-cover gallery-img"
+                  />
+                </div>
+              ) : (
+                <div class="border-t border-hairline pt-4 flex items-center justify-between font-mono-tech text-[11px] uppercase tracking-[0.14em] text-ink-mute">
+                  <span>{String(idx + 1).padStart(2, '0')} · {project.sector}</span>
+                  <span>{project.region}</span>
+                </div>
+              )}
+
+              <div class="pt-4 flex-1 flex flex-col justify-between gap-3">
+                <div>
+                  <div class="flex items-baseline justify-between gap-3">
+                    <h2 class="text-[18.5px] font-medium text-ink group-hover:text-moss transition-colors leading-snug">
+                      {project.name}
+                    </h2>
+                    {project.hasDetailPage && (
+                      <span class="font-mono-tech text-[12px] text-ink-mute group-hover:text-moss shrink-0">→</span>
+                    )}
+                  </div>
+                  <div class="font-mono-tech text-[12px] text-ink-mute mt-1">
+                    {project.city}{project.area ? ` · ${project.area}` : ''}
+                  </div>
+                  <p class="text-[13.5px] text-ink-sec leading-[1.75] mt-2.5">{project.roleSummary}</p>
+                </div>
+
+                <div class="pt-2 font-mono-tech text-[11.5px] text-moss">
+                  {project.certifications.slice(0, 2).join('  ·  ')}
+                </div>
+              </div>
+            </>
+          );
+
+          return project.hasDetailPage ? (
+            <a
+              href={withBase(`/projects/${project.slug}`)}
+              data-project-card
+              data-sector={project.sector}
+              data-service={project.serviceTag}
+              data-region={project.region}
+              class="group flex flex-col"
+            >
+              {inner}
+            </a>
+          ) : (
+            <article
+              data-project-card
+              data-sector={project.sector}
+              data-service={project.serviceTag}
+              data-region={project.region}
+              class="group flex flex-col"
+            >
+              {inner}
+            </article>
+          );
+        })}
+      </div>
+
+      <!-- VIEW 2: SWISS TYPOGRAPHIC PORTFOLIO LIST -->
+      <div id="projects-table-view" class="hidden overflow-x-auto">
+        <table class="w-full text-left border-collapse min-w-[780px]">
+          <thead>
+            <tr class="border-b border-ink font-mono-tech text-[11.5px] uppercase tracking-[0.14em] text-ink-mute">
+              <th class="py-3.5 pr-4 w-12">#</th>
+              <th class="py-3.5 px-4">项目名称</th>
+              <th class="py-3.5 px-4">业态</th>
+              <th class="py-3.5 px-4">城市与规模</th>
+              <th class="py-3.5 px-4">服务范围与认证成果</th>
+              <th class="py-3.5 pl-4 w-20 text-right">详情</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-hairline text-[14px]">
+            {PROJECTS.map((project, idx) => (
+              <tr
+                data-project-row
+                data-sector={project.sector}
+                data-service={project.serviceTag}
+                data-region={project.region}
+                class="hover:bg-pure transition-colors"
+              >
+                <td class="py-4 pr-4 font-mono-tech text-[12px] text-ink-mute">{String(idx + 1).padStart(2, '0')}</td>
+                <td class="py-4 px-4 font-medium text-ink">
+                  {project.hasDetailPage ? (
+                    <a href={withBase(`/projects/${project.slug}`)} class="hover:text-moss underline-offset-4 hover:underline">
+                      {project.name}
+                    </a>
+                  ) : (
+                    project.name
+                  )}
+                </td>
+                <td class="py-4 px-4 text-ink-sec whitespace-nowrap">{project.sector}</td>
+                <td class="py-4 px-4 text-ink-sec">
+                  {project.city}{project.area ? ` · ${project.area}` : ''}
+                </td>
+                <td class="py-4 px-4 text-ink-sec">{project.roleSummary}</td>
+                <td class="py-4 pl-4 text-right whitespace-nowrap">
+                  {project.hasDetailPage ? (
+                    <a href={withBase(`/projects/${project.slug}`)} class="font-mono-tech text-[12.5px] text-moss hover:text-ink">
+                      详情 →
+                    </a>
+                  ) : (
+                    <span class="font-mono-tech text-[11.5px] text-ink-mute">—</span>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Empty Filter State -->
+      <div id="projects-empty" class="hidden py-16 text-center border-y border-hairline">
+        <div class="text-[16px] font-medium text-ink mb-2">当前筛选条件下暂无匹配项目</div>
+        <p class="text-[14px] text-ink-sec mb-5">可放宽筛选条件查看全部代表履历。</p>
+        <button
+          type="button"
+          id="empty-reset-btn"
+          class="px-5 py-2.5 bg-ink text-white text-[13.5px] hover:bg-moss transition-colors cursor-pointer"
+        >
+          显示全部项目
+        </button>
+      </div>
+
+      <p class="mt-16 pt-6 border-t border-hairline text-[13px] text-ink-mute">
+        注：本页列示跨六大业态的代表性项目节选；智禹自 2012 年以来累计服务 100+ 绿色与健康建筑实战项目。
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const sectorSel = document.getElementById('filter-sector') as HTMLSelectElement | null;
+  const serviceSel = document.getElementById('filter-service') as HTMLSelectElement | null;
+  const regionSel = document.getElementById('filter-region') as HTMLSelectElement | null;
+  const countEl = document.getElementById('project-match-count');
+  const resetBtn = document.getElementById('filter-reset');
+  const emptyResetBtn = document.getElementById('empty-reset-btn');
+  const emptyBox = document.getElementById('projects-empty');
+
+  const cards = document.querySelectorAll<HTMLElement>('[data-project-card]');
+  const rows = document.querySelectorAll<HTMLElement>('[data-project-row]');
+  const gridView = document.getElementById('projects-grid-view');
+  const tableView = document.getElementById('projects-table-view');
+  const viewBtns = document.querySelectorAll<HTMLButtonElement>('[data-view-btn]');
+
+  let currentView: 'grid' | 'table' = 'grid';
+
+  function applyFilters() {
+    const s = sectorSel?.value || 'ALL';
+    const sv = serviceSel?.value || 'ALL';
+    const r = regionSel?.value || 'ALL';
+    const isFiltered = s !== 'ALL' || sv !== 'ALL' || r !== 'ALL';
+
+    let matched = 0;
+    cards.forEach((el) => {
+      const ok =
+        (s === 'ALL' || el.dataset.sector === s) &&
+        (sv === 'ALL' || el.dataset.service === sv) &&
+        (r === 'ALL' || el.dataset.region === r);
+      el.classList.toggle('hidden', !ok);
+      if (ok) matched++;
+    });
+
+    rows.forEach((el) => {
+      const ok =
+        (s === 'ALL' || el.dataset.sector === s) &&
+        (sv === 'ALL' || el.dataset.service === sv) &&
+        (r === 'ALL' || el.dataset.region === r);
+      el.classList.toggle('hidden', !ok);
+    });
+
+    if (countEl) countEl.textContent = String(matched);
+    resetBtn?.classList.toggle('hidden', !isFiltered);
+    emptyBox?.classList.toggle('hidden', matched > 0);
+    if (matched === 0) {
+      gridView?.classList.add('hidden');
+      tableView?.classList.add('hidden');
+    } else {
+      gridView?.classList.toggle('hidden', currentView !== 'grid');
+      tableView?.classList.toggle('hidden', currentView !== 'table');
+    }
+  }
+
+  function resetAll() {
+    if (sectorSel) sectorSel.value = 'ALL';
+    if (serviceSel) serviceSel.value = 'ALL';
+    if (regionSel) regionSel.value = 'ALL';
+    applyFilters();
+  }
+
+  sectorSel?.addEventListener('change', applyFilters);
+  serviceSel?.addEventListener('change', applyFilters);
+  regionSel?.addEventListener('change', applyFilters);
+  resetBtn?.addEventListener('click', resetAll);
+  emptyResetBtn?.addEventListener('click', resetAll);
+
+  viewBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      currentView = (btn.dataset.viewBtn as 'grid' | 'table') || 'grid';
+      viewBtns.forEach((b) => {
+        const active = b.dataset.viewBtn === currentView;
+        b.setAttribute('aria-selected', String(active));
+        b.className = active
+          ? 'pb-1 text-[13.5px] font-medium text-ink border-b border-ink cursor-pointer'
+          : 'pb-1 text-[13.5px] text-ink-mute hover:text-ink border-b border-transparent cursor-pointer';
+      });
+      applyFilters();
+    });
+  });
+</script>
