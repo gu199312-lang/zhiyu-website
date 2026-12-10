@@ -23,6 +23,14 @@ interface Props {
 }
 
 const { project, prevProject, nextProject } = Astro.props;
+
+const serviceAnchorMap: Record<string, string> = {
+  'WELL 官方 PV / 预检': '/services#well-pv',
+  'LEED 空气检测与 IAQ 监测': '/services#leed-iaq',
+  'Cx / BECx 与外围护诊断': '/services#commissioning-becx',
+  '多体系技术与性能支持': '/services#simulation-advisory',
+};
+const relatedServiceHref = serviceAnchorMap[project.serviceTag] || '/services';
 ---
 
 <BaseLayout
@@ -30,150 +38,159 @@ const { project, prevProject, nextProject } = Astro.props;
   description={`${project.name}（${project.city}）：${project.roleSummary}`}
   currentPath="/projects"
 >
-  <article class="bg-canvas">
-    <!-- Minimalist Breadcrumb + Monumental Title -->
-    <section class="pt-14 pb-12 border-b border-hairline">
-      <div class="max-w-[1320px] mx-auto px-6 sm:px-10 lg:px-14">
-        <nav class="flex items-center gap-2.5 font-mono-tech text-[12px] text-ink-mute mb-8" aria-label="面包屑导航">
-          <a href={withBase('/')} class="hover:text-ink">HOME</a>
+  <article class="bg-pure">
+    <!-- Luminous Sky-Lit Case Header (Zero Dark Overlay, Zero Duplicate Photo!) -->
+    <section class="relative pt-28 sm:pt-36 pb-8 overflow-hidden bg-pure">
+      <div class="aurora-subpage absolute inset-x-0 top-0 h-[440px]" aria-hidden="true"></div>
+
+      <div class="relative z-10 max-w-[1200px] mx-auto px-5 sm:px-8">
+        <nav class="flex items-center gap-2 text-[13px] text-ink-mute mb-5" aria-label="面包屑导航">
+          <a href={withBase('/')} class="hover:text-ink">首页</a>
           <span>/</span>
-          <a href={withBase('/projects')} class="hover:text-ink">PROJECTS</a>
+          <a href={withBase('/projects')} class="hover:text-ink">项目案例</a>
           <span>/</span>
           <span class="text-ink">{project.name}</span>
         </nav>
 
-        <div class="font-mono-tech text-[12px] tracking-[0.14em] text-moss uppercase mb-3">
-          {project.certifications.join('  ·  ')}
+        <div class="flex flex-wrap gap-2 mb-4">
+          {project.certifications.map((cert) => (
+            <span class="px-3.5 py-1 rounded-full bg-white/85 border border-black/[0.07] text-[12.5px] font-medium text-moss">
+              {cert}
+            </span>
+          ))}
         </div>
 
-        <h1 class="text-[32px] sm:text-[44px] lg:text-[52px] font-medium text-ink tracking-[-0.025em] leading-[1.18]">
+        <h1 class="text-[32px] sm:text-[44px] lg:text-[48px] font-semibold text-ink tracking-[-0.02em] leading-[1.2]">
           {project.name}
         </h1>
         {project.enName && (
-          <div class="font-mono-tech text-[13px] text-ink-mute tracking-[0.08em] mt-2">{project.enName}</div>
+          <div class="text-[14px] text-ink-mute mt-2">{project.enName}</div>
         )}
-
-        <!-- Unboxed 4-Column Hairline Spec Strip -->
-        <div class="mt-10 pt-8 border-t border-hairline grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0 lg:divide-x lg:divide-hairline">
-          <div class="lg:pr-8">
-            <div class="font-mono-tech text-[10.5px] uppercase tracking-[0.16em] text-ink-mute">LOCATION</div>
-            <div class="text-[15px] font-medium text-ink mt-1.5">{project.city}</div>
-          </div>
-          <div class="lg:px-8">
-            <div class="font-mono-tech text-[10.5px] uppercase tracking-[0.16em] text-ink-mute">SECTOR</div>
-            <div class="text-[15px] font-medium text-ink mt-1.5">{project.sector}</div>
-          </div>
-          <div class="lg:px-8">
-            <div class="font-mono-tech text-[10.5px] uppercase tracking-[0.16em] text-ink-mute">SCALE</div>
-            <div class="text-[15px] font-medium text-ink mt-1.5">{project.area || project.year || '代表项目'}</div>
-          </div>
-          <div class="lg:pl-8">
-            <div class="font-mono-tech text-[10.5px] uppercase tracking-[0.16em] text-ink-mute">DISCIPLINE</div>
-            <div class="text-[15px] font-medium text-moss mt-1.5">{project.serviceTag}</div>
-          </div>
-        </div>
       </div>
     </section>
 
-    <!-- Editorial Dossier Body -->
-    <section class="py-14 sm:py-20">
-      <div class="max-w-[1320px] mx-auto px-6 sm:px-10 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-        <!-- Left Photo & Metrics (5 cols) -->
-        <div class="lg:col-span-5 space-y-8">
+    <!-- Single Framed Architectural Stage (Hero Photo + Technical Specifications Window — No Repeated Image) -->
+    <section class="py-4 bg-pure">
+      <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
+        <div class="stage-sky p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
           {project.image && (
-            <button
-              type="button"
-              data-lightbox-src={withBase(project.image)}
-              data-lightbox-caption={`${project.name} · ${project.city}`}
-              class="group w-full text-left block cursor-zoom-in"
-            >
-              <div class="aspect-[4/3.4] overflow-hidden bg-sand">
-                <img
-                  src={withBase(project.image)}
-                  alt={project.imageAlt || project.name}
-                  class="w-full h-full object-cover gallery-img"
-                />
-              </div>
-              <div class="mt-3 flex items-center justify-between text-[12px] text-ink-mute">
-                <span>{project.imageAlt || project.name}</span>
-                <span class="font-mono-tech group-hover:text-moss">点击放大 ↗</span>
-              </div>
-            </button>
+            <div class="lg:col-span-7 min-w-0">
+              <button
+                type="button"
+                data-lightbox-src={withBase(project.image)}
+                data-lightbox-caption={`${project.name} · ${project.city}`}
+                class="group w-full h-full text-left block cursor-zoom-in"
+              >
+                <div class="w-full aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[420px] rounded-[16px] overflow-hidden bg-sand shadow-[0_14px_38px_rgba(25,55,88,0.1)]">
+                  <img
+                    src={withBase(project.image)}
+                    alt={project.imageAlt || project.name}
+                    loading="eager"
+                    class="w-full h-full object-cover gallery-img arch-photo"
+                  />
+                </div>
+              </button>
+            </div>
           )}
 
-          {project.metrics && project.metrics.length > 0 && (
-            <div class="pt-6 border-t border-hairline">
-              <div class="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-ink-mute mb-3">
-                SPECIFICATIONS
-              </div>
-              <dl class="divide-y divide-hairline">
-                {project.metrics.map((m) => (
-                  <div class="py-3 flex items-baseline justify-between gap-4 text-[14px]">
+          <div class="lg:col-span-5 min-w-0 stage-window p-6 flex flex-col justify-between gap-6">
+            <div>
+              <div class="text-[14px] font-semibold text-ink mb-4">项目技术档案</div>
+              <dl class="divide-y divide-black/[0.06] text-[14px]">
+                <div class="py-3 flex items-baseline justify-between gap-4">
+                  <dt class="text-ink-mute shrink-0">所在城市</dt>
+                  <dd class="font-medium text-ink text-right">{project.city}</dd>
+                </div>
+                <div class="py-3 flex items-baseline justify-between gap-4">
+                  <dt class="text-ink-mute shrink-0">项目业态</dt>
+                  <dd class="font-medium text-ink text-right">{project.sector}</dd>
+                </div>
+                <div class="py-3 flex items-baseline justify-between gap-4">
+                  <dt class="text-ink-mute shrink-0">规模节点</dt>
+                  <dd class="font-medium text-ink text-right">{project.area || project.year || '代表项目'}</dd>
+                </div>
+                <div class="py-3 flex items-baseline justify-between gap-4">
+                  <dt class="text-ink-mute shrink-0">核心专项</dt>
+                  <dd class="font-medium text-moss text-right">
+                    <a href={withBase(relatedServiceHref)} class="hover:underline underline-offset-4">
+                      {project.serviceTag} →
+                    </a>
+                  </dd>
+                </div>
+                {project.metrics && project.metrics.map((m) => (
+                  <div class="py-3 flex items-baseline justify-between gap-4">
                     <dt class="text-ink-mute shrink-0">{m.label}</dt>
                     <dd class="font-medium text-ink text-right">{m.value}</dd>
                   </div>
                 ))}
               </dl>
             </div>
-          )}
-        </div>
 
-        <!-- Right Engineering Narrative (7 cols) -->
-        <div class="lg:col-span-7 space-y-10">
-          <div>
-            <div class="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-ink-mute mb-3">01 — OVERVIEW</div>
-            <p class="text-[16px] text-ink leading-[1.9]">{project.overview || project.roleSummary}</p>
-          </div>
-
-          {project.scopeItems && project.scopeItems.length > 0 && (
-            <div class="pt-8 border-t border-hairline">
-              <div class="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-ink-mute mb-5">02 — SCOPE OF WORK</div>
-              <div class="divide-y divide-hairline border-y border-hairline">
-                {project.scopeItems.map((item, idx) => (
-                  <div class="py-5 flex items-baseline gap-5">
-                    <span class="font-mono-tech text-[13px] text-moss shrink-0">0{idx + 1}</span>
-                    <p class="text-[15px] text-ink-sec leading-[1.82]">{item}</p>
-                  </div>
-                ))}
-              </div>
+            <div class="pt-3 border-t border-black/[0.06] flex flex-wrap items-center justify-between gap-3">
+              <a
+                href={withBase('/contact')}
+                class="px-5 py-2.5 rounded-full bg-[#151823] text-white text-[13.5px] font-medium hover:bg-moss transition-colors"
+              >
+                咨询同类项目方案 →
+              </a>
+              <a href={withBase(relatedServiceHref)} class="text-[13px] font-medium text-ink-sec hover:text-ink">
+                查看对应技术方法
+              </a>
             </div>
-          )}
-
-          {project.engineeringValue && (
-            <div class="pt-2">
-              <div class="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-moss mb-2.5">03 — OUTCOME</div>
-              <p class="text-[15px] text-ink-sec leading-[1.85]">{project.engineeringValue}</p>
-            </div>
-          )}
-
-          <div class="pt-6 flex flex-wrap items-center gap-8">
-            <a
-              href={withBase('/contact')}
-              class="inline-flex items-center gap-3 px-6 py-3 bg-ink text-white text-[14px] font-medium hover:bg-moss transition-colors"
-            >
-              <span>咨询同类项目方案</span>
-              <span>→</span>
-            </a>
-            <a href={withBase('/projects')} class="editorial-link text-[14px] text-ink-sec hover:text-ink">
-              <span>返回项目档案库</span>
-            </a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Prev / Next Case Navigation -->
-    <section class="border-t border-hairline bg-pure">
-      <div class="max-w-[1320px] mx-auto px-6 sm:px-10 lg:px-14 grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-hairline">
-        <a href={withBase(`/projects/${prevProject.slug}`)} class="py-9 sm:pr-10 group block">
-          <div class="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-ink-mute mb-2">← PREVIOUS</div>
-          <div class="text-[18px] font-medium text-ink group-hover:text-moss transition-colors">{prevProject.name}</div>
-          <div class="text-[13px] text-ink-mute mt-1">{prevProject.city}</div>
+    <!-- Structured Dossier Body -->
+    <section class="py-12 sm:py-16 bg-pure">
+      <div class="max-w-[1200px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 soft-card p-6 sm:p-7 space-y-6">
+          <div>
+            <h2 class="text-[18px] font-semibold text-ink mb-2.5">项目概况与工况挑战</h2>
+            <p class="text-[14.5px] text-ink-sec leading-[1.85]">{project.overview || project.roleSummary}</p>
+          </div>
+
+          {project.engineeringValue && (
+            <div class="pt-5 border-t border-black/[0.06]">
+              <h2 class="text-[18px] font-semibold text-ink mb-2.5">实证成效</h2>
+              <p class="text-[14.5px] text-ink-sec leading-[1.85]">{project.engineeringValue}</p>
+            </div>
+          )}
+        </div>
+
+        <div class="lg:col-span-7 soft-card p-6 sm:p-7">
+          <h2 class="text-[18px] font-semibold text-ink mb-4">实测验证与技术交付范围</h2>
+          {project.scopeItems && project.scopeItems.length > 0 ? (
+            <div class="divide-y divide-black/[0.06]">
+              {project.scopeItems.map((item, idx) => (
+                <div class="py-4 flex items-start gap-4">
+                  <span class="font-mono-tech text-[12.5px] font-semibold text-moss bg-white px-2.5 py-0.5 rounded-full shrink-0 mt-0.5">
+                    0{idx + 1}
+                  </span>
+                  <p class="text-[14.5px] text-ink-sec leading-[1.82]">{item}</p>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p class="text-[14.5px] text-ink-sec leading-[1.82]">{project.roleSummary}</p>
+          )}
+        </div>
+      </div>
+    </section>
+
+    <!-- Clean Prev / Next Case Navigation -->
+    <section class="pb-16 bg-pure">
+      <div class="max-w-[1200px] mx-auto px-5 sm:px-8 grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <a href={withBase(`/projects/${prevProject.slug}`)} class="soft-card p-6 group block">
+          <div class="text-[12px] text-ink-mute mb-1.5">← 上一个代表项目</div>
+          <div class="text-[17px] font-semibold text-ink group-hover:text-moss transition-colors">{prevProject.name}</div>
+          <div class="text-[13px] text-ink-mute mt-1">{prevProject.city} · {prevProject.serviceTag}</div>
         </a>
-        <a href={withBase(`/projects/${nextProject.slug}`)} class="py-9 sm:pl-10 sm:text-right group block">
-          <div class="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-ink-mute mb-2">NEXT →</div>
-          <div class="text-[18px] font-medium text-ink group-hover:text-moss transition-colors">{nextProject.name}</div>
-          <div class="text-[13px] text-ink-mute mt-1">{nextProject.city}</div>
+        <a href={withBase(`/projects/${nextProject.slug}`)} class="soft-card p-6 sm:text-right group block">
+          <div class="text-[12px] text-ink-mute mb-1.5">下一个代表项目 →</div>
+          <div class="text-[17px] font-semibold text-ink group-hover:text-moss transition-colors">{nextProject.name}</div>
+          <div class="text-[13px] text-ink-mute mt-1">{nextProject.city} · {nextProject.serviceTag}</div>
         </a>
       </div>
     </section>

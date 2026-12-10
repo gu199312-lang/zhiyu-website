@@ -8,52 +8,51 @@ const hasContact = Boolean(
 );
 ---
 
-<footer class="border-t border-hairline bg-canvas text-ink">
-  <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 pt-16 pb-12">
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-12 pb-14 border-b border-hairline">
+<footer class="bg-pure text-ink border-t border-black/[0.07]">
+  <div class="max-w-[1200px] mx-auto px-5 sm:px-8 pt-14 pb-10">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-black/[0.06]">
       <!-- Brand Identity -->
-      <div class="md:col-span-5 space-y-5">
-        <a href={withBase('/')} class="inline-flex items-center gap-3.5">
+      <div class="md:col-span-5 space-y-4">
+        <a href={withBase('/')} class="inline-flex items-center gap-3">
           <img
             src={withBase('/images/brand-c-mark.png')}
             alt="智禹品牌标志"
-            width="36"
-            height="41"
-            class="h-9 w-auto object-contain"
+            width="32"
+            height="36"
+            class="h-8 w-auto object-contain"
           />
           <div>
-            <div class="text-[16px] font-medium tracking-[0.04em] text-ink">{SITE.brandZh}</div>
-            <div class="font-mono-tech text-[10.5px] tracking-[0.14em] text-ink-mute uppercase mt-1">{SITE.brandEn}</div>
+            <div class="text-[15.5px] font-semibold text-ink">{SITE.brandZh}</div>
+            <div class="text-[11.5px] text-ink-mute mt-0.5">{SITE.brandEn}</div>
           </div>
         </a>
-        <p class="text-[14px] leading-[1.85] text-ink-sec max-w-md">
-          2012 年创立于上海，专注绿色与健康建筑全过程咨询、建筑物理模拟、机电与外围护调试及官方现场性能验证测试。
+        <p class="text-[13.5px] leading-[1.8] text-ink-sec max-w-sm">
+          2012 年创立于上海，专注绿色与健康建筑官方性能验证、LEED 配套专项实测、建筑隐含碳核算及机电外围护调试诊断。
         </p>
-        <div class="font-mono-tech text-[11px] tracking-[0.14em] text-ink-mute uppercase pt-1">
-          IWBI WELL PTO · USGBC MEMBER · LEED RESIDENTIAL PROVIDER
+        <div class="text-[12px] text-ink-mute">
+          IWBI WELL PTO · USGBC 组织会员 · LEED Residential Provider
         </div>
       </div>
 
-      <!-- Sparse Navigation -->
+      <!-- Navigation -->
       <div class="md:col-span-2">
-        <div class="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-ink-mute mb-5">Index</div>
-        <ul class="space-y-3 text-[14px]">
+        <div class="text-[12.5px] font-medium text-ink mb-4">导航</div>
+        <ul class="space-y-2.5 text-[13.5px]">
           <li><a href={withBase('/')} class="text-ink-sec hover:text-ink transition-colors">首页</a></li>
-          <li><a href={withBase('/about')} class="text-ink-sec hover:text-ink transition-colors">关于智禹</a></li>
           <li><a href={withBase('/services')} class="text-ink-sec hover:text-ink transition-colors">技术服务</a></li>
           <li><a href={withBase('/projects')} class="text-ink-sec hover:text-ink transition-colors">项目案例</a></li>
-          <li><a href={withBase('/contact')} class="text-ink-sec hover:text-ink transition-colors">合作对接</a></li>
+          <li><a href={withBase('/about')} class="text-ink-sec hover:text-ink transition-colors">关于智禹</a></li>
+          <li><a href={withBase('/contact')} class="text-ink-sec hover:text-ink transition-colors">项目对接</a></li>
         </ul>
       </div>
 
       <!-- Technical Disciplines -->
       <div class="md:col-span-3">
-        <div class="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-ink-mute mb-5">Disciplines</div>
-        <ul class="space-y-3 text-[14px]">
+        <div class="text-[12.5px] font-medium text-ink mb-4">核心专项</div>
+        <ul class="space-y-2.5 text-[13.5px]">
           {SERVICE_PILLARS.map((svc) => (
             <li>
               <a href={withBase(`/services#${svc.id}`)} class="text-ink-sec hover:text-ink transition-colors">
-                <span class="font-mono-tech text-[11px] text-ink-mute mr-2.5">{svc.code}</span>
                 {svc.shortTitle}
               </a>
             </li>
@@ -61,11 +60,11 @@ const hasContact = Boolean(
         </ul>
       </div>
 
-      <!-- Contact (Cleanly Unpopulated by Default) -->
+      <!-- Contact -->
       <div class="md:col-span-2">
-        <div class="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-ink-mute mb-5">Contact</div>
-        <div class="space-y-3 text-[13.5px] text-ink-sec">
-          <div class="font-mono-tech text-ink">{SITE.domain}</div>
+        <div class="text-[12.5px] font-medium text-ink mb-4">联系</div>
+        <div class="space-y-2.5 text-[13.5px] text-ink-sec">
+          <div class="font-mono-tech text-ink text-[13px]">{SITE.domain}</div>
           {hasContact ? (
             <>
               {SITE.contact.email && <div>{SITE.contact.email}</div>}
@@ -74,22 +73,22 @@ const hasContact = Boolean(
               {SITE.contact.hkAddress && <div>{SITE.contact.hkAddress}</div>}
             </>
           ) : (
-            <p class="text-[13px] text-ink-mute leading-relaxed">
-              如需项目咨询与业绩清单，请前往
+            <p class="text-[12.5px] text-ink-mute leading-relaxed">
+              前往
               <a href={withBase('/contact')} class="text-ink underline underline-offset-4 hover:text-moss">
-                合作对接
+                项目对接
               </a>
-              整理项目需求。
+              在线梳理验证与实测需求。
             </p>
           )}
         </div>
       </div>
     </div>
 
-    <div class="pt-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-[12px] text-ink-mute">
+    <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-[12px] text-ink-mute">
       <div>© {new Date().getFullYear()} {SITE.brandZh}</div>
-      <div class="font-mono-tech tracking-[0.12em] uppercase">
-        SHANGHAI · HONG KONG · SE ASIA {SITE.contact.icpRecord ? `· ${SITE.contact.icpRecord}` : ''}
+      <div>
+        上海 · 香港 · 中国内地及东南亚 {SITE.contact.icpRecord ? `· ${SITE.contact.icpRecord}` : ''}
       </div>
     </div>
   </div>

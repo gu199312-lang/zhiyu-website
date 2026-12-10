@@ -33,9 +33,9 @@ export const SITE = {
   brandEn: 'ZHIYU Management Consulting Co., Ltd.',
   domain: 'www.zyconsult.com.cn',
   foundedYear: 2012,
-  tagline: '从前期建筑物理模拟，到现场官方性能实测',
+  tagline: '绿色与健康建筑官方性能验证与专项实测机构',
   summary:
-    '2012 年创立于上海，长期专注可持续与健康建筑全过程咨询、机电与外围护调试及官方现场性能验证测试。具备 IWBI 官方 WELL 性能验证机构（WELL PTO）、USGBC 组织会员与 LEED Residential Provider 三重身份，服务覆盖中国内地、香港及东南亚区域。',
+    '2012 年创立于上海，专注绿色与健康建筑现场性能验证、专项工程实测与低碳技术核算。具备 IWBI 官方 WELL 性能验证机构（WELL PTO）、USGBC 组织会员与 GBCI LEED Residential Provider 三重官方身份，依托计量溯源仪器、ISO/IEC 17025 实验室协作链及百余项国际认证实战经验，服务中国内地、香港及东南亚项目。',
   serviceRegions: ['上海', '香港', '中国内地重点城市', '东南亚'],
 
   /**
@@ -63,7 +63,7 @@ export const KPI_ITEMS: KpiItem[] = [
     value: '14+',
     unit: '年',
     label: '行业深耕',
-    detail: '2012 年创立于上海，专注绿色与健康建筑咨询及实测',
+    detail: '2012 年创立于上海，持续服务沪港及亚太建筑项目',
     accent: 'moss',
   },
   {
@@ -76,8 +76,8 @@ export const KPI_ITEMS: KpiItem[] = [
   {
     value: '7',
     unit: '大专项',
-    label: '现场实测能力',
-    detail: '空气、水质、光、声、热、外围护气密与 7×24 IAQ 监测',
+    label: '验证与技术能力',
+    detail: 'WELL 五维 · LEED 空气 · LCA · Cx/BECx · 声学 · 建材 · 物理模拟',
     accent: 'moss',
   },
   {
@@ -90,51 +90,51 @@ export const KPI_ITEMS: KpiItem[] = [
 ];
 
 export const CERT_SYSTEMS = [
-  'LEED v4 / v4.1 / v5',
   'WELL v2 / WELL Core',
+  'LEED v4 / v4.1 / v5',
+  'RESET Air',
   '中国绿色建筑标识',
   'BREEAM',
-  'RESET Air',
   'TREES',
   'TRUE 零废弃',
-  '零碳建筑 / ESG 隐含碳',
+  'EN 15978 / 零碳隐含碳',
 ] as const;
 
 export const COOPERATION_MODES: CooperationMode[] = [
   {
     code: '01',
-    title: '全过程绿建与健康咨询',
-    tag: '新建开发 / 既有改造',
+    title: 'WELL 官方性能验证（PV / Pre-PV）',
+    tag: 'IWBI 授权 PTO 独立驻场',
     description:
-      '从前期认证定档、建筑物理模拟到设计复核、招标技术规范、施工跟踪及官方递交的全周期打包管理。',
-    deliverables: ['得分策略与模拟优化报告', '绿色建材招标技术条款', '全过程认证递交与审图回复'],
+      '承接新建商办、企业总部装潢与健康住宅的认证前预检摸排、官方五维现场采样、17025 送检与 IWBI 评审递交，无缝衔接顾问及项目团队。',
+    deliverables: ['Sampling Plan 分区布点方案', 'Pre-PV 风险排查与复测清单', '官方实测数据与 17025 合规报告'],
     accent: 'moss',
   },
   {
     code: '02',
-    title: 'WELL 官方性能验证（PV / Pre-PV）',
-    tag: 'IWBI 认可 PTO 独立执行',
+    title: 'LEED 配套实测、调试与 LCA 核算',
+    tag: 'LEED 核心技术专项',
     description:
-      '可独立承接已由其他咨询方推进的 WELL 项目，提供认证前预检测排查、分区采样、17025 送检与官方 PV 递交。',
-    deliverables: ['Sampling Plan 分区布点方案', 'Pre-PV 风险排查与复测清单', '官方实测数据与 17025 合规报告'],
+      '提供 LEED EQ 竣工室内空气质量实测、LEED EA 机电与外围护调试（Cx/BECx）、EN 15978 建筑隐含碳核算及建筑声学测试，稳妥拿下高价值技术得分。',
+    deliverables: ['LEED EQ 竣工 IAQ 合规报告', 'Cx / BECx 调试与气密红外报告', 'EN 15978 建筑 LCA 低碳比选报告'],
     accent: 'champagne',
   },
   {
     code: '03',
-    title: '声学、调试与外围护专项诊断',
-    tag: '新建验收 / 运营疑难排查',
+    title: '既有建筑环境诊断与 7×24 监测',
+    tag: '运营排查 / 持续合规',
     description:
-      '针对建筑隔声与背景噪声、机电与外围护调试（Cx/BECx）、鼓风门气密核验及红外冷桥/结露霉菌溯源提供独立实测。',
-    deliverables: ['1 级声级计实测与整改建议', '红外热成像与鼓风门气密报告', 'Cx / BECx 调试计划与终版报告'],
+      '针对在用写字楼、商业与厂房开展红外热成像冷桥/结露霉菌溯源、隔声串音诊断及多形态 7×24 空气监测部署，支撑运营优化与再认证。',
+    deliverables: ['红外冷桥与漏声整改建议', '多形态 IAQ 终端布设与大屏公示', '云端历史趋势与再认证数据支撑'],
     accent: 'moss',
   },
   {
     code: '04',
-    title: '建筑 LCA 与 7×24 IAQ 持续监测',
-    tag: '双碳核算 / 运营空气透明',
+    title: '建筑物理模拟与多体系技术支持',
+    tag: '前期量化 / 审图技术闭环',
     description:
-      '围绕 EN 15978 建筑全生命周期隐含碳比选与办公空间 7×24 空气监测部署，支撑 LEED 隐含碳、RESET 与企业 ESG 披露。',
-    deliverables: ['建筑碳热点与低碳比选报告', '多形态 IAQ 终端布设与大屏公开', '云端历史数据留存与再认证支撑'],
+      '依托百余项 LEED、WELL、BREEAM 与绿建实战审图经验，提供能耗采光模拟、技术路径校核与官方审图澄清支持，协助业主打通获证全链路。',
+    deliverables: ['能耗 / 日光 / 热舒适量化模拟', '多体系技术可行性与得分校核', '关键节点复核与官方审图技术答复'],
     accent: 'champagne',
   },
 ];
@@ -142,22 +142,22 @@ export const COOPERATION_MODES: CooperationMode[] = [
 export const KICKOFF_STEPS: KickoffStep[] = [
   {
     step: '01',
-    title: '需求边界对齐',
-    detail: '明确项目业态、面积、目标认证体系或实测专项及关键交付节点',
+    title: '技术边界与工况对齐',
+    detail: '明确项目业态、面积、目标体系条款、现场实测专项或模拟需求及关键交付节点',
   },
   {
     step: '02',
-    title: '技术方案与排期',
-    detail: '输出工作范围清单、采样布点逻辑、计量与实验室衔接及进度计划',
+    title: '布点方案与排期计划',
+    detail: '输出工作范围清单、Sampling Plan 采样逻辑、计量与 17025 实验室衔接及进度计划',
   },
   {
     step: '03',
-    title: '咨询模拟或进场实测',
-    detail: '由专业咨询与持证 WELL PTA 团队按节点开展模拟审核或驻场检测',
+    title: '驻场实测或专项核算',
+    detail: '由持证 WELL PTA 及工程技术团队按节点进场检测、调试见证或开展 LCA / 物理模拟',
   },
   {
     step: '04',
-    title: '官方递交与持续运维',
-    detail: '出具权威技术报告并跟进官方审图澄清，衔接年度复测与再认证',
+    title: '官方递交与审图闭环',
+    detail: '出具权威合规报告并跟进 IWBI / GBCI 技术澄清直至获证，衔接年度监测与再认证',
   },
 ];

@@ -1,0 +1,35 @@
+---
+interface Props {
+  indexLabel?: string;
+  title: string;
+  subtitle?: string;
+  image?: string;
+  imageAlt?: string;
+  metaRight?: string;
+  compact?: boolean;
+}
+
+const { title, subtitle, compact = false } = Astro.props;
+---
+
+<section
+  class:list={[
+    'relative w-full overflow-hidden bg-pure',
+    compact ? 'pt-28 sm:pt-34 pb-8 sm:pb-10' : 'pt-28 sm:pt-36 pb-10 sm:pb-12',
+  ]}
+>
+  <div class="aurora-subpage absolute inset-x-0 top-0 h-[440px]" aria-hidden="true"></div>
+
+  <div class="relative z-10 max-w-[1200px] mx-auto px-5 sm:px-8">
+    <h1 class="text-[32px] sm:text-[42px] lg:text-[46px] font-semibold text-ink tracking-[-0.02em] leading-[1.24] max-w-4xl">
+      {title}
+    </h1>
+    {subtitle && (
+      <p class="mt-4 text-[16.5px] sm:text-[18.5px] text-ink-sec leading-[1.7] max-w-3xl">
+        {subtitle}
+      </p>
+    )}
+
+    <slot />
+  </div>
+</section>

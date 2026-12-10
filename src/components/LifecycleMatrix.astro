@@ -16,18 +16,18 @@ const serializedData = JSON.stringify({
 });
 ---
 
-<div class="lifecycle-widget" data-lifecycle-id={instanceId}>
+<div class="lifecycle-widget stage-sky p-5 sm:p-8 lg:p-10" data-lifecycle-id={instanceId}>
   <script type="application/json" data-lifecycle-payload set:html={serializedData}></script>
 
-  <!-- Minimal Underline Track Switcher -->
-  <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-hairline">
-    <div class="flex flex-wrap gap-6 sm:gap-10" role="tablist" aria-label="项目类型切换">
+  <!-- Segmented Pill Track Switcher -->
+  <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+    <div class="inline-flex flex-wrap p-1 rounded-full bg-white/55 border border-white/75 self-start" role="tablist" aria-label="项目类型切换">
       <button
         type="button"
         role="tab"
         aria-selected="true"
         data-track-btn="newBuild"
-        class="pb-2 text-[15px] font-medium text-ink border-b-2 border-moss transition-colors cursor-pointer"
+        class="px-5 py-2 rounded-full text-[14px] font-medium bg-white text-ink shadow-[0_4px_14px_rgba(25,55,88,0.08)] transition-all cursor-pointer"
       >
         新建开发（BD+C / 住宅）
       </button>
@@ -36,80 +36,80 @@ const serializedData = JSON.stringify({
         role="tab"
         aria-selected="false"
         data-track-btn="existingTenant"
-        class="pb-2 text-[15px] text-ink-mute hover:text-ink border-b-2 border-transparent transition-colors cursor-pointer"
+        class="px-5 py-2 rounded-full text-[14px] text-ink-sec hover:text-ink transition-all cursor-pointer"
       >
         既有建筑与租户（ID+C / O+M）
       </button>
     </div>
-    <p class="text-[13.5px] text-ink-mute" data-track-subtitle>{initialTrack.subtitle}</p>
+    <p class="text-[13px] text-ink-sec" data-track-subtitle>{initialTrack.subtitle}</p>
   </div>
 
-  <!-- 5-Stage Bare Architectural Index Tabs -->
-  <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 border-b border-hairline" data-stage-buttons>
+  <!-- 5-Stage Frosted Pills -->
+  <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5 mb-6" data-stage-buttons>
     {initialTrack.stages.map((stage, idx) => (
       <button
         type="button"
         data-stage-idx={idx}
         class:list={[
-          'text-left py-5 pr-4 transition-colors cursor-pointer border-b-2 -mb-[1px]',
-          idx === 0 ? 'border-ink text-ink' : 'border-transparent text-ink-mute hover:text-ink',
+          'text-left px-4 py-3.5 rounded-[14px] transition-all cursor-pointer border',
+          idx === 0
+            ? 'bg-white border-white shadow-[0_8px_24px_rgba(25,55,88,0.08)] text-ink'
+            : 'bg-white/45 border-white/55 text-ink-sec hover:bg-white/75 hover:text-ink',
         ]}
       >
-        <div class="font-mono-tech text-[11.5px] tracking-[0.14em] mb-1.5" data-stage-num>
-          STAGE {stage.step}
+        <div class="font-mono-tech text-[11px] text-ink-mute mb-1" data-stage-num>
+          阶段 {stage.step}
         </div>
-        <div class="text-[15px] font-medium leading-snug" data-stage-name>{stage.name}</div>
+        <div class="text-[14px] font-medium leading-snug" data-stage-name>{stage.name}</div>
       </button>
     ))}
   </div>
 
-  <!-- Open Unboxed Two-Column Readout -->
-  <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 pt-8 sm:pt-10">
-    <div class="lg:col-span-7 space-y-5">
-      <div class="flex items-baseline gap-4">
-        <span class="font-mono-tech text-[34px] font-light text-moss leading-none" data-detail-step>
+  <!-- Elevated White Detail Window -->
+  <div class="stage-window p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+    <div class="lg:col-span-7 space-y-4">
+      <div class="flex items-baseline gap-3.5">
+        <span class="font-mono-tech text-[28px] font-semibold text-moss leading-none" data-detail-step>
           {initialStage.step}
         </span>
-        <h3 class="text-[22px] font-medium text-ink" data-detail-title>{initialStage.name}</h3>
+        <h3 class="text-[20px] font-semibold text-ink" data-detail-title>{initialStage.name}</h3>
       </div>
-      <p class="text-[15.5px] text-ink-sec leading-[1.8]" data-detail-focus>{initialStage.focus}</p>
+      <p class="text-[15px] text-ink-sec leading-[1.78]" data-detail-focus>{initialStage.focus}</p>
 
-      <ul class="space-y-3 pt-2" data-detail-actions>
+      <ul class="space-y-2.5 pt-2" data-detail-actions>
         {initialStage.actions.map((act) => (
-          <li class="flex items-start gap-3 text-[14.5px] text-ink-sec leading-relaxed">
-            <span class="font-mono-tech text-moss">—</span>
+          <li class="flex items-start gap-2.5 text-[14px] text-ink-sec leading-relaxed">
+            <span class="w-1.5 h-1.5 rounded-full bg-moss mt-2 shrink-0"></span>
             <span>{act}</span>
           </li>
         ))}
       </ul>
     </div>
 
-    <div class="lg:col-span-5 lg:border-l lg:border-hairline lg:pl-10 flex flex-col justify-between gap-6">
-      <div class="space-y-6">
+    <div class="lg:col-span-5 lg:border-l lg:border-black/[0.06] lg:pl-9 flex flex-col justify-between gap-6">
+      <div class="space-y-5">
         <div>
-          <div class="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-ink-mute mb-3">
-            KEY DELIVERABLES · 核心交付件
-          </div>
-          <ul class="divide-y divide-hairline border-y border-hairline" data-detail-deliverables>
+          <div class="text-[12.5px] font-medium text-ink mb-3">核心交付成果</div>
+          <ul class="space-y-2" data-detail-deliverables>
             {initialStage.deliverables.map((del) => (
-              <li class="py-3 text-[14.5px] text-ink">{del}</li>
+              <li class="px-3.5 py-2.5 rounded-[12px] bg-black/[0.03] text-[13.5px] text-ink">{del}</li>
             ))}
           </ul>
         </div>
 
         <div>
-          <div class="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-ink-mute mb-2">STANDARDS</div>
+          <div class="text-[12px] text-ink-mute mb-1.5">适用标准</div>
           <div class="font-mono-tech text-[12.5px] text-ink-sec leading-relaxed" data-detail-standards>
             {initialStage.standards.join('  ·  ')}
           </div>
         </div>
       </div>
 
-      <div class="pt-3">
+      <div>
         <a
           href={withBase(`/services#${initialStage.linkedServiceId}`)}
           data-detail-link
-          class="editorial-link text-[14.5px] font-medium text-moss hover:text-ink"
+          class="inline-flex items-center gap-2 text-[14px] font-medium text-moss hover:text-ink transition-colors"
         >
           <span data-detail-link-text>查看「{initialStage.linkedServiceName}」详解</span>
           <span>→</span>
@@ -150,16 +150,16 @@ const serializedData = JSON.stringify({
         const active = btn.dataset.trackBtn === currentTrackKey;
         btn.setAttribute('aria-selected', String(active));
         btn.className = active
-          ? 'pb-2 text-[15px] font-medium text-ink border-b-2 border-moss transition-colors cursor-pointer'
-          : 'pb-2 text-[15px] text-ink-mute hover:text-ink border-b-2 border-transparent transition-colors cursor-pointer';
+          ? 'px-5 py-2 rounded-full text-[14px] font-medium bg-white text-ink shadow-[0_4px_14px_rgba(25,55,88,0.08)] transition-all cursor-pointer'
+          : 'px-5 py-2 rounded-full text-[14px] text-ink-sec hover:text-ink transition-all cursor-pointer';
       });
 
       stageBtns.forEach((btn, idx) => {
         const s = track.stages[idx];
         const active = idx === currentStageIdx;
         btn.className = active
-          ? 'text-left py-5 pr-4 transition-colors cursor-pointer border-b-2 -mb-[1px] border-ink text-ink'
-          : 'text-left py-5 pr-4 transition-colors cursor-pointer border-b-2 -mb-[1px] border-transparent text-ink-mute hover:text-ink';
+          ? 'text-left px-4 py-3.5 rounded-[14px] transition-all cursor-pointer border bg-white border-white shadow-[0_8px_24px_rgba(25,55,88,0.08)] text-ink'
+          : 'text-left px-4 py-3.5 rounded-[14px] transition-all cursor-pointer border bg-white/45 border-white/55 text-ink-sec hover:bg-white/75 hover:text-ink';
         const name = btn.querySelector<HTMLElement>('[data-stage-name]');
         if (name) name.textContent = s.name;
       });
@@ -171,13 +171,13 @@ const serializedData = JSON.stringify({
         actionsEl.innerHTML = stage.actions
           .map(
             (a: string) =>
-              `<li class="flex items-start gap-3 text-[14.5px] text-ink-sec leading-relaxed"><span class="font-mono-tech text-moss">—</span><span>${a}</span></li>`
+              `<li class="flex items-start gap-2.5 text-[14px] text-ink-sec leading-relaxed"><span class="w-1.5 h-1.5 rounded-full bg-moss mt-2 shrink-0"></span><span>${a}</span></li>`
           )
           .join('');
       }
       if (deliverablesEl) {
         deliverablesEl.innerHTML = stage.deliverables
-          .map((d: string) => `<li class="py-3 text-[14.5px] text-ink">${d}</li>`)
+          .map((d: string) => `<li class="px-3.5 py-2.5 rounded-[12px] bg-black/[0.03] text-[13.5px] text-ink">${d}</li>`)
           .join('');
       }
       if (standardsEl) standardsEl.textContent = stage.standards.join('  ·  ');

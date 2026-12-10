@@ -1,16 +1,17 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import SectionHeader from '../components/SectionHeader.astro';
+import PageMasthead from '../components/PageMasthead.astro';
 import { COOPERATION_MODES, KICKOFF_STEPS, SITE } from '../data/site';
 
 const serviceOptions = [
-  '绿色建筑全过程咨询（LEED / WELL / 绿建）',
   'WELL 官方性能验证（PV）与预检测（Pre-PV）',
-  '建筑声学检测与隔声诊断',
-  '建筑材料检测、工厂尽调与采购规范',
-  '机电与外围护调试（Cx/BECx）及气密红外诊断',
-  '建筑全生命周期评价（LCA）与低碳比选',
-  '室内空气质量（IAQ）7×24 实时监测',
+  'LEED 竣工室内空气质量检测（LEED EQ IAQ）',
+  '建筑全生命周期隐含碳核算（LCA · EN 15978）',
+  '机电与外围护调试（Cx / BECx）及气密红外诊断',
+  '建筑声学现场实测与隔声诊断（WELL / LEED）',
+  '低挥发建材 VOC 实验室检测与源头合规核验',
+  '室内空气质量（IAQ）7×24 实时监测部署',
+  '建筑物理模拟与多体系认证技术支持',
 ];
 
 const hasContact = Boolean(
@@ -20,48 +21,70 @@ const hasContact = Boolean(
 
 <BaseLayout
   title={`合作模式与项目对接｜${SITE.brandShortZh}`}
-  description="了解智禹全周期打包与专项切入合作模式，在线梳理项目业态、面积与技术服务需求并一键生成标准项目对接摘要。"
+  description="委托智禹独立执行 WELL 官方性能验证、LEED 竣工空气检测、建筑 LCA、Cx/BECx 调试、声学实测或探讨多体系技术协同方案。"
   currentPath="/contact"
 >
-  <section class="pt-16 pb-24 bg-canvas">
-    <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
-      <SectionHeader
-        as="h1"
-        indexLabel="04 — CONTACT"
-        title="合作模式与项目启程"
-        subtitle="支持新建开发全周期打包，也支持针对在建或在用项目独立切入 WELL 官方性能验证、建筑声学、外围护红外气密诊断或建筑 LCA 专项服务。"
-      />
+  <PageMasthead
+    title="合作模式与项目启程"
+    subtitle="支持针对在建或在用项目独立切入 WELL 官方性能验证、LEED 空气检测、建筑 LCA、机电外围护调试与声学诊断，亦支持跨阶段物理模拟与多体系技术协同。"
+    compact={true}
+  />
 
-      <!-- 4 Borderless Cooperation Columns -->
-      <div class="py-12 border-b border-hairline grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-0 lg:divide-x lg:divide-hairline">
-        {COOPERATION_MODES.map((mode, idx) => (
-          <div class:list={[idx > 0 ? 'lg:pl-8' : '', idx < 3 ? 'lg:pr-8' : '']}>
-            <div class="font-mono-tech text-[11.5px] text-ink-mute mb-3">{mode.code} · {mode.tag}</div>
-            <h2 class="text-[17.5px] font-medium text-ink leading-snug mb-2.5">{mode.title}</h2>
-            <p class="text-[13.5px] text-ink-sec leading-[1.8]">{mode.description}</p>
+  <!-- Dual-Channel Collaboration Clarity (Consultants/Architects vs Project Owners) -->
+  <section class="pt-4 pb-8 bg-pure">
+    <div class="max-w-[1200px] mx-auto px-5 sm:px-8 space-y-5">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="stage-mint p-6 sm:p-7">
+          <div class="stage-window p-5 sm:p-6 h-full">
+            <div class="text-[12px] font-medium text-moss mb-1.5">面向绿建顾问与建筑设计院</div>
+            <h2 class="text-[19px] font-semibold text-ink">第三方独立实测与专项分包协同</h2>
+            <p class="text-[13.5px] text-ink-sec leading-[1.78] mt-2">
+              严格遵循 IWBI 利益冲突与第三方独立验证准则（WELL PTO 独立于项目咨询方），专注交付委托范围内的官方 PV、LEED 竣工 IAQ、建筑 LCA、Cx/BECx 与声学实测报告，直接合入 GBCI / IWBI 申报包。
+            </p>
+          </div>
+        </div>
+
+        <div class="stage-sky p-6 sm:p-7">
+          <div class="stage-window p-5 sm:p-6 h-full">
+            <div class="text-[12px] font-medium text-water-slate mb-1.5">面向商业开发商、企业业主与资管方</div>
+            <h2 class="text-[19px] font-semibold text-ink">从物理模拟校核到现场获证闭环</h2>
+            <p class="text-[13.5px] text-ink-sec leading-[1.78] mt-2">
+              依托百余项沪港及亚太标杆项目的官方审图口径与一线实测经验，在新建、企业总部装修改造与既有运营阶段提供 Pre-PV 排雷、调试诊断及跨体系技术把关，确保一次稳妥达标。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Cooperation Modes -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
+        {COOPERATION_MODES.map((mode) => (
+          <div class="soft-card p-5 sm:p-6">
+            <div class="text-[12px] font-medium text-moss mb-2">{mode.code} · {mode.tag}</div>
+            <h3 class="text-[16px] font-semibold text-ink leading-snug mb-2">{mode.title}</h3>
+            <p class="text-[13px] text-ink-sec leading-[1.75]">{mode.description}</p>
           </div>
         ))}
       </div>
+    </div>
+  </section>
 
-      <!-- Main Split: Left Clean Brief Builder + Right Official Info & Kickoff -->
-      <div class="pt-14 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-        <!-- Left 7 cols: Project Scope Brief Builder -->
-        <div class="lg:col-span-7">
-          <div class="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-ink-mute mb-2">
-            PROJECT BRIEF BUILDER
-          </div>
-          <h2 class="text-[24px] font-medium text-ink mb-2">项目需求快速梳理</h2>
-          <p class="text-[14.5px] text-ink-sec leading-relaxed mb-8">
-            填写项目基本信息并勾选拟咨询专项，即可生成标准结构化需求摘要并一键复制，便于后续与技术团队高效对接。
+  <!-- Main Split: Luminous Stage Brief Builder + Official Info & Kickoff -->
+  <section class="py-12 sm:py-18 bg-pure">
+    <div class="max-w-[1200px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-7 stage-sky p-5 sm:p-8">
+        <div class="stage-window p-6 sm:p-8">
+          <h2 class="text-[22px] font-semibold text-ink">项目需求快速梳理</h2>
+          <p class="text-[14px] text-ink-sec leading-relaxed mt-1.5 mb-7">
+            填写项目基本信息并勾选拟委托专项，即可生成标准结构化需求摘要并一键复制，便于后续高效对齐排期与布点方案。
           </p>
 
-          <form id="brief-form" class="space-y-6">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <form id="brief-form" class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label for="bf-type" class="block font-mono-tech text-[11px] uppercase tracking-[0.14em] text-ink-mute mb-2">
+                <label for="bf-type" class="block text-[12.5px] font-medium text-ink-sec mb-1.5">
                   项目类型
                 </label>
-                <select id="bf-type" class="w-full pb-2.5 bg-transparent border-b border-hairline text-[14.5px] text-ink focus:outline-none focus:border-ink">
+                <select id="bf-type" class="w-full px-3.5 py-2.5 rounded-[12px] bg-[#F7F9FB] border border-black/[0.08] text-[14px] text-ink focus:outline-none focus:border-moss">
                   <option value="新建甲级写字楼 / 商办综合体">新建甲级写字楼 / 商办综合体</option>
                   <option value="企业总部 / 租户办公装潢">企业总部 / 租户办公装潢</option>
                   <option value="既有商业 / 写字楼升级或诊断">既有商业 / 写字楼升级或诊断</option>
@@ -72,51 +95,51 @@ const hasContact = Boolean(
               </div>
 
               <div>
-                <label for="bf-city" class="block font-mono-tech text-[11px] uppercase tracking-[0.14em] text-ink-mute mb-2">
+                <label for="bf-city" class="block text-[12.5px] font-medium text-ink-sec mb-1.5">
                   所在城市 / 区域
                 </label>
                 <input
                   id="bf-city"
                   type="text"
                   placeholder="如：上海 / 香港 / 曼谷"
-                  class="w-full pb-2.5 bg-transparent border-b border-hairline text-[14.5px] text-ink placeholder:text-ink-mute/70 focus:outline-none focus:border-ink"
+                  class="w-full px-3.5 py-2.5 rounded-[12px] bg-[#F7F9FB] border border-black/[0.08] text-[14px] text-ink placeholder:text-ink-mute focus:outline-none focus:border-moss"
                 />
               </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label for="bf-area" class="block font-mono-tech text-[11px] uppercase tracking-[0.14em] text-ink-mute mb-2">
+                <label for="bf-area" class="block text-[12.5px] font-medium text-ink-sec mb-1.5">
                   大致建筑面积（m²）
                 </label>
                 <input
                   id="bf-area"
                   type="text"
                   placeholder="如：3,000 m² 或 50,000 m²"
-                  class="w-full pb-2.5 bg-transparent border-b border-hairline text-[14.5px] text-ink placeholder:text-ink-mute/70 focus:outline-none focus:border-ink"
+                  class="w-full px-3.5 py-2.5 rounded-[12px] bg-[#F7F9FB] border border-black/[0.08] text-[14px] text-ink placeholder:text-ink-mute focus:outline-none focus:border-moss"
                 />
               </div>
               <div>
-                <label for="bf-timeline" class="block font-mono-tech text-[11px] uppercase tracking-[0.14em] text-ink-mute mb-2">
+                <label for="bf-timeline" class="block text-[12.5px] font-medium text-ink-sec mb-1.5">
                   预计交付或检测窗口
                 </label>
                 <input
                   id="bf-timeline"
                   type="text"
                   placeholder="如：2027 Q2 竣工 / 下月启动 Pre-PV"
-                  class="w-full pb-2.5 bg-transparent border-b border-hairline text-[14.5px] text-ink placeholder:text-ink-mute/70 focus:outline-none focus:border-ink"
+                  class="w-full px-3.5 py-2.5 rounded-[12px] bg-[#F7F9FB] border border-black/[0.08] text-[14px] text-ink placeholder:text-ink-mute focus:outline-none focus:border-moss"
                 />
               </div>
             </div>
 
-            <div class="pt-2">
-              <div class="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-ink-mute mb-3">
-                拟对接技术专项（可多选）
+            <div class="pt-1">
+              <div class="text-[12.5px] font-medium text-ink-sec mb-2.5">
+                拟对接验证与技术专项（可多选）
               </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {serviceOptions.map((opt, idx) => (
-                  <label class="flex items-start gap-2.5 py-2 border-b border-hairline-lt cursor-pointer text-[13.5px] text-ink-sec hover:text-ink">
-                    <input type="checkbox" name="services" value={opt} checked={idx === 1} class="mt-0.5 accent-moss" />
+                  <label class="flex items-start gap-2.5 p-3 rounded-[12px] bg-[#F7F9FB] hover:bg-[#EFF4F8] cursor-pointer text-[13px] text-ink-sec hover:text-ink transition-colors">
+                    <input type="checkbox" name="services" value={opt} checked={idx === 0} class="mt-0.5 accent-moss" />
                     <span>{opt}</span>
                   </label>
                 ))}
@@ -124,28 +147,28 @@ const hasContact = Boolean(
             </div>
 
             <div>
-              <label for="bf-notes" class="block font-mono-tech text-[11px] uppercase tracking-[0.14em] text-ink-mute mb-2">
+              <label for="bf-notes" class="block text-[12.5px] font-medium text-ink-sec mb-1.5">
                 补充说明（可选）
               </label>
               <textarea
                 id="bf-notes"
                 rows="3"
-                placeholder="如：目标认证等级（WELL 金级 / LEED 铂金等）、现场特殊工况或重点关注问题"
-                class="w-full py-2.5 bg-transparent border-b border-hairline text-[14.5px] text-ink placeholder:text-ink-mute/70 focus:outline-none focus:border-ink"
+                placeholder="如：目标体系等级（WELL 金级 / LEED 铂金等）、现场工况或重点关注条款"
+                class="w-full p-3.5 rounded-[12px] bg-[#F7F9FB] border border-black/[0.08] text-[14px] text-ink placeholder:text-ink-mute focus:outline-none focus:border-moss"
               ></textarea>
             </div>
 
-            <div class="flex flex-wrap items-center gap-4 pt-2">
+            <div class="flex flex-wrap items-center gap-3.5 pt-2">
               <button
                 type="submit"
-                class="px-7 py-3.5 bg-ink text-white text-[14px] font-medium tracking-[0.04em] hover:bg-moss transition-colors cursor-pointer"
+                class="cta-levitate px-7 py-3 text-[14.5px] font-medium cursor-pointer"
               >
                 生成结构化需求摘要
               </button>
               <button
                 type="button"
                 id="copy-brief-btn"
-                class="hidden px-5 py-3.5 border border-ink text-ink text-[14px] font-medium hover:bg-sand transition-colors cursor-pointer"
+                class="hidden px-5 py-3 rounded-full border border-black/15 text-ink text-[14px] font-medium hover:bg-black/[0.03] transition-colors cursor-pointer"
               >
                 一键复制摘要
               </button>
@@ -153,82 +176,77 @@ const hasContact = Boolean(
             </div>
           </form>
 
-          <div id="brief-output-wrap" class="hidden mt-8 pt-6 border-t border-hairline">
-            <div class="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-moss mb-2.5">
-              GENERATED PROJECT BRIEF
-            </div>
+          <div id="brief-output-wrap" class="hidden mt-7 pt-6 border-t border-black/[0.06]">
+            <div class="text-[12.5px] font-medium text-moss mb-2">已生成结构化项目需求摘要</div>
             <pre
               id="brief-output"
-              class="p-5 bg-pure border border-hairline text-[13.5px] text-ink leading-relaxed whitespace-pre-wrap font-sans"
+              class="p-4 rounded-[14px] bg-[#F6F8FA] text-[13.5px] text-ink leading-relaxed whitespace-pre-wrap font-sans"
             ></pre>
           </div>
         </div>
+      </div>
 
-        <!-- Right 5 cols: Restrained Unpopulated Official Channels + Kickoff Process -->
-        <div class="lg:col-span-5 lg:border-l lg:border-hairline lg:pl-12 space-y-12">
-          <div>
-            <div class="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-ink-mute mb-2">
-              OFFICIAL CHANNELS
+      <div class="lg:col-span-5 space-y-6">
+        <div class="soft-card p-6 sm:p-7">
+          <div class="text-[12px] font-medium text-ink-mute mb-1">官方联系渠道</div>
+          <h2 class="text-[19px] font-semibold text-ink mb-4">{SITE.brandZh}</h2>
+
+          <dl class="divide-y divide-black/[0.06] text-[14px]">
+            <div class="py-3 flex items-baseline justify-between gap-4">
+              <dt class="text-ink-mute shrink-0">官方网站</dt>
+              <dd class="font-mono-tech text-ink">{SITE.domain}</dd>
             </div>
-            <h2 class="text-[20px] font-medium text-ink mb-5">{SITE.brandZh}</h2>
-
-            <dl class="divide-y divide-hairline border-y border-hairline text-[14px]">
-              <div class="py-3.5 flex items-baseline justify-between gap-4">
-                <dt class="text-ink-mute shrink-0">官方网站</dt>
-                <dd class="font-mono-tech text-ink">{SITE.domain}</dd>
-              </div>
-              <div class="py-3.5 flex items-baseline justify-between gap-4">
-                <dt class="text-ink-mute shrink-0">服务覆盖</dt>
-                <dd class="text-ink text-right">上海 · 香港 · 中国内地及东南亚</dd>
-              </div>
-              <div class="py-3.5 flex items-baseline justify-between gap-4">
-                <dt class="text-ink-mute shrink-0">商务邮箱</dt>
-                <dd class="text-right">
-                  {SITE.contact.email ? (
-                    <a href={`mailto:${SITE.contact.email}`} class="font-mono-tech text-moss hover:underline">
-                      {SITE.contact.email}
-                    </a>
-                  ) : (
-                    <span class="font-mono-tech text-ink-mute">—</span>
-                  )}
-                </dd>
-              </div>
-              <div class="py-3.5 flex items-baseline justify-between gap-4">
-                <dt class="text-ink-mute shrink-0">办公地址</dt>
-                <dd class="text-right">
-                  {SITE.contact.shanghaiAddress || SITE.contact.hkAddress ? (
-                    <span class="text-ink">
-                      {[SITE.contact.shanghaiAddress, SITE.contact.hkAddress].filter(Boolean).join(' / ')}
-                    </span>
-                  ) : (
-                    <span class="font-mono-tech text-ink-mute">—</span>
-                  )}
-                </dd>
-              </div>
-            </dl>
-
-            {!hasContact && (
-              <p class="mt-4 text-[13px] text-ink-mute leading-relaxed">
-                官方联系渠道持续更新中，您可先通过左侧需求梳理工具整理项目基本信息与拟对接技术专项。
-              </p>
-            )}
-          </div>
-
-          <div>
-            <div class="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-ink-mute mb-4">
-              KICKOFF PROCESS · 四步启动流程
+            <div class="py-3 flex items-baseline justify-between gap-4">
+              <dt class="text-ink-mute shrink-0">服务覆盖</dt>
+              <dd class="text-ink text-right">上海 · 香港 · 中国内地及东南亚</dd>
             </div>
-            <div class="divide-y divide-hairline border-y border-hairline">
-              {KICKOFF_STEPS.map((st) => (
-                <div class="py-4 flex items-baseline gap-4">
-                  <span class="font-mono-tech text-[12.5px] text-moss shrink-0">{st.step}</span>
-                  <div>
-                    <div class="text-[15px] font-medium text-ink">{st.title}</div>
-                    <p class="text-[13px] text-ink-sec mt-1 leading-relaxed">{st.detail}</p>
-                  </div>
+            <div class="py-3 flex items-baseline justify-between gap-4">
+              <dt class="text-ink-mute shrink-0">商务邮箱</dt>
+              <dd class="text-right">
+                {SITE.contact.email ? (
+                  <a href={`mailto:${SITE.contact.email}`} class="font-mono-tech text-moss hover:underline">
+                    {SITE.contact.email}
+                  </a>
+                ) : (
+                  <span class="font-mono-tech text-ink-mute">—</span>
+                )}
+              </dd>
+            </div>
+            <div class="py-3 flex items-baseline justify-between gap-4">
+              <dt class="text-ink-mute shrink-0">办公地址</dt>
+              <dd class="text-right">
+                {SITE.contact.shanghaiAddress || SITE.contact.hkAddress ? (
+                  <span class="text-ink">
+                    {[SITE.contact.shanghaiAddress, SITE.contact.hkAddress].filter(Boolean).join(' / ')}
+                  </span>
+                ) : (
+                  <span class="font-mono-tech text-ink-mute">—</span>
+                )}
+              </dd>
+            </div>
+          </dl>
+
+          {!hasContact && (
+            <p class="mt-4 text-[13px] text-ink-mute leading-relaxed">
+              官方联系渠道持续更新中，您可先通过左侧需求梳理工具整理项目基本信息与拟对接技术专项。
+            </p>
+          )}
+        </div>
+
+        <div class="soft-card p-6 sm:p-7">
+          <div class="text-[15px] font-semibold text-ink mb-4">四步启动流程</div>
+          <div class="divide-y divide-black/[0.06]">
+            {KICKOFF_STEPS.map((st) => (
+              <div class="py-3.5 flex items-start gap-3.5">
+                <span class="font-mono-tech text-[12px] font-semibold text-moss bg-white px-2.5 py-0.5 rounded-full shrink-0 mt-0.5">
+                  {st.step}
+                </span>
+                <div>
+                  <div class="text-[14.5px] font-semibold text-ink">{st.title}</div>
+                  <p class="text-[13px] text-ink-sec mt-1 leading-relaxed">{st.detail}</p>
                 </div>
-              ))}
-            </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>
@@ -260,7 +278,7 @@ const hasContact = Boolean(
       `2. 所在城市：${city}`,
       `3. 建筑面积：${area}`,
       `4. 目标节点：${timeline}`,
-      '5. 拟对接技术专项：',
+      '5. 拟对接验证与技术专项：',
       checked.length > 0 ? checked.join('\n') : '· 待技术团队协助评估建议',
       `6. 补充说明：${notes}`,
     ].join('\n');

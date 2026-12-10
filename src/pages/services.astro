@@ -1,11 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageMasthead from '../components/PageMasthead.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import LifecycleMatrix from '../components/LifecycleMatrix.astro';
 import InteractiveWellPlan from '../components/InteractiveWellPlan.astro';
 import InteractiveLcaExplorer from '../components/InteractiveLcaExplorer.astro';
+import { CERT_SYSTEMS, SITE } from '../data/site';
 import { SERVICE_PILLARS, WELL_WORKFLOW_STEPS } from '../data/services';
-import { SITE } from '../data/site';
 import { withBase } from '../utils/url';
 
 const byId = Object.fromEntries(SERVICE_PILLARS.map((s) => [s.id, s]));
@@ -20,251 +21,193 @@ const becxPhotos = [
 
 <BaseLayout
   title={`技术服务与现场实测｜${SITE.brandShortZh}`}
-  description="智禹七大核心技术服务：绿色建筑全过程咨询与物理模拟、WELL 官方性能验证、建筑声学检测、绿色建材管控、Cx/BECx 调试与气密诊断、建筑 LCA 与 7×24 IAQ 监测。"
+  description="智禹核心验证与专项技术体系：WELL 官方性能验证（PV）、LEED 竣工空气质量检测与 7×24 监测、建筑 LCA 隐含碳核算、Cx/BECx 机电外围护调试气密诊断、建筑声学实测、低挥发建材检测与物理模拟技术协同。"
   currentPath="/services"
 >
-  <!-- Top Header + Minimal Hairline Jump Index -->
-  <section class="pt-16 pb-12 bg-canvas border-b border-hairline">
-    <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
-      <SectionHeader
-        as="h1"
-        indexLabel="02 — DISCIPLINES"
-        title="全过程绿色建筑咨询与七大现场实测专项"
-        subtitle="围绕前期建筑物理模拟、源头建材管控、施工期调试见证、竣工官方性能实测与运营期持续监测构建闭环交付体系。"
-      />
-
-      <div class="pt-8 flex flex-wrap gap-x-7 gap-y-3">
-        {SERVICE_PILLARS.map((svc) => (
-          <a href={`#${svc.id}`} class="group inline-flex items-baseline gap-2 text-[14px] text-ink-sec hover:text-ink transition-colors">
-            <span class="font-mono-tech text-[11.5px] text-ink-mute group-hover:text-moss">{svc.code}</span>
-            <span>{svc.shortTitle}</span>
-          </a>
-        ))}
-      </div>
+  <PageMasthead
+    title="WELL 官方性能验证与 LEED 专项体系"
+    subtitle="以独立第三方现场实测、建筑隐含碳核算与物理量化模拟为核心，协助业主、设计团队及顾问伙伴打通从图纸技术指标到官方获证的完整验证闭环。"
+  >
+    <div class="mt-8 flex flex-wrap gap-2.5">
+      {SERVICE_PILLARS.map((svc) => (
+        <a
+          href={`#${svc.id}`}
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/85 border border-black/[0.08] text-[13.5px] text-ink hover:bg-[#151823] hover:text-white hover:border-[#151823] transition-colors shadow-[0_4px_14px_rgba(20,40,65,0.04)]"
+        >
+          <span class="font-mono-tech text-[11.5px] opacity-60">{svc.code}</span>
+          <span>{svc.shortTitle}</span>
+        </a>
+      ))}
     </div>
-  </section>
+  </PageMasthead>
 
-  <!-- Lifecycle Matrix -->
-  <section class="py-16 sm:py-20 bg-pure border-b border-hairline">
-    <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
-      <LifecycleMatrix instanceId="services-lifecycle" />
-    </div>
-  </section>
-
-  <!-- 01 Consulting & Simulation -->
-  <section id="consulting-simulation" class="scroll-mt-24 py-18 sm:py-24 bg-canvas border-b border-hairline reveal">
-    <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
+  <!-- ================= 01 · WELL OFFICIAL PERFORMANCE VERIFICATION ================= -->
+  <section id="well-pv" class="scroll-mt-24 py-14 sm:py-20 bg-pure">
+    <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
       <SectionHeader
-        indexLabel="DISCIPLINE 01"
-        title={byId['consulting-simulation'].title}
-        subtitle={byId['consulting-simulation'].summary}
-      />
-
-      <div class="pt-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-        <div class="lg:col-span-7 divide-y divide-hairline border-b border-hairline">
-          {byId['consulting-simulation'].highlights.map((h, i) => (
-            <div class="py-6 first:pt-0">
-              <div class="flex items-baseline gap-4">
-                <span class="font-mono-tech text-[12.5px] text-moss">0{i + 1}</span>
-                <div>
-                  <h3 class="text-[18px] font-medium text-ink">{h.title}</h3>
-                  <p class="text-[14.5px] text-ink-sec leading-[1.82] mt-2">{h.detail}</p>
-                </div>
-              </div>
-            </div>
-          ))}
-          <div class="py-5 font-mono-tech text-[12px] text-ink-mute">
-            {byId['consulting-simulation'].standards.join('  ·  ')}
-          </div>
-        </div>
-
-        <div class="lg:col-span-5">
-          <div class="aspect-[4/3] overflow-hidden bg-sand">
-            <img
-              src={withBase(byId['consulting-simulation'].image)}
-              alt={byId['consulting-simulation'].imageCaption}
-              loading="lazy"
-              class="w-full h-full object-cover"
-            />
-          </div>
-          <div class="mt-4 text-[13px] text-ink-mute">{byId['consulting-simulation'].imageCaption}</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 02 WELL Official Performance Verification -->
-  <section id="well-pv" class="scroll-mt-24 py-18 sm:py-24 bg-sand border-b border-hairline reveal">
-    <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
-      <SectionHeader
-        indexLabel="DISCIPLINE 02 · IWBI WELL PTO"
-        title="WELL 官方性能验证（PV）：五维参数、布点采样与质控流程"
+        title="WELL 官方性能验证与认证前预检测（PV / Pre-PV）"
         subtitle="由 IWBI 认证 WELL PTA 工程师团队独立执行，覆盖 WELL v2 与 WELL Core 正式性能验证及三年期再认证实测，严格遵循 IWBI Performance Verification Guidebook、ASHRAE 55 与 IEC / ISO 现场标准。"
       />
 
-      <div class="pt-12">
+      <div class="mt-9">
         <InteractiveWellPlan showTimeline={true} />
       </div>
 
-      <!-- Sampling & 17025 Lab Real Photography + 4-Step Execution -->
-      <div class="mt-16 pt-12 border-t border-hairline grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-        <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-8">
-          <div>
-            <div class="aspect-[16/10] overflow-hidden bg-pure">
+      <div class="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-6">
+          <div class="soft-card p-4">
+            <div class="aspect-[16/10] rounded-[14px] overflow-hidden bg-sand">
               <img
                 src={withBase('/images/svc-well-water-prep.webp')}
                 alt="饮用水样与理化检测准备"
                 loading="lazy"
-                class="w-full h-full object-cover"
+                class="w-full h-full object-cover arch-photo"
               />
             </div>
-            <div class="mt-3 text-[13.5px] font-medium text-ink">饮用水样与理化检测准备</div>
+            <div class="mt-3 px-1 text-[13.5px] font-medium text-ink">饮用水样与理化检测准备</div>
           </div>
-          <div>
-            <div class="aspect-[16/10] overflow-hidden bg-pure">
+          <div class="soft-card p-4">
+            <div class="aspect-[16/10] rounded-[14px] overflow-hidden bg-sand">
               <img
                 src={withBase('/images/svc-well-17025-lab.webp')}
                 alt="ISO/IEC 17025 认可实验室分析"
                 loading="lazy"
-                class="w-full h-full object-cover"
+                class="w-full h-full object-cover arch-photo"
               />
             </div>
-            <div class="mt-3 text-[13.5px] font-medium text-ink">ISO/IEC 17025 认可实验室分析</div>
+            <div class="mt-3 px-1 text-[13.5px] font-medium text-ink">ISO/IEC 17025 认可实验室分析</div>
           </div>
         </div>
 
-        <div class="lg:col-span-7 divide-y divide-hairline border-t border-b border-hairline">
+        <div class="lg:col-span-7 space-y-4">
           {WELL_WORKFLOW_STEPS.map((st) => (
-            <div class="py-6 flex items-baseline gap-6">
-              <span class="font-mono-tech text-[13px] text-moss shrink-0">{st.code}</span>
-              <div class="min-w-0">
+            <div class="soft-card p-6 flex items-start gap-5">
+              <span class="font-mono-tech text-[13px] font-semibold text-moss bg-white px-2.5 py-1 rounded-full shrink-0">
+                {st.code}
+              </span>
+              <div class="min-w-0 flex-1">
                 <div class="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 class="text-[18px] font-medium text-ink">{st.title}</h3>
-                  <span class="font-mono-tech text-[12px] text-champagne">{st.timing}</span>
+                  <h3 class="text-[17px] font-semibold text-ink">{st.title}</h3>
+                  <span class="text-[12.5px] font-medium text-moss">{st.timing}</span>
                 </div>
-                <p class="text-[14.5px] text-ink-sec leading-[1.82] mt-2">{st.detail}</p>
+                <p class="text-[14px] text-ink-sec leading-[1.78] mt-1.5">{st.detail}</p>
               </div>
             </div>
           ))}
+
+          <div class="soft-card p-5 flex flex-wrap items-center justify-between gap-3">
+            <div class="text-[13.5px] text-ink-sec">
+              <span class="font-medium text-ink">标准交付成果：</span>
+              {byId['well-pv'].deliverables.join(' · ')}
+            </div>
+            <a href={withBase('/projects/invesco-hk')} class="text-[13.5px] font-medium text-moss hover:text-ink shrink-0">
+              代表实证：景顺投资香港 →
+            </a>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 03 Building Acoustics -->
-  <section id="acoustics" class="scroll-mt-24 py-18 sm:py-24 bg-canvas border-b border-hairline reveal">
-    <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
+  <!-- ================= 02 · LEED IAQ TESTING & 7x24 MONITORING ================= -->
+  <section id="leed-iaq" class="scroll-mt-24 py-16 sm:py-22 bg-pure reveal">
+    <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
       <SectionHeader
-        indexLabel="DISCIPLINE 03"
-        title={byId['acoustics'].title}
-        subtitle={byId['acoustics'].summary}
+        title={byId['leed-iaq'].title}
+        subtitle={byId['leed-iaq'].summary}
       />
 
-      <div class="pt-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-        <div class="lg:col-span-4">
-          <div class="aspect-[4/5] overflow-hidden bg-sand">
+      <div class="mt-9 stage-sky p-5 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <div class="lg:col-span-5 stage-window p-5 flex flex-col justify-between gap-4">
+          <div class="aspect-[16/10] rounded-[12px] overflow-hidden bg-sand">
             <img
-              src={withBase(byId['acoustics'].image)}
-              alt={byId['acoustics'].imageCaption}
+              src={withBase(byId['leed-iaq'].image)}
+              alt={byId['leed-iaq'].imageCaption}
               loading="lazy"
-              class="w-full h-full object-cover"
+              class="w-full h-full object-cover arch-photo"
             />
           </div>
-          <div class="mt-4 font-mono-tech text-[11.5px] text-ink-mute leading-relaxed">
-            {byId['acoustics'].standards.join(' · ')}
+          <div class="p-4 rounded-[12px] bg-[#F4F8FC] text-[13px] text-ink-sec leading-[1.75]">
+            <span class="font-medium text-ink">竣工采样 vs 大风量冲刷：</span>
+            对于工期紧张或空调冷热负荷较高的商业与办公项目，采用 LEED EQ 空气检测路径可在较短测试窗口内直接出具 17025 实验室量化数据，避免连续多日满负荷冲刷带来的能耗与排期压力。
+          </div>
+          <div class="text-[12px] text-ink-mute leading-relaxed">
+            {byId['leed-iaq'].standards.join(' · ')}
           </div>
         </div>
 
-        <div class="lg:col-span-8 divide-y divide-hairline border-t border-b border-hairline">
-          <div class="py-6">
-            <div class="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-champagne mb-2">ENGINEERING PRINCIPLE</div>
-            <h3 class="text-[18px] font-medium text-ink">实验室隔声值与现场实测值的工程差异</h3>
-            <p class="text-[14.5px] text-ink-sec leading-[1.82] mt-2">
-              轻质隔墙实验室 STC/Rw 值基于理想边界测得；现场施工中吊顶通槽、门缝密封及管线穿墙等侧向传声路径，常致实测隔声衰减 10–15 dB，需通过 1 级声级计与标准声源现场实测核验真实声学性能并定位漏声环节。
-            </p>
-          </div>
-          {byId['acoustics'].highlights.map((h, i) => (
-            <div class="py-6 flex items-baseline gap-5">
-              <span class="font-mono-tech text-[12.5px] text-moss shrink-0">0{i + 1}</span>
-              <div>
-                <h4 class="text-[18px] font-medium text-ink">{h.title}</h4>
-                <p class="text-[14.5px] text-ink-sec leading-[1.82] mt-2">{h.detail}</p>
+        <div class="lg:col-span-7 stage-window p-6 sm:p-7 flex flex-col justify-between gap-6">
+          <div class="divide-y divide-black/[0.06]">
+            {byId['leed-iaq'].highlights.map((h, i) => (
+              <div class:list={['flex items-start gap-4', i === 0 ? 'pb-5' : 'py-5']}>
+                <span class="font-mono-tech text-[12px] text-moss font-semibold mt-1 shrink-0">0{i + 1}</span>
+                <div>
+                  <h3 class="text-[17px] font-semibold text-ink">{h.title}</h3>
+                  <p class="text-[14px] text-ink-sec leading-[1.78] mt-1.5">{h.detail}</p>
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
+
+          <div class="pt-4 border-t border-black/[0.06] flex flex-wrap items-center justify-between gap-3 text-[13.5px]">
+            <span class="text-ink-sec">
+              <strong class="font-medium text-ink">标准交付件：</strong>{byId['leed-iaq'].deliverables.join(' · ')}
+            </span>
+            <a href={withBase('/projects/hk-iaq-monitoring')} class="font-medium text-moss hover:text-ink shrink-0">
+              实证：香港 11 台 IAQ 监测 →
+            </a>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 04 Green Materials -->
-  <section id="green-materials" class="scroll-mt-24 py-18 sm:py-24 bg-pure border-b border-hairline reveal">
-    <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
+  <!-- ================= 03 · BUILDING LCA ================= -->
+  <section id="building-lca" class="scroll-mt-24 py-16 sm:py-22 bg-pure reveal">
+    <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
       <SectionHeader
-        indexLabel="DISCIPLINE 04"
-        title={byId['green-materials'].title}
-        subtitle={byId['green-materials'].summary}
+        title={byId['building-lca'].title}
+        subtitle={byId['building-lca'].summary}
       />
 
-      <div class="pt-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-        <div class="lg:col-span-7 divide-y divide-hairline border-t border-b border-hairline">
-          {byId['green-materials'].highlights.map((h, i) => (
-            <div class="py-6 flex items-baseline gap-5">
-              <span class="font-mono-tech text-[12.5px] text-moss shrink-0">0{i + 1}</span>
-              <div>
-                <h3 class="text-[18px] font-medium text-ink">{h.title}</h3>
-                <p class="text-[14.5px] text-ink-sec leading-[1.82] mt-2">{h.detail}</p>
-              </div>
-            </div>
-          ))}
-          <div class="py-5 font-mono-tech text-[12px] text-ink-mute">
-            {byId['green-materials'].standards.join('  ·  ')}
-          </div>
-        </div>
+      <div class="mt-9">
+        <InteractiveLcaExplorer />
+      </div>
 
-        <div class="lg:col-span-5">
-          <div class="aspect-[4/3] overflow-hidden bg-sand">
-            <img
-              src={withBase(byId['green-materials'].image)}
-              alt={byId['green-materials'].imageCaption}
-              loading="lazy"
-              class="w-full h-full object-cover"
-            />
-          </div>
-          <div class="mt-3.5 text-[13.5px] text-ink-mute">
-            覆盖涂料、胶粘剂、人造板、地毯、密封胶及办公家具全品类环保源头管控。
-          </div>
-        </div>
+      <div class="mt-5 soft-card px-6 py-4 flex flex-wrap items-center justify-between gap-3 text-[13.5px]">
+        <span class="text-ink-sec">
+          <strong class="font-medium text-ink">标准交付成果：</strong>{byId['building-lca'].deliverables.join(' · ')}
+        </span>
+        <span class="font-mono-tech text-[12px] text-ink-mute">{byId['building-lca'].standards.join(' · ')}</span>
       </div>
     </div>
   </section>
 
-  <!-- 05 Cx / BECx & Envelope Diagnostics -->
-  <section id="commissioning-becx" class="scroll-mt-24 py-18 sm:py-24 bg-canvas border-b border-hairline reveal">
-    <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
+  <!-- ================= 04 · CX / BECX & ENVELOPE DIAGNOSTICS ================= -->
+  <section id="commissioning-becx" class="scroll-mt-24 py-16 sm:py-22 bg-pure reveal">
+    <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
       <SectionHeader
-        indexLabel="DISCIPLINE 05"
         title={byId['commissioning-becx'].title}
         subtitle={byId['commissioning-becx'].summary}
       />
 
-      <div class="pt-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-        <div class="lg:col-span-6 grid grid-cols-2 gap-5">
+      <div class="mt-9 stage-warm p-5 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <div class="lg:col-span-6 grid grid-cols-2 gap-4">
           {becxPhotos.map((ph) => (
             <button
               type="button"
               data-lightbox-src={withBase(ph.src)}
               data-lightbox-caption={ph.label}
-              class="group text-left block cursor-zoom-in"
+              class="group stage-window p-3 text-left flex flex-col justify-between cursor-zoom-in"
             >
-              <div class:list={['aspect-[4/3] overflow-hidden', ph.contain ? 'bg-pure p-3 flex items-center justify-center' : 'bg-sand']}>
+              <div class:list={['aspect-[4/3] rounded-[10px] overflow-hidden', ph.contain ? 'bg-[#F6F7F8] p-2 flex items-center justify-center' : 'bg-sand']}>
                 <img
                   src={withBase(ph.src)}
                   alt={ph.label}
                   loading="lazy"
                   class:list={[
                     'gallery-img',
-                    ph.contain ? 'max-h-full w-auto object-contain' : 'w-full h-full object-cover',
+                    ph.contain ? 'max-h-full w-auto object-contain mix-blend-multiply' : 'w-full h-full object-cover arch-photo',
                   ]}
                 />
               </div>
@@ -273,78 +216,183 @@ const becxPhotos = [
           ))}
         </div>
 
-        <div class="lg:col-span-6 divide-y divide-hairline border-t border-b border-hairline">
-          {byId['commissioning-becx'].highlights.map((h, i) => (
-            <div class="py-6 flex items-baseline gap-5">
-              <span class="font-mono-tech text-[12.5px] text-moss shrink-0">0{i + 1}</span>
-              <div>
-                <h3 class="text-[18px] font-medium text-ink">{h.title}</h3>
-                <p class="text-[14.5px] text-ink-sec leading-[1.82] mt-2">{h.detail}</p>
+        <div class="lg:col-span-6 stage-window p-6 sm:p-7 flex flex-col justify-between gap-5">
+          <div class="divide-y divide-black/[0.06]">
+            {byId['commissioning-becx'].highlights.map((h, i) => (
+              <div class:list={['flex items-start gap-4', i === 0 ? 'pb-5' : 'py-5']}>
+                <span class="font-mono-tech text-[12px] text-moss font-semibold mt-1 shrink-0">0{i + 1}</span>
+                <div>
+                  <h3 class="text-[17px] font-semibold text-ink">{h.title}</h3>
+                  <p class="text-[14px] text-ink-sec leading-[1.78] mt-1.5">{h.detail}</p>
+                </div>
               </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 06 Building LCA -->
-  <section id="building-lca" class="scroll-mt-24 py-18 sm:py-24 bg-sand border-b border-hairline reveal">
-    <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
-      <SectionHeader
-        indexLabel="DISCIPLINE 06"
-        title={byId['building-lca'].title}
-        subtitle={byId['building-lca'].summary}
-      />
-
-      <div class="pt-12">
-        <InteractiveLcaExplorer />
-      </div>
-    </div>
-  </section>
-
-  <!-- 07 7x24 IAQ Monitoring -->
-  <section id="iaq-monitoring" class="scroll-mt-24 py-18 sm:py-24 bg-canvas reveal">
-    <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
-      <SectionHeader
-        indexLabel="DISCIPLINE 07"
-        title={byId['iaq-monitoring'].title}
-        subtitle={byId['iaq-monitoring'].summary}
-      />
-
-      <div class="pt-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-        <div class="lg:col-span-5">
-          <div class="aspect-[4/3] overflow-hidden bg-sand">
-            <img
-              src={withBase(byId['iaq-monitoring'].image)}
-              alt={byId['iaq-monitoring'].imageCaption}
-              loading="lazy"
-              class="w-full h-full object-cover"
-            />
+            ))}
           </div>
-          <div class="mt-4 font-mono-tech text-[12px] text-ink-mute">
-            甲醛 HCHO · PM2.5 · CO₂ · TVOC · 温度 · 相对湿度
-          </div>
-        </div>
 
-        <div class="lg:col-span-7 divide-y divide-hairline border-t border-b border-hairline">
-          {byId['iaq-monitoring'].highlights.map((h, i) => (
-            <div class="py-6 flex items-baseline gap-5">
-              <span class="font-mono-tech text-[12.5px] text-moss shrink-0">0{i + 1}</span>
-              <div>
-                <h3 class="text-[18px] font-medium text-ink">{h.title}</h3>
-                <p class="text-[14.5px] text-ink-sec leading-[1.82] mt-2">{h.detail}</p>
-              </div>
-            </div>
-          ))}
-          <div class="py-6 flex flex-wrap items-center justify-between gap-4 text-[14px]">
-            <span class="text-ink-sec">实证项目：香港跨国办公 11 台终端 7×24 连续监测</span>
-            <a href={withBase('/projects/hk-iaq-monitoring')} class="editorial-link font-medium text-moss hover:text-ink">
-              <span>查看案例详情</span>
-              <span>→</span>
+          <div class="pt-4 border-t border-black/[0.06] flex flex-wrap items-center justify-between gap-3 text-[13.5px]">
+            <span class="text-ink-mute text-[12px]">{byId['commissioning-becx'].standards.slice(0, 4).join(' · ')}</span>
+            <a href={withBase('/projects/siemens-nanjing')} class="font-medium text-moss hover:text-ink shrink-0">
+              实证：南京西门子全周期调试 →
             </a>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 05 · BUILDING ACOUSTICS ================= -->
+  <section id="acoustics" class="scroll-mt-24 py-16 sm:py-22 bg-pure reveal">
+    <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
+      <SectionHeader
+        title={byId['acoustics'].title}
+        subtitle={byId['acoustics'].summary}
+      />
+
+      <div class="mt-9 stage-stone p-5 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <div class="lg:col-span-4 stage-window p-4 flex flex-col justify-between gap-4">
+          <div class="aspect-[4/4.6] rounded-[12px] overflow-hidden bg-sand">
+            <img
+              src={withBase(byId['acoustics'].image)}
+              alt={byId['acoustics'].imageCaption}
+              loading="lazy"
+              class="w-full h-full object-cover arch-photo"
+            />
+          </div>
+          <div class="text-[12px] text-ink-mute leading-relaxed">
+            {byId['acoustics'].standards.join(' · ')}
+          </div>
+        </div>
+
+        <div class="lg:col-span-8 stage-window p-6 sm:p-7 flex flex-col justify-between gap-5">
+          <div class="p-4 rounded-[12px] bg-[#F3F6FA]">
+            <h3 class="text-[16px] font-semibold text-ink">实验室隔声值与现场实测值的工程差异</h3>
+            <p class="text-[13.5px] text-ink-sec leading-[1.78] mt-1.5">
+              轻质隔墙实验室 STC/Rw 值基于理想边界测得；现场施工中吊顶通槽、门缝密封及管线穿墙等侧向传声路径，常致实测隔声衰减 10–15 dB，需通过 1 级声级计与标准声源现场实测核验真实声学性能并定位漏声环节。
+            </p>
+          </div>
+
+          <div class="divide-y divide-black/[0.06]">
+            {byId['acoustics'].highlights.map((h, i) => (
+              <div class="py-4 flex items-start gap-4">
+                <span class="font-mono-tech text-[12px] text-moss font-semibold mt-1 shrink-0">0{i + 1}</span>
+                <div>
+                  <h4 class="text-[16.5px] font-semibold text-ink">{h.title}</h4>
+                  <p class="text-[14px] text-ink-sec leading-[1.78] mt-1">{h.detail}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div class="pt-3 border-t border-black/[0.06] text-[13.5px] text-ink-sec">
+            <strong class="font-medium text-ink">标准交付成果：</strong>{byId['acoustics'].deliverables.join(' · ')}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 06 · GREEN MATERIALS VOC ================= -->
+  <section id="green-materials" class="scroll-mt-24 py-16 sm:py-22 bg-pure reveal">
+    <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
+      <SectionHeader
+        title={byId['green-materials'].title}
+        subtitle={byId['green-materials'].summary}
+      />
+
+      <div class="mt-9 stage-mint p-5 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <div class="lg:col-span-7 stage-window p-6 sm:p-7 flex flex-col justify-between gap-5">
+          <div class="divide-y divide-black/[0.06]">
+            {byId['green-materials'].highlights.map((h, i) => (
+              <div class:list={['flex items-start gap-4', i === 0 ? 'pb-5' : 'py-5']}>
+                <span class="font-mono-tech text-[12px] text-moss font-semibold mt-1 shrink-0">0{i + 1}</span>
+                <div>
+                  <h3 class="text-[17px] font-semibold text-ink">{h.title}</h3>
+                  <p class="text-[14px] text-ink-sec leading-[1.78] mt-1.5">{h.detail}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div class="pt-3 border-t border-black/[0.06] text-[12.5px] text-ink-mute">
+            {byId['green-materials'].standards.join(' · ')}
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 stage-window p-5 flex flex-col justify-between gap-4">
+          <div class="aspect-[16/10] rounded-[12px] overflow-hidden bg-sand">
+            <img
+              src={withBase(byId['green-materials'].image)}
+              alt={byId['green-materials'].imageCaption}
+              loading="lazy"
+              class="w-full h-full object-cover arch-photo"
+            />
+          </div>
+          <p class="text-[13.5px] text-ink-sec leading-relaxed">
+            覆盖涂料、胶粘剂、人造板、地毯、密封胶及办公家具全品类低挥发检测与合规台账核验。
+          </p>
+          <div class="text-[13px] text-ink-sec pt-3 border-t border-black/[0.06]">
+            <strong class="font-medium text-ink">交付成果：</strong>{byId['green-materials'].deliverables.join(' · ')}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 07 · SIMULATION & MULTI-SYSTEM TECHNICAL COORDINATION ================= -->
+  <section id="simulation-advisory" class="scroll-mt-24 py-16 sm:py-24 bg-pure reveal">
+    <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
+      <SectionHeader
+        title={byId['simulation-advisory'].title}
+        subtitle={byId['simulation-advisory'].summary}
+      />
+
+      <div class="mt-9 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div class="lg:col-span-7 soft-card p-6 sm:p-7 flex flex-col justify-between gap-5">
+          <div class="divide-y divide-black/[0.06]">
+            {byId['simulation-advisory'].highlights.map((h, i) => (
+              <div class:list={['flex items-start gap-4', i === 0 ? 'pb-5' : 'py-5']}>
+                <span class="font-mono-tech text-[12px] text-moss font-semibold mt-1 shrink-0">0{i + 1}</span>
+                <div>
+                  <h3 class="text-[17px] font-semibold text-ink">{h.title}</h3>
+                  <p class="text-[14px] text-ink-sec leading-[1.78] mt-1.5">{h.detail}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div class="flex flex-wrap gap-2 pt-3 border-t border-black/[0.06]">
+            {CERT_SYSTEMS.map((sys) => (
+              <span class="px-3 py-1 rounded-full bg-white text-[12px] text-ink-sec">{sys}</span>
+            ))}
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 soft-card p-5 flex flex-col justify-between gap-4">
+          <div class="aspect-[16/10] rounded-[14px] overflow-hidden bg-pure">
+            <img
+              src={withBase(byId['simulation-advisory'].image)}
+              alt={byId['simulation-advisory'].imageCaption}
+              loading="lazy"
+              class="w-full h-full object-cover arch-photo"
+            />
+          </div>
+          <div class="text-[13.5px] text-ink-sec leading-relaxed">
+            {byId['simulation-advisory'].imageCaption}
+          </div>
+          <a href={withBase('/projects/one-taikoo-place')} class="text-[13.5px] font-medium text-moss hover:text-ink">
+            代表实证：香港太古坊壹号三重铂金 →
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-16">
+        <div class="mb-7 max-w-3xl">
+          <h3 class="text-[24px] sm:text-[28px] font-semibold text-ink tracking-[-0.015em]">
+            项目跨阶段技术介入节点
+          </h3>
+          <p class="text-[15.5px] text-ink-sec mt-2">
+            支持针对单一验证或核算专项灵活切入，亦可在新建或改造项目中按关键节点提供跨阶段性能技术把关。
+          </p>
+        </div>
+        <LifecycleMatrix instanceId="services-lifecycle" />
       </div>
     </div>
   </section>

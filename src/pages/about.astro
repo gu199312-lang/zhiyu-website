@@ -1,98 +1,65 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageMasthead from '../components/PageMasthead.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import { SITE } from '../data/site';
 import { withBase } from '../utils/url';
 
 const kpiList = [
   { value: '14+', label: '年深耕 · 2012 创立于上海' },
-  { value: '3', label: '国际官方资质与会员身份' },
-  { value: '7', label: '现场实测与诊断专项' },
-  { value: '100+', label: '跨业态绿建与健康实战项目' },
+  { value: '3', label: '重国际官方验证与会员资质' },
+  { value: '7', label: '大现场实测与技术核算专项' },
+  { value: '100+', label: '跨业态获证与现场实测项目' },
 ];
 
 const capabilities = [
   {
     code: '01',
-    title: '2012 年上海起步，深耕绿建与实测',
-    detail: '十四余年专注可持续与健康建筑领域，持续服务商业开发商、企业业主与跨国租户，协助落实可核验的竣工建筑性能。',
+    title: '现场实测与审图口径双通',
+    detail: '十四年沪港及亚太百余项目实战，既握有一线计量级现场实测数据，也熟稔 LEED、WELL、BREEAM 与中国绿建底层条文与官方审核尺度。',
   },
   {
     code: '02',
-    title: '模拟、调试与现场实测一体化交付',
-    detail: '贯通设计前期的建筑物理模拟与隐含碳核算、施工期机电与外围护调试（Cx/BECx），以及竣工与运营期七大现场实测专项。',
+    title: '独立第三方官方验证资质',
+    detail: '同时具备 IWBI WELL 官方性能验证机构（WELL PTO）、USGBC 组织会员与 GBCI LEED Residential Provider 三重官方身份。',
   },
   {
     code: '03',
-    title: '熟悉多套国际与中国建筑标准体系',
-    detail: '长期执行 LEED、WELL、BREEAM、中国绿建标识、RESET Air、TREES、TRUE 零废弃与零碳建筑评估，结合定位匹配务实路径。',
+    title: 'WELL 与 LEED 核心专项全覆盖',
+    detail: '围绕 WELL 五维 PV、LEED 竣工空气质量实测、建筑 LCA 隐含碳、机电外围护调试气密、声学与低挥发建材构建完整验证工具链。',
   },
   {
     code: '04',
-    title: '立足上海与香港，辐射东南亚项目',
-    detail: '依托沪港甲级写字楼、外资金融办公、生命科学、高端住宅与工业厂房成熟交付经验，同步支持区域跨国项目技术与实测落地。',
+    title: '立足上海与香港，辐射东南亚',
+    detail: '持续服务商业开发商、跨国企业业主、建筑设计院及绿建顾问合作伙伴，支撑从前期模拟校核到现场获证的跨区域项目落地。',
   },
 ];
 
 const certs = [
-  {
-    src: '/images/cred-usgbc-member.webp',
-    title: 'USGBC 组织会员证书',
-    sub: 'USGBC Organizational Member',
-  },
-  {
-    src: '/images/cred-well-pta-1.webp',
-    title: 'WELL PTA 认证工程师证书（代表一）',
-    sub: 'IWBI Performance Testing Agent',
-  },
-  {
-    src: '/images/cred-well-pta-2.webp',
-    title: 'WELL PTA 认证工程师证书（代表二）',
-    sub: 'IWBI Performance Testing Agent',
-  },
-  {
-    src: '/images/cred-well-pta-3.webp',
-    title: 'WELL PTA 认证工程师证书（代表三）',
-    sub: 'IWBI Performance Testing Agent',
-  },
+  { src: '/images/cred-usgbc-member.webp', title: 'USGBC 组织会员证书', sub: 'USGBC Organizational Member' },
+  { src: '/images/cred-well-pta-1.webp', title: 'WELL PTA 认证工程师证书（代表一）', sub: 'IWBI Performance Testing Agent' },
+  { src: '/images/cred-well-pta-2.webp', title: 'WELL PTA 认证工程师证书（代表二）', sub: 'IWBI Performance Testing Agent' },
+  { src: '/images/cred-well-pta-3.webp', title: 'WELL PTA 认证工程师证书（代表三）', sub: 'IWBI Performance Testing Agent' },
 ];
 ---
 
 <BaseLayout
   title={`关于智禹｜${SITE.brandShortZh}`}
-  description="了解智禹企业管理咨询有限公司的发展脉络、IWBI WELL PTO、USGBC 组织会员与 LEED Residential Provider 官方资质及 17025 实验室协作网络。"
+  description="了解智禹企业管理咨询有限公司的现场实测与多体系审图经验、IWBI WELL PTO、USGBC 组织会员与 LEED Residential Provider 官方资质及 17025 实验室质控链。"
   currentPath="/about"
 >
-  <!-- Overview -->
-  <section class="py-16 sm:py-24 bg-canvas border-b border-hairline">
-    <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
-      <SectionHeader
-        as="h1"
-        indexLabel="01 — PRACTICE"
-        title="从前期建筑物理模拟到现场官方性能实测"
-        subtitle="智禹企业管理咨询有限公司（ZHIYU）2012 年创立于上海，是一家兼具国际官方验证资质与工程现场实测能力的绿色与健康建筑技术顾问机构。"
-      />
+  <PageMasthead
+    title="官方性能验证与现场实证机构"
+    subtitle="智禹企业管理咨询有限公司（ZHIYU）2012 年创立于上海，以国际官方授权资质、计量溯源实测仪器与百余项跨业态审图实战经验，支撑绿色与健康建筑实现可核验的竣工性能。"
+  />
 
-      <!-- Full-Width Architectural Daylight Plate -->
-      <div class="pt-12 sm:pt-16">
-        <div class="aspect-[21/9] overflow-hidden bg-sand">
-          <img
-            src={withBase('/images/arch-shanghai-daylight.webp')}
-            alt="上海城市建筑群明亮日景"
-            class="w-full h-full object-cover"
-          />
-        </div>
-        <div class="mt-3.5 flex flex-wrap items-center justify-between gap-2 text-[12px] text-ink-mute">
-          <span>2012 年创立于上海 · 沪港及东南亚跨区域技术团队</span>
-          <span class="font-mono-tech uppercase tracking-[0.16em]">SHANGHAI · HONG KONG · SE ASIA</span>
-        </div>
-      </div>
-
-      <!-- Borderless KPI Row -->
-      <div class="mt-14 pt-10 border-t border-hairline grid grid-cols-2 lg:grid-cols-4 gap-y-8 lg:gap-y-0 lg:divide-x lg:divide-hairline">
-        {kpiList.map((k, idx) => (
-          <div class:list={[idx > 0 ? 'lg:pl-10' : '', idx < 3 ? 'lg:pr-8' : '']}>
-            <div class="font-mono-tech text-[42px] sm:text-[50px] font-light tracking-[-0.03em] text-ink leading-none">
+  <!-- KPI & 4 Capability Soft Cards -->
+  <section class="pt-4 pb-16 sm:pb-22 bg-pure">
+    <div class="max-w-[1200px] mx-auto px-5 sm:px-8 space-y-12">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+        {kpiList.map((k) => (
+          <div class="soft-card p-6">
+            <div class="font-mono-tech text-[38px] sm:text-[44px] font-semibold tracking-[-0.03em] text-ink leading-none">
               {k.value}
             </div>
             <div class="text-[13.5px] text-ink-sec mt-3">{k.label}</div>
@@ -100,13 +67,12 @@ const certs = [
         ))}
       </div>
 
-      <!-- 4 Borderless Engineering Pillars -->
-      <div class="mt-16 pt-12 border-t border-hairline grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {capabilities.map((cap) => (
-          <div>
-            <div class="font-mono-tech text-[12px] text-ink-mute mb-3">{cap.code}</div>
-            <h2 class="text-[17px] font-medium text-ink leading-snug mb-2.5">{cap.title}</h2>
-            <p class="text-[14px] text-ink-sec leading-[1.8]">{cap.detail}</p>
+          <div class="soft-card p-6">
+            <div class="font-mono-tech text-[12px] font-semibold text-moss mb-2.5">{cap.code}</div>
+            <h2 class="text-[16.5px] font-semibold text-ink leading-snug mb-2">{cap.title}</h2>
+            <p class="text-[13.5px] text-ink-sec leading-[1.78]">{cap.detail}</p>
           </div>
         ))}
       </div>
@@ -114,120 +80,120 @@ const certs = [
   </section>
 
   <!-- Official Credentials & Full Certificate Exhibition -->
-  <section class="py-18 sm:py-26 bg-pure border-b border-hairline reveal" id="credentials">
-    <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
+  <section class="py-16 sm:py-22 bg-pure reveal" id="credentials">
+    <div class="max-w-[1200px] mx-auto px-5 sm:px-8 space-y-10">
       <SectionHeader
-        indexLabel="02 — CREDENTIALS"
         title="三重国际官方身份与原件核验墙"
         subtitle="点击以下实时目录卡片与全部 4 份原件证书可放大核验。"
       />
 
-      <!-- 3 Unboxed Member Logo Columns -->
-      <div class="py-12 sm:py-14 border-b border-hairline grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-0 md:divide-x md:divide-hairline">
-        <div class="md:pr-10 space-y-5">
-          <div class="h-16 flex items-center">
-            <img src={withBase('/images/cred-well-pto.png')} alt="IWBI WELL PTO" class="max-h-14 w-auto object-contain" />
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="soft-card p-6 sm:p-7 space-y-5">
+          <div class="h-14 flex items-center">
+            <img src={withBase('/images/cred-well-pto.png')} alt="IWBI WELL PTO" class="max-h-12 w-auto object-contain mix-blend-multiply" />
           </div>
           <div>
-            <h3 class="text-[18px] font-medium text-ink">IWBI 官方 WELL 性能验证机构</h3>
-            <p class="text-[14px] text-ink-sec leading-[1.8] mt-2">
+            <h3 class="text-[17px] font-semibold text-ink">IWBI 官方 WELL 性能验证机构</h3>
+            <p class="text-[13.5px] text-ink-sec leading-[1.78] mt-2">
               收录于 IWBI 官方目录（Cornerstone Member · Performance Testing Provider），登记服务区域涵盖中国、香港、亚洲及全球主要市场，可代表官方在现场独立执行性能验证。
             </p>
           </div>
         </div>
 
-        <div class="md:px-10 space-y-5">
-          <div class="h-16 flex items-center">
+        <div class="soft-card p-6 sm:p-7 space-y-5">
+          <div class="h-14 flex items-center">
             <img
               src={withBase('/images/cred-leed-residential-provider.png')}
               alt="GBCI LEED Residential Provider"
-              class="max-h-12 w-auto object-contain"
+              class="max-h-11 w-auto object-contain mix-blend-multiply"
             />
           </div>
           <div>
-            <h3 class="text-[18px] font-medium text-ink">USGBC 会员 · LEED Residential Provider</h3>
-            <p class="text-[14px] text-ink-sec leading-[1.8] mt-2">
+            <h3 class="text-[17px] font-semibold text-ink">USGBC 会员 · LEED Residential Provider</h3>
+            <p class="text-[13.5px] text-ink-sec leading-[1.78] mt-2">
               具备 USGBC 组织会员身份与 GBCI 认可的 LEED Residential Provider 资格，统筹住宅与多户建筑图纸复核、隐蔽工程保温检查、鼓风门气密性实测及官方递交。
             </p>
           </div>
         </div>
 
-        <div class="md:pl-10 space-y-5">
-          <div class="h-16 flex flex-col justify-center">
-            <div class="font-mono-tech text-[30px] font-light text-moss leading-none">PTA / 17025</div>
-            <div class="font-mono-tech text-[10.5px] uppercase tracking-[0.14em] text-ink-mute mt-1.5">
-              CERTIFIED FIELD TEAM & LAB NETWORK
-            </div>
+        <div class="soft-card p-6 sm:p-7 space-y-5">
+          <div class="h-14 flex flex-col justify-center">
+            <div class="font-mono-tech text-[26px] font-semibold text-ink leading-none">PTA / 17025</div>
+            <div class="text-[12px] text-ink-mute mt-1">持证实测团队与认可实验室协作网</div>
           </div>
           <div>
-            <h3 class="text-[18px] font-medium text-ink">持证团队与 17025 实验室协作网</h3>
-            <p class="text-[14px] text-ink-sec leading-[1.8] mt-2">
+            <h3 class="text-[17px] font-semibold text-ink">持证团队与 17025 实验室协作网</h3>
+            <p class="text-[13.5px] text-ink-sec leading-[1.78] mt-2">
               核心工程师持有 IWBI 认证 WELL PTA 证书；水质理化微生物及建材 VOC/SVHC 检测均按监管链（CoC）衔接 ISO/IEC 17025 认可实验室出具合规报告。
             </p>
           </div>
         </div>
       </div>
 
-      <!-- IWBI Directory Feature -->
-      <div class="pt-12 pb-12 border-b border-hairline">
+      <!-- Luminous Sky Stage Framing Live IWBI Directory Snapshot -->
+      <div class="stage-sky p-5 sm:p-8">
         <button
           type="button"
           data-lightbox-src={withBase('/images/cred-iwbi-directory.webp')}
           data-lightbox-caption="IWBI 官方实时目录快照 · ZHIYU Management Consulting Co., Ltd."
           class="group w-full text-left block cursor-zoom-in"
         >
-          <div class="bg-sand p-5 sm:p-8 flex justify-center">
+          <div class="stage-window p-4 sm:p-6 flex justify-center">
             <img
               src={withBase('/images/cred-iwbi-directory.webp')}
               alt="IWBI 官方实时名录卡片"
               loading="lazy"
-              class="w-full max-w-4xl max-h-[460px] object-contain bg-pure shadow-xs"
+              class="w-full max-w-4xl max-h-[450px] object-contain rounded-[10px]"
             />
           </div>
-          <div class="mt-3.5 flex items-baseline justify-between text-[13.5px]">
+          <div class="mt-4 px-1 flex items-baseline justify-between text-[13.5px]">
             <span class="font-medium text-ink">IWBI 官方实时目录快照 · Performance Testing Provider · Service Area: Asia</span>
-            <span class="font-mono-tech text-[11.5px] text-ink-mute group-hover:text-moss">点击放大 ↗</span>
+            <span class="text-[12.5px] text-ink-sec group-hover:text-moss">点击放大核验 ↗</span>
           </div>
         </button>
       </div>
 
-      <!-- All 4 Original Certificates -->
-      <div class="pt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <!-- 4 Certificate Gallery Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {certs.map((c) => (
           <button
             type="button"
             data-lightbox-src={withBase(c.src)}
             data-lightbox-caption={c.title}
-            class="group text-left block cursor-zoom-in"
+            class="group soft-card p-4 text-left block cursor-zoom-in"
           >
-            <div class="bg-sand p-4 aspect-[4/3] flex items-center justify-center">
+            <div class="bg-white rounded-[14px] p-3 aspect-[4/3] flex items-center justify-center shadow-[0_4px_14px_rgba(15,23,35,0.04)]">
               <img
                 src={withBase(c.src)}
                 alt={c.title}
                 loading="lazy"
-                class="max-h-full w-auto object-contain shadow-xs transition-transform duration-500 group-hover:scale-[1.03]"
+                class="max-h-full w-auto object-contain transition-transform duration-500 group-hover:scale-[1.03]"
               />
             </div>
-            <div class="mt-3 text-[14px] font-medium text-ink">{c.title}</div>
-            <div class="font-mono-tech text-[11px] text-ink-mute mt-0.5">{c.sub}</div>
+            <div class="mt-3.5 text-[14px] font-semibold text-ink">{c.title}</div>
+            <div class="text-[11.5px] text-ink-mute mt-0.5">{c.sub}</div>
           </button>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- Minimal Closing Navigation -->
-  <section class="py-14 bg-canvas">
-    <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-      <div class="text-[16px] text-ink-sec">浏览七大咨询与现场实测专项，或按业态筛选代表项目。</div>
-      <div class="flex flex-wrap items-center gap-8">
-        <a href={withBase('/services')} class="editorial-link text-[14.5px] font-medium text-ink hover:text-moss">
-          <span>技术服务</span>
+  <!-- Closing Navigation CTA -->
+  <section class="py-16 sm:py-22 bg-pure text-center">
+    <div class="max-w-[760px] mx-auto px-5 sm:px-8">
+      <h2 class="text-[26px] sm:text-[32px] font-semibold text-ink tracking-[-0.015em]">
+        进一步了解智禹技术体系与跨业态实证
+      </h2>
+      <div class="mt-7 flex flex-wrap items-center justify-center gap-4">
+        <a href={withBase('/services')} class="cta-levitate inline-flex items-center gap-2 px-7 py-3 text-[14.5px] font-medium">
+          <span>查看技术服务</span>
           <span>→</span>
         </a>
-        <a href={withBase('/projects')} class="editorial-link text-[14.5px] font-medium text-ink hover:text-moss">
-          <span>项目案例</span>
-          <span>→</span>
+        <a
+          href={withBase('/projects')}
+          class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-black/[0.04] hover:bg-black/[0.07] text-[14.5px] font-medium text-ink transition-colors"
+        >
+          <span>浏览 21 项项目案例</span>
         </a>
       </div>
     </div>

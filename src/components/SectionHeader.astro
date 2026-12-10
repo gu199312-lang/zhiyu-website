@@ -1,34 +1,27 @@
 ---
 interface Props {
-  indexLabel: string;
+  indexLabel?: string;
   title: string;
   subtitle?: string;
   as?: 'h1' | 'h2';
 }
 
-const { indexLabel, title, subtitle, as = 'h2' } = Astro.props;
+const { title, subtitle, as = 'h2' } = Astro.props;
 const HeadingTag = as;
 ---
 
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-10 pb-10 sm:pb-12 border-b border-hairline">
-  <div class="lg:col-span-4 pt-1.5">
-    <div class="font-mono-tech text-[11.5px] tracking-[0.18em] uppercase text-ink-mute">
-      {indexLabel}
-    </div>
-  </div>
-  <div class="lg:col-span-8">
-    <HeadingTag
-      class:list={[
-        'font-medium text-ink tracking-[-0.02em] leading-[1.24]',
-        as === 'h1' ? 'text-[32px] sm:text-[42px] lg:text-[48px]' : 'text-[26px] sm:text-[34px] lg:text-[38px]',
-      ]}
-    >
-      {title}
-    </HeadingTag>
-    {subtitle && (
-      <p class="mt-4 text-[15.5px] sm:text-[16.5px] text-ink-sec leading-[1.82] max-w-2xl">
-        {subtitle}
-      </p>
-    )}
-  </div>
+<div class="max-w-4xl">
+  <HeadingTag
+    class:list={[
+      'font-semibold text-ink tracking-[-0.018em] leading-[1.28]',
+      as === 'h1' ? 'text-[32px] sm:text-[42px] lg:text-[46px]' : 'text-[26px] sm:text-[34px] lg:text-[36px]',
+    ]}
+  >
+    {title}
+  </HeadingTag>
+  {subtitle && (
+    <p class="mt-3 text-[16px] sm:text-[18px] text-ink-sec leading-[1.68]">
+      {subtitle}
+    </p>
+  )}
 </div>
