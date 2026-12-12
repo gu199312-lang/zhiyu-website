@@ -99,18 +99,18 @@ const ledgerProjects = PROJECTS.filter((p) => !p.image);
         </div>
       </div>
 
-      <!-- VIEW 1: STRICTLY ALIGNED 3x4 ROUNDED PHOTO GALLERY + SEPARATE 3x3 SUPPLEMENTAL LEDGER -->
+      <!-- VIEW 1: UNIFIED 3x7 ROUNDED PHOTO GALLERY (ALL 21 CASES WITH UNIQUE PHOTOS) -->
       <div id="projects-grid-view" class="space-y-16">
         <div id="photo-projects-section">
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-10">
-            {photoProjects.map((project) => {
+            {photoProjects.map((project, idx) => {
               const inner = (
                 <>
                   <div class="w-full aspect-[16/10] rounded-[20px] overflow-hidden bg-sand border border-black/[0.05]">
                     <img
                       src={withBase(project.image!)}
                       alt={project.imageAlt || project.name}
-                      loading="eager"
+                      loading={idx < 6 ? 'eager' : 'lazy'}
                       class="w-full h-full object-cover gallery-img arch-photo"
                     />
                   </div>
@@ -164,38 +164,40 @@ const ledgerProjects = PROJECTS.filter((p) => !p.image);
           </div>
         </div>
 
-        <div id="ledger-projects-section" class="pt-6">
-          <div class="flex flex-wrap items-baseline justify-between gap-3 mb-7">
-            <h2 class="text-[22px] font-semibold text-ink">更多跨业态服务履历（节选）</h2>
-            <span class="text-[13px] text-ink-mute">金融总部 · 生命科学 · 高端健康住宅 · 商业更新</span>
-          </div>
+        {ledgerProjects.length > 0 && (
+          <div id="ledger-projects-section" class="pt-6">
+            <div class="flex flex-wrap items-baseline justify-between gap-3 mb-7">
+              <h2 class="text-[22px] font-semibold text-ink">更多跨业态服务履历（节选）</h2>
+              <span class="text-[13px] text-ink-mute">金融总部 · 生命科学 · 高端健康住宅 · 商业更新</span>
+            </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {ledgerProjects.map((project, idx) => (
-              <article
-                data-project-card
-                data-project-group="ledger"
-                data-sector={project.sector}
-                data-service={project.serviceTag}
-                data-region={project.region}
-                class="soft-card p-6 flex flex-col justify-between gap-3"
-              >
-                <div>
-                  <div class="flex items-center justify-between text-[12px] text-ink-mute mb-2.5">
-                    <span>{String(idx + 13).padStart(2, '0')} · {project.sector}</span>
-                    <span>{project.region}</span>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {ledgerProjects.map((project, idx) => (
+                <article
+                  data-project-card
+                  data-project-group="ledger"
+                  data-sector={project.sector}
+                  data-service={project.serviceTag}
+                  data-region={project.region}
+                  class="soft-card p-6 flex flex-col justify-between gap-3"
+                >
+                  <div>
+                    <div class="flex items-center justify-between text-[12px] text-ink-mute mb-2.5">
+                      <span>{String(idx + 13).padStart(2, '0')} · {project.sector}</span>
+                      <span>{project.region}</span>
+                    </div>
+                    <h3 class="text-[17px] font-semibold text-ink leading-snug">{project.name}</h3>
+                    <div class="text-[12.5px] text-ink-mute mt-1">{project.city}</div>
+                    <p class="text-[13.5px] text-ink-sec leading-[1.72] mt-2">{project.roleSummary}</p>
                   </div>
-                  <h3 class="text-[17px] font-semibold text-ink leading-snug">{project.name}</h3>
-                  <div class="text-[12.5px] text-ink-mute mt-1">{project.city}</div>
-                  <p class="text-[13.5px] text-ink-sec leading-[1.72] mt-2">{project.roleSummary}</p>
-                </div>
-                <div class="pt-1 text-[12px] font-medium text-moss">
-                  {project.certifications.slice(0, 2).join(' · ')}
-                </div>
-              </article>
-            ))}
+                  <div class="pt-1 text-[12px] font-medium text-moss">
+                    {project.certifications.slice(0, 2).join(' · ')}
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
-        </div>
+        )}
       </div>
 
       <!-- VIEW 2: CLEAN ROUNDED PORTFOLIO TABLE -->

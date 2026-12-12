@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import InteractiveWellPlan from '../components/InteractiveWellPlan.astro';
-import { LCA_HOTSPOTS, SERVICE_PILLARS } from '../data/services';
+import { LCA_HOTSPOTS } from '../data/services';
 import { PROJECTS } from '../data/projects';
 import { withBase } from '../utils/url';
 
@@ -10,36 +10,36 @@ const bySlug = Object.fromEntries(PROJECTS.map((p) => [p.slug, p]));
 const heroFrames = [
   {
     idx: '01',
-    src: withBase('/images/hero-glass-dome.webp'),
-    alt: '现代建筑玻璃穹顶日光实景',
-    label: '玻璃穹顶 · 建筑物理与自然采光',
+    src: withBase('/images/hero-01-well-office.webp'),
+    alt: '自然采光健康办公实景',
+    label: 'WELL 健康办公 · 自然采光与五维环境实测',
   },
   {
     idx: '02',
-    src: withBase('/images/arch-glass-atrium.webp'),
-    alt: '现代玻璃幕墙中庭结构仰拍',
-    label: '幕墙结构 · 外围护调试与气密诊断',
+    src: withBase('/images/hero-02-field-testing.webp'),
+    alt: '竣工入驻前计量级现场实测仪器',
+    label: '竣工入驻前 · 计量溯源采样与 17025 送检',
   },
   {
     idx: '03',
-    src: withBase('/images/case-one-taikoo-place.webp'),
-    alt: '香港太古坊壹号甲级写字楼实景',
-    label: '香港太古坊壹号 · 三重铂金写字楼',
+    src: withBase('/images/hero-03-shanghai-skyline.webp'),
+    alt: '上海陆家嘴城市天际线建筑群',
+    label: '沪港及亚太 · 百余项地标建筑验证实证',
   },
 ];
 
 const kpis = [
   { value: '14+', label: '年深耕 · 2012 创立于上海' },
   { value: '3', label: '重国际官方验证与会员资质' },
-  { value: '7', label: '大现场实测与技术核算专项' },
+  { value: '8', label: '大现场实测与技术核算专项' },
   { value: '100+', label: '跨业态获证与现场实测项目' },
 ];
 
 const deliveryTabs = [
   {
     id: 'iaq',
-    title: 'LEED 空气检测与 7×24 监测',
-    desc: '竣工入住前 EPA / ISO 16000 采样替代高能耗大风量冲刷，衔接运营期 7×24 实时传感监测。',
+    title: 'LEED 竣工室内空气质量检测',
+    desc: '竣工入驻前 EPA / ISO 16000 主动采样与 17025 实验室分析，以实测替代高能耗大风量冲刷获取 EQ 得分。',
     href: '/services#leed-iaq',
   },
   {
@@ -50,14 +50,20 @@ const deliveryTabs = [
   },
   {
     id: 'becx',
-    title: '机电外围护调试与建筑声学',
-    desc: '覆盖 LEED Cx/BECx、鼓风门气密、红外冷桥扫描及 1 级声级计现场隔声漏声诊断。',
+    title: 'LEED 机电与外围护调试（Cx / BECx）',
+    desc: '覆盖 LEED EA 基本/增强调试、幕墙水密气密见证、鼓风门实测与红外热成像冷桥溯源。',
     href: '/services#commissioning-becx',
+  },
+  {
+    id: 'acoustics',
+    title: 'LEED 建筑声学实测与隔声诊断',
+    desc: '采用 IEC 61672 1 级声级计与无指向性声源，现场核验 LEED EQ 声学得分并定位漏声衰减。',
+    href: '/services#acoustics',
   },
   {
     id: 'materials',
     title: '低挥发建材检测与物理模拟协同',
-    desc: '前置 17025 实验室建材 VOC / 气候舱核验，结合能耗采光模拟与百余项官方审图经验支撑获证。',
+    desc: '前置 17025 实验室建材 VOC / 气候舱核验，结合能耗采光模拟与百余项审图经验支撑获证。',
     href: '/services#green-materials',
   },
 ];
@@ -93,7 +99,7 @@ const lcaColors = ['#245240', '#1E6B8C', '#6B8599', '#A8B6C2'];
 ---
 
 <BaseLayout currentPath="/" transparentHero={true}>
-  <!-- ================= BAND 1: ORIGINAL DIRECTION A FULL-BLEED SUNLIT ARCHITECTURAL HERO ================= -->
+  <!-- ================= BAND 1: FULL-BLEED ARCHITECTURAL HERO WITH TOP OPTICAL VEIL ================= -->
   <section data-fullbleed-hero class="relative h-[84vh] min-h-[580px] max-h-[880px] w-full overflow-hidden bg-[#1A1F1B]">
     {heroFrames.map((frame, i) => (
       <img
@@ -108,9 +114,15 @@ const lcaColors = ['#245240', '#1E6B8C', '#6B8599', '#A8B6C2'];
       />
     ))}
 
-    <!-- Natural Architectural Vignette for Crisp White Typographic Legibility -->
+    <!-- Top Optical Veil for Crisp Full-Width Navbar Contrast over Daylight Sky -->
     <div
-      class="absolute inset-0 bg-gradient-to-t from-black/72 via-black/20 to-black/22 pointer-events-none"
+      class="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-black/56 via-black/22 to-transparent pointer-events-none"
+      aria-hidden="true"
+    ></div>
+
+    <!-- Bottom Architectural Vignette for Crisp White Typographic Legibility -->
+    <div
+      class="absolute inset-0 bg-gradient-to-t from-black/74 via-black/18 to-transparent pointer-events-none"
       aria-hidden="true"
     ></div>
 
@@ -123,12 +135,12 @@ const lcaColors = ['#245240', '#1E6B8C', '#6B8599', '#A8B6C2'];
         </h1>
 
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-1">
-          <div class="text-[14.5px] sm:text-[16px] tracking-[0.08em] text-white/84">
+          <div class="text-[14.5px] sm:text-[16px] tracking-[0.08em] text-white/86">
             上海智禹企业管理咨询有限公司
           </div>
 
-          <div class="flex items-center gap-5 text-white/75 shrink-0" role="tablist" aria-label="首屏建筑实景切换">
-            <span id="hero-scene-label" class="hidden sm:inline text-[12.5px] tracking-[0.04em] text-white/75">
+          <div class="flex items-center gap-5 text-white/78 shrink-0" role="tablist" aria-label="首屏建筑实景切换">
+            <span id="hero-scene-label" class="hidden sm:inline text-[12.5px] tracking-[0.04em] text-white/80">
               {heroFrames[0].label}
             </span>
             <div class="flex items-center gap-3">
@@ -229,7 +241,7 @@ const lcaColors = ['#245240', '#1E6B8C', '#6B8599', '#A8B6C2'];
     </div>
   </section>
 
-  <!-- ================= BAND 3: FLAGSHIP INTERACTIVE STAGE — WELL PV (DOUBAO #SKILL STYLE) ================= -->
+  <!-- ================= BAND 3: FLAGSHIP INTERACTIVE STAGE — WELL PV ================= -->
   <section class="pt-24 sm:pt-32 bg-pure reveal">
     <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-9">
@@ -254,7 +266,7 @@ const lcaColors = ['#245240', '#1E6B8C', '#6B8599', '#A8B6C2'];
     </div>
   </section>
 
-  <!-- ================= BAND 4: ASYMMETRIC SPLIT TAB + STAGE — LEED COMPANION SPECIALTIES (DOUBAO #DELIVERY STYLE) ================= -->
+  <!-- ================= BAND 4: 5 PURE LEED COMPANION SPECIALTIES ================= -->
   <section class="pt-24 sm:pt-32 bg-pure reveal" id="leed-delivery-showcase">
     <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
       <div class="max-w-4xl mb-10">
@@ -262,12 +274,12 @@ const lcaColors = ['#245240', '#1E6B8C', '#6B8599', '#A8B6C2'];
           围绕 LEED 核心技术得分，提供独立专项实测与核算
         </h2>
         <p class="mt-3 text-[16px] sm:text-[18px] text-ink-sec leading-[1.68]">
-          严守第三方独立检测边界，既无缝配合绿建顾问与设计院出具官方审图报告，亦支持业主跨阶段性能把关。
+          严守第三方独立检测边界，逐项对应 LEED EQ 空气、隐含碳 LCA、EA 调试与外围护、EQ 声学及低挥发建材得分要求。
         </p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch" data-delivery-root>
-        <!-- Left 4 cols: Unboxed Editorial Tabs with Smooth 2px Progress Hairlines -->
+        <!-- Left 4 cols: 5 Clean Editorial Tabs with Smooth 2px Progress Hairlines -->
         <div class="lg:col-span-4 flex flex-col justify-center" role="tablist" aria-label="LEED 配套技术专项切换">
           {deliveryTabs.map((tab, idx) => (
             <button
@@ -276,16 +288,16 @@ const lcaColors = ['#245240', '#1E6B8C', '#6B8599', '#A8B6C2'];
               aria-selected={idx === 0 ? 'true' : 'false'}
               data-delivery-tab={idx}
               class:list={[
-                'relative w-full text-left py-5 border-b border-black/[0.1] transition-colors cursor-pointer group',
+                'relative w-full text-left py-4 border-b border-black/[0.1] transition-colors cursor-pointer group',
                 idx === 0 ? 'text-ink' : 'text-ink-mute hover:text-ink-sec',
               ]}
             >
-              <div class="text-[19px] sm:text-[20px] font-medium leading-snug" data-tab-title>
+              <div class="text-[18px] sm:text-[19px] font-medium leading-snug" data-tab-title>
                 {tab.title}
               </div>
               <p
                 class:list={[
-                  'text-[14px] leading-[1.68] mt-2 transition-colors',
+                  'text-[13.5px] leading-[1.64] mt-1.5 transition-colors',
                   idx === 0 ? 'text-ink-sec' : 'text-ink-mute/80',
                 ]}
                 data-tab-desc
@@ -304,81 +316,58 @@ const lcaColors = ['#245240', '#1E6B8C', '#6B8599', '#A8B6C2'];
         </div>
 
         <!-- Right 8 cols: Crossfading Pastel Visual Stage -->
-        <div class="lg:col-span-8 relative min-h-[430px] sm:min-h-[470px]">
-          <!-- Panel 0: LEED IAQ & 7x24 Live Monitoring (Sky Stage) -->
+        <div class="lg:col-span-8 relative min-h-[450px] sm:min-h-[490px]">
+          <!-- Panel 0: Pure LEED Pre-Occupancy IAQ Testing (Sky Stage) -->
           <div
             data-delivery-panel="0"
             class="stage-sky p-6 sm:p-8 h-full flex flex-col justify-between gap-5 transition-opacity duration-500"
           >
-            <div class="stage-window p-5 sm:p-6 flex-1 flex flex-col justify-between gap-4">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <div class="text-[15px] font-semibold text-ink">LEED 竣工空气质量实测与 7×24 监测看板</div>
-                  <div class="text-[12px] text-ink-mute mt-0.5">PM2.5 · CO₂ · HCHO · TVOC · 17025 实验室采样溯源</div>
+            <div class="stage-window p-5 sm:p-6 flex-1 grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
+              <div class="sm:col-span-6 space-y-3.5">
+                <div class="aspect-[16/10] rounded-[12px] overflow-hidden bg-sand">
+                  <img
+                    src={withBase('/images/svc-leed-iaq-sampling.webp')}
+                    alt="LEED 竣工入驻前室内空气主动采样与颗粒物实测现场"
+                    loading="lazy"
+                    class="w-full h-full object-cover arch-photo"
+                  />
                 </div>
-                <span class="px-3 py-1 rounded-full bg-moss/10 text-moss text-[12px] font-medium">
-                  WELL / LEED / RESET 达标区间
-                </span>
+                <div class="flex flex-wrap gap-2 text-[11.5px] font-mono-tech text-ink-sec">
+                  <span class="px-2.5 py-1 rounded-full bg-[#F2F6FA]">HCHO 甲醛</span>
+                  <span class="px-2.5 py-1 rounded-full bg-[#F2F6FA]">TVOC / Target VOCs</span>
+                  <span class="px-2.5 py-1 rounded-full bg-[#F2F6FA]">PM10 · PM2.5 · CO · O₃</span>
+                </div>
               </div>
 
-              <svg viewBox="0 0 600 185" class="w-full h-auto select-none" role="img" aria-label="24小时室内空气质量趋势图">
-                <g stroke="rgba(15,23,35,0.07)" stroke-width="1">
-                  <line x1="36" y1="24" x2="584" y2="24" />
-                  <line x1="36" y1="64" x2="584" y2="64" />
-                  <line x1="36" y1="104" x2="584" y2="104" />
-                  <line x1="36" y1="144" x2="584" y2="144" />
-                </g>
-                <rect x="36" y="76" width="548" height="68" fill="rgba(36,82,64,0.05)" rx="4" />
-                <path
-                  d="M 36 106 C 100 100, 160 88, 224 80 C 288 73, 352 60, 416 66 C 480 72, 530 82, 584 86 L 584 144 L 36 144 Z"
-                  fill="rgba(30,107,140,0.09)"
-                />
-                <path
-                  d="M 36 106 C 100 100, 160 88, 224 80 C 288 73, 352 60, 416 66 C 480 72, 530 82, 584 86"
-                  fill="none"
-                  stroke="#1E6B8C"
-                  stroke-width="2.4"
-                  stroke-linecap="round"
-                />
-                <path
-                  d="M 36 126 C 100 123, 160 118, 224 114 C 288 110, 352 104, 416 108 C 480 112, 530 117, 584 120"
-                  fill="none"
-                  stroke="#245240"
-                  stroke-width="2.4"
-                  stroke-linecap="round"
-                />
-                <path
-                  d="M 36 136 C 100 135, 160 133, 224 132 C 288 131, 352 130, 416 131 C 480 132, 530 134, 584 135"
-                  fill="none"
-                  stroke="#6C8396"
-                  stroke-width="2"
-                  stroke-dasharray="4 4"
-                />
-                <g font-family="SF Mono, Consolas, Microsoft YaHei UI, sans-serif" font-size="10.5" fill="#8A93A2">
-                  <text x="36" y="166">00:00</text>
-                  <text x="170" y="166">06:00</text>
-                  <text x="305" y="166">12:00</text>
-                  <text x="440" y="166">18:00</text>
-                  <text x="556" y="166">24:00</text>
-                </g>
-              </svg>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-black/[0.06] text-[13px]">
-                <div class="p-3 rounded-[12px] bg-[#F4F8FC]">
-                  <div class="font-medium text-ink">竣工采样 vs 大风量冲刷</div>
-                  <p class="text-[12.5px] text-ink-sec mt-1">较短测试窗口直接出 17025 报告，避免连续多日满负荷冲刷能耗与排期压力。</p>
+              <div class="sm:col-span-6 space-y-3.5">
+                <div>
+                  <span class="px-3 py-1 rounded-full bg-moss/10 text-moss font-mono-tech text-[12px] font-medium">
+                    LEED EQc Option 2 · Air Testing
+                  </span>
+                  <h3 class="text-[17px] font-semibold text-ink mt-2.5">竣工采样替代大风量冲刷（Flush-out）</h3>
                 </div>
-                <div class="p-3 rounded-[12px] bg-[#F2F7F4]">
-                  <div class="font-medium text-ink">香港跨国办公 11 台终端实证</div>
-                  <p class="text-[12.5px] text-ink-sec mt-1">支持壁挂、吊顶与桌面部署，公区大屏实时公开并衔接年度再认证。</p>
+
+                <div class="space-y-2.5 text-[13px]">
+                  <div class="p-3.5 rounded-[12px] bg-[#F4F8FC]">
+                    <div class="font-medium text-ink">为何选择竣工实测而非持续冲刷</div>
+                    <p class="text-[12.5px] text-ink-sec mt-1 leading-relaxed">
+                      LEED 空气评估得分须在入驻前通过采样测试或大风量冲刷获取。采用主动采样可在较短测试窗口出报告，避免连续多日满负荷通风能耗与工期延误。
+                    </p>
+                  </div>
+                  <div class="p-3.5 rounded-[12px] bg-[#F2F7F4]">
+                    <div class="font-medium text-moss">17025 实验室溯源 × WELL 双体系协同</div>
+                    <p class="text-[12.5px] text-ink-sec mt-1 leading-relaxed">
+                      吸附管按 CoC 冷链送交 ISO/IEC 17025 认可实验室，可与 WELL 官方 PV 统筹窗口一次完成。
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
 
             <div class="flex items-center justify-between text-[13px] px-1">
-              <span class="text-ink-sec">LEED v4.1 / v5 EQ IAQ Testing · EPA / ISO 16000 · RESET Air</span>
+              <span class="text-ink-sec">LEED v4 / v4.1 / v5 EQc IAQ · EPA TO-11A / TO-17 · ISO 16000 · ISO/IEC 17025</span>
               <a href={withBase('/services#leed-iaq')} class="font-medium text-ink hover:text-moss shrink-0">
-                进入专项详解 →
+                进入 LEED 空气检测详解 →
               </a>
             </div>
           </div>
@@ -431,69 +420,131 @@ const lcaColors = ['#245240', '#1E6B8C', '#6B8599', '#A8B6C2'];
             </div>
           </div>
 
-          <!-- Panel 2: Cx / BECx & Acoustics (Warm Stage) -->
+          <!-- Panel 2: LEED Cx / BECx Commissioning & Thermal Diagnostics (Warm Stage) -->
           <div
             data-delivery-panel="2"
             class="hidden stage-warm p-6 sm:p-8 h-full flex flex-col justify-between gap-5 transition-opacity duration-500"
           >
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 flex-1">
-              <div class="stage-window p-3.5 flex flex-col justify-between gap-3">
-                <div class="aspect-[4/3] rounded-[10px] overflow-hidden bg-sand">
+            <div class="stage-window p-5 sm:p-6 flex-1 grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
+              <div class="sm:col-span-6 space-y-3">
+                <div class="aspect-[16/10] rounded-[12px] overflow-hidden bg-sand">
                   <img
-                    src={withBase('/images/svc-becx-blower.webp')}
-                    alt="鼓风门外围护气密实测"
+                    src={withBase('/images/svc-becx-commissioning.webp')}
+                    alt="商业玻璃幕墙大厅鼓风门外围护气密调试实景"
                     loading="lazy"
                     class="w-full h-full object-cover arch-photo"
                   />
                 </div>
-                <div>
-                  <div class="text-[14px] font-semibold text-ink">鼓风门气密与 Cx / BECx</div>
-                  <p class="text-[12px] text-ink-sec mt-1 leading-relaxed">覆盖 LEED 机电功能测试、幕墙气密实测与住宅现场核验。</p>
+                <div class="grid grid-cols-2 gap-3">
+                  <div class="aspect-[16/10] rounded-[10px] overflow-hidden bg-sand">
+                    <img
+                      src={withBase('/images/svc-becx-thermal-clean.webp')}
+                      alt="建筑外围护红外热成像冷桥现场检测"
+                      loading="lazy"
+                      class="w-full h-full object-cover arch-photo"
+                    />
+                  </div>
+                  <div class="aspect-[16/10] rounded-[10px] overflow-hidden bg-[#F6F7F8] p-2 flex items-center justify-center">
+                    <img
+                      src={withBase('/images/svc-becx-section.webp')}
+                      alt="外围护热工节点剖面审图"
+                      loading="lazy"
+                      class="max-h-full w-auto object-contain mix-blend-multiply"
+                    />
+                  </div>
                 </div>
               </div>
 
-              <div class="stage-window p-3.5 flex flex-col justify-between gap-3">
-                <div class="aspect-[4/3] rounded-[10px] overflow-hidden bg-sand">
-                  <img
-                    src={withBase('/images/svc-becx-infrared.webp')}
-                    alt="红外热成像冷桥与渗漏排查"
-                    loading="lazy"
-                    class="w-full h-full object-cover arch-photo"
-                  />
-                </div>
+              <div class="sm:col-span-6 space-y-3">
                 <div>
-                  <div class="text-[14px] font-semibold text-ink">红外热成像冷桥溯源</div>
-                  <p class="text-[12px] text-ink-sec mt-1 leading-relaxed">无损定位既有建筑保温缺失、结露发霉与幕墙渗漏根因。</p>
+                  <span class="px-3 py-1 rounded-full bg-moss/10 text-moss font-mono-tech text-[12px] font-medium">
+                    LEED EA Cx / BECx · Residential Provider
+                  </span>
+                  <h3 class="text-[17px] font-semibold text-ink mt-2.5">机电与外围护全周期调试实测</h3>
                 </div>
-              </div>
 
-              <div class="stage-window p-3.5 flex flex-col justify-between gap-3">
-                <div class="aspect-[4/3] rounded-[10px] overflow-hidden bg-sand">
-                  <img
-                    src={withBase('/images/svc-acoustic-meter.webp')}
-                    alt="IEC 61672 1 级声级计现场建筑声学实测"
-                    loading="lazy"
-                    class="w-full h-full object-cover arch-photo"
-                  />
-                </div>
-                <div>
-                  <div class="text-[14px] font-semibold text-ink">1 级声级计现场隔声诊断</div>
-                  <p class="text-[12px] text-ink-sec mt-1 leading-relaxed">排查吊顶通槽与门缝导致的 10–15 dB 现场隔声衰减。</p>
+                <div class="space-y-2.5 text-[13px]">
+                  <div class="p-3 rounded-[12px] bg-[#F7F5F1]">
+                    <div class="font-medium text-ink">机电功能性能测试（FPT）</div>
+                    <p class="text-[12.5px] text-ink-sec mt-0.5 leading-relaxed">覆盖暖通空调、自控 BMS 联动验证与运维交接培训，确保系统按设计意图运行。</p>
+                  </div>
+                  <div class="p-3 rounded-[12px] bg-[#F4F7FA]">
+                    <div class="font-medium text-ink">鼓风门气密与住宅核验</div>
+                    <p class="text-[12.5px] text-ink-sec mt-0.5 leading-relaxed">开展 ASTM E779 鼓风门气密实测及 LEED Residential Provider 隐蔽工程见证。</p>
+                  </div>
+                  <div class="p-3 rounded-[12px] bg-[#F2F7F4]">
+                    <div class="font-medium text-moss">红外热成像冷桥与渗漏溯源</div>
+                    <p class="text-[12.5px] text-ink-sec mt-0.5 leading-relaxed">无损定位新建及在用建筑保温缺失、结露霉变与幕墙热桥根因。</p>
+                  </div>
                 </div>
               </div>
             </div>
 
             <div class="flex items-center justify-between text-[13px] px-1">
-              <span class="text-ink-sec">ASHRAE Guideline 0 · ASTM E779 · IEC 61672 Class 1 · ISO 16283</span>
+              <span class="text-ink-sec">ASHRAE Guideline 0 · ASTM E2813 · ASTM E779 · ISO 6781</span>
               <a href={withBase('/services#commissioning-becx')} class="font-medium text-ink hover:text-moss shrink-0">
-                进入调试与声学详解 →
+                进入机电与外围护调试详解 →
               </a>
             </div>
           </div>
 
-          <!-- Panel 3: Low-Emitting Materials & Physics Simulation Coordination (Mint Stage) -->
+          <!-- Panel 3: Dedicated LEED Acoustic Performance & Isolation Diagnostics (Stone Stage) -->
           <div
             data-delivery-panel="3"
+            class="hidden stage-stone p-6 sm:p-8 h-full flex flex-col justify-between gap-5 transition-opacity duration-500"
+          >
+            <div class="stage-window p-5 sm:p-6 flex-1 grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
+              <div class="sm:col-span-6 space-y-3.5">
+                <div class="aspect-[16/10] rounded-[12px] overflow-hidden bg-sand">
+                  <img
+                    src={withBase('/images/svc-acoustic-office-test.webp')}
+                    alt="办公会议室 IEC 61672 1 级声级计与无指向性十二面体声源现场实测"
+                    loading="lazy"
+                    class="w-full h-full object-cover arch-photo"
+                  />
+                </div>
+                <div class="p-3.5 rounded-[12px] bg-[#F3F6FA] text-[12.5px] text-ink-sec leading-relaxed">
+                  <span class="font-medium text-ink">为何必须现场实测：</span>
+                  轻质隔墙实验室 STC/Rw 值常因吊顶通槽、门缝密封与穿墙管线产生 <strong class="font-mono-tech text-ink">10–15 dB</strong> 现场衰减，仅凭构件报告难以确保会议室实际隔声过关。
+                </div>
+              </div>
+
+              <div class="sm:col-span-6 space-y-3">
+                <div>
+                  <span class="px-3 py-1 rounded-full bg-moss/10 text-moss font-mono-tech text-[12px] font-medium">
+                    LEED EQc Acoustic Performance
+                  </span>
+                  <h3 class="text-[17px] font-semibold text-ink mt-2.5">LEED 声学得分三项核心实测</h3>
+                </div>
+
+                <div class="space-y-2.5 text-[13px]">
+                  <div class="p-3 rounded-[12px] bg-[#F4F7FA]">
+                    <div class="font-medium text-ink">HVAC 背景噪声（dBA / NC）</div>
+                    <p class="text-[12.5px] text-ink-sec mt-0.5 leading-relaxed">实测空调末端与新风运行工况下的背景噪声，核验办公、会议及教学空间静音限值。</p>
+                  </div>
+                  <div class="p-3 rounded-[12px] bg-[#F2F7F4]">
+                    <div class="font-medium text-moss">现场空气声隔声（NIC / DnT,w / ASTC）</div>
+                    <p class="text-[12.5px] text-ink-sec mt-0.5 leading-relaxed">采用无指向性十二面体声源与 1 级声级计，实测隔墙与玻璃隔断真实语音私密性。</p>
+                  </div>
+                  <div class="p-3 rounded-[12px] bg-[#F4F7FA]">
+                    <div class="font-medium text-ink">混响时间（T60）与漏声整改复测</div>
+                    <p class="text-[12.5px] text-ink-sec mt-0.5 leading-relaxed">核验会议室清晰度，同步定位吊顶通槽与门框漏声路径并跟进复测达标。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between text-[13px] px-1">
+              <span class="text-ink-sec">LEED EQ Acoustic · WELL Sound · IEC 61672 Class 1 · ISO 16283 · ISO 3382</span>
+              <a href={withBase('/services#acoustics')} class="font-medium text-ink hover:text-moss shrink-0">
+                进入 LEED 建筑声学详解 →
+              </a>
+            </div>
+          </div>
+
+          <!-- Panel 4: Low-Emitting Materials & Physics Simulation Coordination (Mint Stage) -->
+          <div
+            data-delivery-panel="4"
             class="hidden stage-mint p-6 sm:p-8 h-full flex flex-col justify-between gap-5 transition-opacity duration-500"
           >
             <div class="stage-window p-5 sm:p-6 flex-1 grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
@@ -535,17 +586,139 @@ const lcaColors = ['#245240', '#1E6B8C', '#6B8599', '#A8B6C2'];
           </div>
         </div>
       </div>
+    </div>
+  </section>
 
-      <!-- Quiet 1-Row Quick Jump Pills to All 7 Disciplines -->
-      <div class="mt-8 flex flex-wrap items-center gap-2.5">
-        {SERVICE_PILLARS.map((svc) => (
-          <a
-            href={withBase(`/services#${svc.id}`)}
-            class="px-4 py-2 rounded-full bg-black/[0.035] hover:bg-[#151823] text-[13px] text-ink-sec hover:text-white transition-colors"
-          >
-            {svc.code} {svc.shortTitle}
-          </a>
-        ))}
+  <!-- ================= BAND 4B: INDEPENDENT OPERATIONAL BUSINESS — 7x24 IAQ MONITORING ================= -->
+  <section class="pt-20 sm:pt-28 bg-pure reveal" id="iaq-monitoring-showcase">
+    <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-9">
+        <div class="max-w-3xl">
+          <div class="font-mono-tech text-[12px] font-medium tracking-[0.08em] text-moss uppercase mb-2">
+            运营期独立专项 · Continuous IAQ Telemetry
+          </div>
+          <h2 class="text-[28px] sm:text-[36px] font-semibold text-ink tracking-[-0.018em] leading-[1.28]">
+            室内环境 7×24 实时在线监测
+          </h2>
+          <p class="mt-3 text-[16px] sm:text-[18px] text-ink-sec leading-[1.68]">
+            独立于竣工单次采样的长期运营监测业务：面向在用写字楼与企业总部部署连续传感网络，支撑 RESET Air、WELL A08 持续监测与 LEED O+M 运营表现。
+          </p>
+        </div>
+        <a
+          href={withBase('/services#iaq-monitoring')}
+          class="inline-flex items-center gap-2 text-[14px] font-medium text-moss hover:text-ink transition-colors shrink-0"
+        >
+          <span>查看监测方案与终端形态</span>
+          <span>→</span>
+        </a>
+      </div>
+
+      <div class="stage-sky p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+        <!-- Left 5 cols: Real-scene sensor deployment photo + 3-layer capability -->
+        <div class="lg:col-span-5 stage-window p-5 flex flex-col justify-between gap-4">
+          <div class="aspect-[16/10] rounded-[12px] overflow-hidden bg-sand">
+            <img
+              src={withBase('/images/case-hk-iaq-monitoring.webp')}
+              alt="甲级办公空间 7×24 室内空气质量连续监测终端实景"
+              loading="lazy"
+              class="w-full h-full object-cover arch-photo"
+            />
+          </div>
+
+          <div class="divide-y divide-black/[0.06] text-[13px]">
+            <div class="pb-3">
+              <div class="font-semibold text-ink">多形态传感终端部署</div>
+              <p class="text-[12.5px] text-ink-sec mt-0.5 leading-relaxed">按空间分区灵活配置壁挂、吊顶及桌面终端，全天候监测 6 项空气核心指标。</p>
+            </div>
+            <div class="py-3">
+              <div class="font-semibold text-ink">公区大屏实时公开与云端留存</div>
+              <p class="text-[12.5px] text-ink-sec mt-0.5 leading-relaxed">大堂或茶水间屏幕透明公示，云端归档历史曲线辅助高污染季新风策略调控。</p>
+            </div>
+            <div class="pt-3">
+              <div class="font-semibold text-ink">直连 RESET Air / WELL A08 / LEED O+M</div>
+              <p class="text-[12.5px] text-ink-sec mt-0.5 leading-relaxed">为运营期年度复核、三年再认证与企业 ESG 健康办公披露提供连续数据底座。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 7 cols: Clean 24h 6-Parameter Telemetry Window -->
+        <div class="lg:col-span-7 stage-window p-5 sm:p-6 flex flex-col justify-between gap-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-[15.5px] font-semibold text-ink">24 小时连续空气品质趋势看板</div>
+              <div class="text-[12px] text-ink-mute mt-0.5">PM2.5 · CO₂ · 甲醛（HCHO） · TVOC · 温度 · 相对湿度</div>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-moss/10 text-moss text-[12px] font-medium">
+              RESET Air / WELL A08 达标区间
+            </span>
+          </div>
+
+          <svg viewBox="0 0 600 185" class="w-full h-auto select-none" role="img" aria-label="24小时室内空气质量实时监测趋势图">
+            <g stroke="rgba(15,23,35,0.07)" stroke-width="1">
+              <line x1="36" y1="24" x2="584" y2="24" />
+              <line x1="36" y1="64" x2="584" y2="64" />
+              <line x1="36" y1="104" x2="584" y2="104" />
+              <line x1="36" y1="144" x2="584" y2="144" />
+            </g>
+            <rect x="36" y="76" width="548" height="68" fill="rgba(36,82,64,0.05)" rx="4" />
+            <path
+              d="M 36 106 C 100 100, 160 88, 224 80 C 288 73, 352 60, 416 66 C 480 72, 530 82, 584 86 L 584 144 L 36 144 Z"
+              fill="rgba(30,107,140,0.09)"
+            />
+            <path
+              d="M 36 106 C 100 100, 160 88, 224 80 C 288 73, 352 60, 416 66 C 480 72, 530 82, 584 86"
+              fill="none"
+              stroke="#1E6B8C"
+              stroke-width="2.4"
+              stroke-linecap="round"
+            />
+            <path
+              d="M 36 126 C 100 123, 160 118, 224 114 C 288 110, 352 104, 416 108 C 480 112, 530 117, 584 120"
+              fill="none"
+              stroke="#245240"
+              stroke-width="2.4"
+              stroke-linecap="round"
+            />
+            <path
+              d="M 36 136 C 100 135, 160 133, 224 132 C 288 131, 352 130, 416 131 C 480 132, 530 134, 584 135"
+              fill="none"
+              stroke="#6C8396"
+              stroke-width="2"
+              stroke-dasharray="4 4"
+            />
+            <g font-family="SF Mono, Consolas, Microsoft YaHei UI, sans-serif" font-size="10.5" fill="#8A93A2">
+              <text x="36" y="166">00:00</text>
+              <text x="170" y="166">06:00</text>
+              <text x="305" y="166">12:00</text>
+              <text x="440" y="166">18:00</text>
+              <text x="556" y="166">24:00</text>
+            </g>
+          </svg>
+
+          <div class="grid grid-cols-3 gap-3 text-center">
+            <div class="p-3 rounded-[12px] bg-[#F4F8FC]">
+              <div class="font-mono-tech text-[18px] font-semibold text-ink">11 台</div>
+              <div class="text-[12px] text-ink-sec mt-0.5">香港办公实证部署</div>
+            </div>
+            <div class="p-3 rounded-[12px] bg-[#F2F7F4]">
+              <div class="font-mono-tech text-[18px] font-semibold text-moss">6 项</div>
+              <div class="text-[12px] text-ink-sec mt-0.5">核心环境连续参数</div>
+            </div>
+            <div class="p-3 rounded-[12px] bg-[#F4F8FC]">
+              <div class="font-mono-tech text-[18px] font-semibold text-ink">7×24h</div>
+              <div class="text-[12px] text-ink-sec mt-0.5">大屏公示与云端导出</div>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-black/[0.06] flex flex-wrap items-center justify-between gap-3 text-[13px]">
+            <a href={withBase('/projects/hk-iaq-monitoring')} class="font-medium text-moss hover:text-ink">
+              实证案例：香港跨国办公 11 台 IAQ 实时监测 →
+            </a>
+            <a href={withBase('/services#iaq-monitoring')} class="font-medium text-ink-sec hover:text-ink">
+              监测方案详情 →
+            </a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -616,14 +789,14 @@ const lcaColors = ['#245240', '#1E6B8C', '#6B8599', '#A8B6C2'];
     </div>
   </section>
 
-  <!-- ================= BAND 6: DOUBAO-STYLE CENTERED CLOSING CTA ================= -->
+  <!-- ================= BAND 6: CENTERED CLOSING CTA ================= -->
   <section class="py-24 sm:py-32 bg-pure text-center reveal">
     <div class="max-w-[760px] mx-auto px-5 sm:px-8">
       <h2 class="text-[30px] sm:text-[40px] font-semibold text-ink tracking-[-0.02em] leading-[1.28]">
         把专业现场实测引入你的建筑项目
       </h2>
       <p class="mt-4 text-[16.5px] sm:text-[18.5px] text-ink-sec leading-[1.7]">
-        支持 WELL 官方 PV、LEED 竣工空气、建筑 LCA、Cx/BECx 与声学独立专项委托，亦支持跨阶段性能把关。
+        支持 WELL 官方 PV、LEED 竣工空气、建筑 LCA、Cx/BECx、建筑声学与 7×24 监测独立专项委托，亦支持跨阶段性能把关。
       </p>
       <div class="mt-9 flex flex-wrap items-center justify-center gap-4">
         <a
@@ -669,7 +842,7 @@ const lcaColors = ['#245240', '#1E6B8C', '#6B8599', '#A8B6C2'];
     btn.addEventListener('click', () => setHeroFrame(Number(btn.dataset.heroBtn || 0)));
   });
 
-  // Doubao-style auto-cycling asymmetric delivery tabs
+  // Auto-cycling asymmetric delivery tabs (5 pure LEED tabs)
   const deliveryRoot = document.querySelector<HTMLElement>('[data-delivery-root]');
   if (deliveryRoot) {
     const tabs = deliveryRoot.querySelectorAll<HTMLButtonElement>('[data-delivery-tab]');
@@ -685,14 +858,14 @@ const lcaColors = ['#245240', '#1E6B8C', '#6B8599', '#A8B6C2'];
         const isAct = i === idx;
         tab.setAttribute('aria-selected', String(isAct));
         tab.className = isAct
-          ? 'relative w-full text-left py-5 border-b border-black/[0.1] transition-colors cursor-pointer group text-ink'
-          : 'relative w-full text-left py-5 border-b border-black/[0.1] transition-colors cursor-pointer group text-ink-mute hover:text-ink-sec';
+          ? 'relative w-full text-left py-4 border-b border-black/[0.1] transition-colors cursor-pointer group text-ink'
+          : 'relative w-full text-left py-4 border-b border-black/[0.1] transition-colors cursor-pointer group text-ink-mute hover:text-ink-sec';
 
         const desc = tab.querySelector<HTMLElement>('[data-tab-desc]');
         if (desc) {
           desc.className = isAct
-            ? 'text-[14px] leading-[1.68] mt-2 transition-colors text-ink-sec'
-            : 'text-[14px] leading-[1.68] mt-2 transition-colors text-ink-mute/80';
+            ? 'text-[13.5px] leading-[1.64] mt-1.5 transition-colors text-ink-sec'
+            : 'text-[13.5px] leading-[1.64] mt-1.5 transition-colors text-ink-mute/80';
         }
 
         const bar = tab.querySelector<HTMLElement>('[data-tab-progress]');

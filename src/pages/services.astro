@@ -12,16 +12,16 @@ import { withBase } from '../utils/url';
 const byId = Object.fromEntries(SERVICE_PILLARS.map((s) => [s.id, s]));
 
 const becxPhotos = [
-  { src: '/images/svc-becx-section.webp', label: '外围护热工节点剖面', contain: true },
-  { src: '/images/svc-becx-lift.webp', label: '幕墙高空现场检验', contain: false },
-  { src: '/images/svc-becx-infrared.webp', label: '红外热成像冷桥排查', contain: false },
-  { src: '/images/svc-becx-blower.webp', label: '鼓风门外围护气密实测', contain: false },
+  { src: '/images/svc-becx-section.webp', label: '外围护热工节点剖面', contain: true, pos: '' },
+  { src: '/images/svc-becx-commissioning.webp', label: '机电与外围护现场调试', contain: false, pos: '' },
+  { src: '/images/svc-becx-thermal-clean.webp', label: '红外热成像冷桥排查', contain: false, pos: '' },
+  { src: '/images/svc-becx-blower.webp', label: '鼓风门外围护气密实测', contain: false, pos: 'object-[50%_35%]' },
 ];
 ---
 
 <BaseLayout
   title={`技术服务与现场实测｜${SITE.brandShortZh}`}
-  description="智禹核心验证与专项技术体系：WELL 官方性能验证（PV）、LEED 竣工空气质量检测与 7×24 监测、建筑 LCA 隐含碳核算、Cx/BECx 机电外围护调试气密诊断、建筑声学实测、低挥发建材检测与物理模拟技术协同。"
+  description="智禹八大验证与专项技术体系：WELL 官方性能验证（PV）、LEED 竣工空气质量检测、建筑 LCA 隐含碳核算、Cx/BECx 机电外围护调试气密诊断、LEED/WELL 建筑声学实测、低挥发建材检测、室内环境 7×24 实时监测与物理模拟技术协同。"
   currentPath="/services"
 >
   <PageMasthead
@@ -109,7 +109,7 @@ const becxPhotos = [
     </div>
   </section>
 
-  <!-- ================= 02 · LEED IAQ TESTING & 7x24 MONITORING ================= -->
+  <!-- ================= 02 · PURE LEED PRE-OCCUPANCY IAQ TESTING ================= -->
   <section id="leed-iaq" class="scroll-mt-24 py-16 sm:py-22 bg-pure reveal">
     <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
       <SectionHeader
@@ -129,7 +129,7 @@ const becxPhotos = [
           </div>
           <div class="p-4 rounded-[12px] bg-[#F4F8FC] text-[13px] text-ink-sec leading-[1.75]">
             <span class="font-medium text-ink">竣工采样 vs 大风量冲刷：</span>
-            对于工期紧张或空调冷热负荷较高的商业与办公项目，采用 LEED EQ 空气检测路径可在较短测试窗口内直接出具 17025 实验室量化数据，避免连续多日满负荷冲刷带来的能耗与排期压力。
+            LEED BD+C / ID+C 空气质量评估得分仅认可入驻前采样检测或大风量冲刷，不能以运营期连续传感器替代。对工期紧或空调负荷高的商办项目，采用主动采样更省能耗与工期。
           </div>
           <div class="text-[12px] text-ink-mute leading-relaxed">
             {byId['leed-iaq'].standards.join(' · ')}
@@ -153,8 +153,8 @@ const becxPhotos = [
             <span class="text-ink-sec">
               <strong class="font-medium text-ink">标准交付件：</strong>{byId['leed-iaq'].deliverables.join(' · ')}
             </span>
-            <a href={withBase('/projects/hk-iaq-monitoring')} class="font-medium text-moss hover:text-ink shrink-0">
-              实证：香港 11 台 IAQ 监测 →
+            <a href={withBase('/projects/invesco-hk')} class="font-medium text-moss hover:text-ink shrink-0">
+              实证：景顺投资香港 WELL + LEED IAQ →
             </a>
           </div>
         </div>
@@ -208,6 +208,7 @@ const becxPhotos = [
                   class:list={[
                     'gallery-img',
                     ph.contain ? 'max-h-full w-auto object-contain mix-blend-multiply' : 'w-full h-full object-cover arch-photo',
+                    ph.pos,
                   ]}
                 />
               </div>
@@ -249,8 +250,8 @@ const becxPhotos = [
       />
 
       <div class="mt-9 stage-stone p-5 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-        <div class="lg:col-span-4 stage-window p-4 flex flex-col justify-between gap-4">
-          <div class="aspect-[4/4.6] rounded-[12px] overflow-hidden bg-sand">
+        <div class="lg:col-span-5 stage-window p-5 flex flex-col justify-between gap-4">
+          <div class="aspect-[16/10] rounded-[12px] overflow-hidden bg-sand">
             <img
               src={withBase(byId['acoustics'].image)}
               alt={byId['acoustics'].imageCaption}
@@ -258,32 +259,29 @@ const becxPhotos = [
               class="w-full h-full object-cover arch-photo"
             />
           </div>
+          <div class="p-4 rounded-[12px] bg-[#F3F6FA] text-[13px] text-ink-sec leading-[1.75]">
+            <span class="font-medium text-ink">实验室值与现场实测差异：</span>
+            轻质隔墙实验室 STC/Rw 值基于理想边界测得；现场施工中吊顶通槽、门缝密封及管线穿墙等侧向传声路径，常致实测隔声衰减 10–15 dB，需通过 1 级声级计与标准声源现场实测核验真实声学性能。
+          </div>
           <div class="text-[12px] text-ink-mute leading-relaxed">
             {byId['acoustics'].standards.join(' · ')}
           </div>
         </div>
 
-        <div class="lg:col-span-8 stage-window p-6 sm:p-7 flex flex-col justify-between gap-5">
-          <div class="p-4 rounded-[12px] bg-[#F3F6FA]">
-            <h3 class="text-[16px] font-semibold text-ink">实验室隔声值与现场实测值的工程差异</h3>
-            <p class="text-[13.5px] text-ink-sec leading-[1.78] mt-1.5">
-              轻质隔墙实验室 STC/Rw 值基于理想边界测得；现场施工中吊顶通槽、门缝密封及管线穿墙等侧向传声路径，常致实测隔声衰减 10–15 dB，需通过 1 级声级计与标准声源现场实测核验真实声学性能并定位漏声环节。
-            </p>
-          </div>
-
+        <div class="lg:col-span-7 stage-window p-6 sm:p-7 flex flex-col justify-between gap-5">
           <div class="divide-y divide-black/[0.06]">
             {byId['acoustics'].highlights.map((h, i) => (
-              <div class="py-4 flex items-start gap-4">
+              <div class:list={['flex items-start gap-4', i === 0 ? 'pb-5' : 'py-5']}>
                 <span class="font-mono-tech text-[12px] text-moss font-semibold mt-1 shrink-0">0{i + 1}</span>
                 <div>
-                  <h4 class="text-[16.5px] font-semibold text-ink">{h.title}</h4>
-                  <p class="text-[14px] text-ink-sec leading-[1.78] mt-1">{h.detail}</p>
+                  <h3 class="text-[17px] font-semibold text-ink">{h.title}</h3>
+                  <p class="text-[14px] text-ink-sec leading-[1.78] mt-1.5">{h.detail}</p>
                 </div>
               </div>
             ))}
           </div>
 
-          <div class="pt-3 border-t border-black/[0.06] text-[13.5px] text-ink-sec">
+          <div class="pt-4 border-t border-black/[0.06] text-[13.5px] text-ink-sec">
             <strong class="font-medium text-ink">标准交付成果：</strong>{byId['acoustics'].deliverables.join(' · ')}
           </div>
         </div>
@@ -337,7 +335,60 @@ const becxPhotos = [
     </div>
   </section>
 
-  <!-- ================= 07 · SIMULATION & MULTI-SYSTEM TECHNICAL COORDINATION ================= -->
+  <!-- ================= 07 · INDEPENDENT OPERATIONAL 7x24 IAQ MONITORING ================= -->
+  <section id="iaq-monitoring" class="scroll-mt-24 py-16 sm:py-22 bg-pure reveal">
+    <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
+      <SectionHeader
+        title={byId['iaq-monitoring'].title}
+        subtitle={byId['iaq-monitoring'].summary}
+      />
+
+      <div class="mt-9 stage-sky p-5 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <div class="lg:col-span-5 stage-window p-5 flex flex-col justify-between gap-4">
+          <div class="aspect-[16/10] rounded-[12px] overflow-hidden bg-sand">
+            <img
+              src={withBase(byId['iaq-monitoring'].image)}
+              alt={byId['iaq-monitoring'].imageCaption}
+              loading="lazy"
+              class="w-full h-full object-cover arch-photo"
+            />
+          </div>
+          <div class="p-4 rounded-[12px] bg-[#F4F8FC] text-[13px] text-ink-sec leading-[1.75]">
+            <span class="font-medium text-ink">与竣工检测的边界区分：</span>
+            7×24 实时监测服务于空间投入运营后的长期空气透明与新风调控，面向 RESET Air、WELL A08 持续监测、LEED O+M 与企业 ESG 披露，独立于 LEED 竣工单次采样检测。
+          </div>
+          <div class="text-[12px] text-ink-mute leading-relaxed">
+            {byId['iaq-monitoring'].standards.join(' · ')}
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 stage-window p-6 sm:p-7 flex flex-col justify-between gap-6">
+          <div class="divide-y divide-black/[0.06]">
+            {byId['iaq-monitoring'].highlights.map((h, i) => (
+              <div class:list={['flex items-start gap-4', i === 0 ? 'pb-5' : 'py-5']}>
+                <span class="font-mono-tech text-[12px] text-moss font-semibold mt-1 shrink-0">0{i + 1}</span>
+                <div>
+                  <h3 class="text-[17px] font-semibold text-ink">{h.title}</h3>
+                  <p class="text-[14px] text-ink-sec leading-[1.78] mt-1.5">{h.detail}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div class="pt-4 border-t border-black/[0.06] flex flex-wrap items-center justify-between gap-3 text-[13.5px]">
+            <span class="text-ink-sec">
+              <strong class="font-medium text-ink">标准交付件：</strong>{byId['iaq-monitoring'].deliverables.join(' · ')}
+            </span>
+            <a href={withBase('/projects/hk-iaq-monitoring')} class="font-medium text-moss hover:text-ink shrink-0">
+              实证：香港 11 台 IAQ 监测 →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 08 · SIMULATION & MULTI-SYSTEM TECHNICAL COORDINATION ================= -->
   <section id="simulation-advisory" class="scroll-mt-24 py-16 sm:py-24 bg-pure reveal">
     <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
       <SectionHeader

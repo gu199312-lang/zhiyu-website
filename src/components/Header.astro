@@ -22,36 +22,52 @@ function isActive(href: string, current: string): boolean {
 }
 ---
 
-<header class="fixed top-4 sm:top-5 inset-x-0 z-40 px-4 pointer-events-none">
-  <div
-    id="nav-pill"
-    data-transparent-hero={transparentHero ? 'true' : 'false'}
-    class:list={[
-      'pointer-events-auto max-w-[690px] mx-auto h-[52px] pl-4 pr-[7px] rounded-full grid grid-cols-[1fr_auto] md:grid-cols-[1fr_auto_1fr] items-center gap-3 transition-all duration-300',
-      transparentHero ? 'glass-nav-dark text-white' : 'glass-nav-light text-ink',
-    ]}
-  >
-    <!-- Left: Balanced Brand Lockup -->
-    <a href={withBase('/')} class="justify-self-start flex items-center gap-2.5 shrink-0 group" aria-label={SITE.brandZh}>
+<header
+  id="site-header"
+  data-transparent-hero={transparentHero ? 'true' : 'false'}
+  class:list={[
+    'fixed top-0 inset-x-0 z-40 transition-all duration-300',
+    transparentHero ? 'arch-nav-dark text-white' : 'arch-nav-light text-ink',
+  ]}
+>
+  <div class="max-w-[1200px] mx-auto px-5 sm:px-8 h-[68px] flex items-center justify-between gap-6">
+    <!-- Left: Aligned Architectural Brand Lockup -->
+    <a href={withBase('/')} class="flex items-center gap-3 shrink-0 group" aria-label={SITE.brandZh}>
       <img
         id="nav-brand-mark"
         src={withBase('/images/brand-c-mark.png')}
         alt="智禹品牌标志"
-        width="24"
-        height="28"
+        width="26"
+        height="30"
         class:list={[
-          'h-[25px] w-auto object-contain transition-all duration-300',
+          'h-[27px] w-auto object-contain transition-all duration-300',
           transparentHero ? 'brightness-0 invert' : '',
         ]}
       />
-      <span class="flex items-baseline gap-1.5 leading-none">
-        <span class="text-[15px] font-semibold tracking-[0.04em]">智禹</span>
-        <span class="font-mono-tech text-[10px] tracking-[0.16em] uppercase opacity-65">ZHIYU</span>
+      <span class="flex items-center gap-2.5 leading-none">
+        <span class="text-[15.5px] font-semibold tracking-[0.04em]">智禹咨询</span>
+        <span
+          id="nav-brand-divider"
+          class:list={[
+            'hidden sm:inline-block h-3.5 w-[1px] transition-colors duration-300',
+            transparentHero ? 'bg-white/30' : 'bg-black/15',
+          ]}
+          aria-hidden="true"
+        ></span>
+        <span
+          id="nav-brand-en"
+          class:list={[
+            'hidden sm:inline font-mono-tech text-[10.5px] tracking-[0.16em] uppercase transition-colors duration-300',
+            transparentHero ? 'text-white/72' : 'text-ink-mute',
+          ]}
+        >
+          ZHIYU CONSULTING
+        </span>
       </span>
     </a>
 
-    <!-- Center: Mathematically Centered Pill-Indicator Nav -->
-    <nav class="hidden md:flex items-center gap-1 justify-self-center" aria-label="主导航">
+    <!-- Center: Full-Height Architectural Hairline Nav -->
+    <nav class="hidden md:flex items-center gap-7 lg:gap-8 h-full" aria-label="主导航">
       {navLinks.map((item) => {
         const active = isActive(item.href, currentPath);
         return (
@@ -60,32 +76,43 @@ function isActive(href: string, current: string): boolean {
             data-nav-item
             data-active={active ? 'true' : 'false'}
             class:list={[
-              'px-3.5 py-1.5 rounded-full text-[13.5px] font-medium transition-all duration-200 whitespace-nowrap',
+              'relative h-full inline-flex items-center text-[14px] font-medium transition-colors duration-200 whitespace-nowrap',
               transparentHero
                 ? active
-                  ? 'bg-white/18 text-white'
-                  : 'text-white/82 hover:text-white hover:bg-white/[0.08]'
+                  ? 'text-white'
+                  : 'text-white/78 hover:text-white'
                 : active
-                  ? 'bg-black/[0.06] text-ink'
-                  : 'text-ink/74 hover:text-ink hover:bg-black/[0.035]',
+                  ? 'text-ink'
+                  : 'text-ink/70 hover:text-ink',
             ]}
           >
-            {item.label}
+            <span>{item.label}</span>
+            <span
+              data-nav-indicator
+              class:list={[
+                'absolute left-0 right-0 bottom-0 h-[2px] transition-all duration-200',
+                active
+                  ? transparentHero
+                    ? 'bg-white opacity-100'
+                    : 'bg-moss opacity-100'
+                  : 'bg-transparent opacity-0',
+              ]}
+            ></span>
           </a>
         );
       })}
     </nav>
 
-    <!-- Right: Single Concentric Action Pill + Mobile Toggle -->
-    <div class="justify-self-end flex items-center">
+    <!-- Right: Refined Action Pill + Mobile Toggle -->
+    <div class="flex items-center gap-2 shrink-0">
       <a
         id="nav-cta-pill"
         href={withBase('/contact')}
         class:list={[
-          'hidden md:inline-flex items-center justify-center h-[38px] px-4.5 rounded-full text-[13px] font-medium transition-all duration-200 whitespace-nowrap',
+          'hidden md:inline-flex items-center justify-center h-[36px] px-4.5 rounded-full text-[13px] font-medium transition-all duration-200 whitespace-nowrap',
           transparentHero
-            ? 'bg-white text-[#151823] hover:bg-white/90 shadow-[0_2px_10px_rgba(0,0,0,0.12)]'
-            : 'bg-[#151823] text-white hover:bg-moss',
+            ? 'bg-white/14 hover:bg-white text-white hover:text-[#151823] border border-white/32 backdrop-blur-md'
+            : 'bg-[#151823] text-white hover:bg-moss border border-transparent',
         ]}
       >
         项目对接
@@ -95,7 +122,7 @@ function isActive(href: string, current: string): boolean {
         type="button"
         id="mobile-nav-toggle"
         class:list={[
-          'md:hidden inline-flex items-center justify-center w-[38px] h-[38px] rounded-full transition-colors cursor-pointer',
+          'md:hidden inline-flex items-center justify-center w-[40px] h-[40px] rounded-full transition-colors cursor-pointer',
           transparentHero ? 'text-white hover:bg-white/12' : 'text-ink hover:bg-black/[0.05]',
         ]}
         aria-label="打开导航菜单"
@@ -109,19 +136,19 @@ function isActive(href: string, current: string): boolean {
     </div>
   </div>
 
-  <!-- Floating Mobile Glass Drawer -->
+  <!-- Full-Width Mobile Drawer -->
   <div
     id="mobile-nav-drawer"
-    class="hidden md:hidden pointer-events-auto mt-2.5 max-w-[690px] mx-auto rounded-[24px] bg-white/95 backdrop-blur-xl shadow-[0_20px_42px_rgba(15,23,35,0.14)] border border-black/[0.06] p-4"
+    class="hidden md:hidden bg-white/96 backdrop-blur-xl border-b border-black/[0.08] shadow-[0_18px_36px_rgba(15,23,35,0.1)]"
   >
-    <nav class="flex flex-col gap-1" aria-label="移动端导航">
+    <nav class="max-w-[1200px] mx-auto px-5 py-4 flex flex-col gap-1" aria-label="移动端导航">
       {navLinks.map((item) => {
         const active = isActive(item.href, currentPath);
         return (
           <a
             href={withBase(item.href)}
             class:list={[
-              'px-4 py-3 rounded-[14px] text-[15px] flex items-center justify-between transition-colors',
+              'px-4 py-3 rounded-[12px] text-[15px] flex items-center justify-between transition-colors',
               active ? 'bg-black/[0.05] text-ink font-medium' : 'text-ink-sec hover:bg-black/[0.03] hover:text-ink',
             ]}
           >
@@ -130,7 +157,7 @@ function isActive(href: string, current: string): boolean {
           </a>
         );
       })}
-      <div class="pt-3 mt-2 border-t border-hairline flex items-center gap-2.5 px-1">
+      <div class="pt-3 mt-2 border-t border-hairline flex items-center gap-2.5">
         <a
           href={withBase('/about#credentials')}
           class="flex-1 text-center py-2.5 rounded-full border border-black/14 text-[13.5px] font-medium text-ink"
@@ -149,55 +176,78 @@ function isActive(href: string, current: string): boolean {
 </header>
 
 <script>
-  const navPill = document.getElementById('nav-pill');
+  const siteHeader = document.getElementById('site-header');
   const brandMark = document.getElementById('nav-brand-mark');
+  const brandDivider = document.getElementById('nav-brand-divider');
+  const brandEn = document.getElementById('nav-brand-en');
   const navItems = document.querySelectorAll<HTMLAnchorElement>('[data-nav-item]');
   const ctaPill = document.getElementById('nav-cta-pill');
   const toggleBtn = document.getElementById('mobile-nav-toggle');
   const drawer = document.getElementById('mobile-nav-drawer');
 
-  const isHeroAdaptive = navPill?.dataset.transparentHero === 'true';
+  const isHeroAdaptive = siteHeader?.dataset.transparentHero === 'true';
 
   function applySurface(mode: 'dark' | 'light') {
-    if (!navPill) return;
+    if (!siteHeader) return;
     const isDark = mode === 'dark';
 
-    navPill.classList.toggle('glass-nav-dark', isDark);
-    navPill.classList.toggle('text-white', isDark);
-    navPill.classList.toggle('glass-nav-light', !isDark);
-    navPill.classList.toggle('text-ink', !isDark);
+    siteHeader.classList.toggle('arch-nav-dark', isDark);
+    siteHeader.classList.toggle('text-white', isDark);
+    siteHeader.classList.toggle('arch-nav-light', !isDark);
+    siteHeader.classList.toggle('text-ink', !isDark);
 
     brandMark?.classList.toggle('brightness-0', isDark);
     brandMark?.classList.toggle('invert', isDark);
+
+    if (brandDivider) {
+      brandDivider.className = isDark
+        ? 'hidden sm:inline-block h-3.5 w-[1px] transition-colors duration-300 bg-white/30'
+        : 'hidden sm:inline-block h-3.5 w-[1px] transition-colors duration-300 bg-black/15';
+    }
+
+    if (brandEn) {
+      brandEn.className = isDark
+        ? 'hidden sm:inline font-mono-tech text-[10.5px] tracking-[0.16em] uppercase transition-colors duration-300 text-white/72'
+        : 'hidden sm:inline font-mono-tech text-[10.5px] tracking-[0.16em] uppercase transition-colors duration-300 text-ink-mute';
+    }
 
     navItems.forEach((el) => {
       const active = el.dataset.active === 'true';
       el.className = isDark
         ? active
-          ? 'px-3.5 py-1.5 rounded-full text-[13.5px] font-medium transition-all duration-200 whitespace-nowrap bg-white/18 text-white'
-          : 'px-3.5 py-1.5 rounded-full text-[13.5px] font-medium transition-all duration-200 whitespace-nowrap text-white/82 hover:text-white hover:bg-white/[0.08]'
+          ? 'relative h-full inline-flex items-center text-[14px] font-medium transition-colors duration-200 whitespace-nowrap text-white'
+          : 'relative h-full inline-flex items-center text-[14px] font-medium transition-colors duration-200 whitespace-nowrap text-white/78 hover:text-white'
         : active
-          ? 'px-3.5 py-1.5 rounded-full text-[13.5px] font-medium transition-all duration-200 whitespace-nowrap bg-black/[0.06] text-ink'
-          : 'px-3.5 py-1.5 rounded-full text-[13.5px] font-medium transition-all duration-200 whitespace-nowrap text-ink/74 hover:text-ink hover:bg-black/[0.035]';
+          ? 'relative h-full inline-flex items-center text-[14px] font-medium transition-colors duration-200 whitespace-nowrap text-ink'
+          : 'relative h-full inline-flex items-center text-[14px] font-medium transition-colors duration-200 whitespace-nowrap text-ink/70 hover:text-ink';
+
+      const ind = el.querySelector<HTMLElement>('[data-nav-indicator]');
+      if (ind) {
+        ind.className = active
+          ? isDark
+            ? 'absolute left-0 right-0 bottom-0 h-[2px] transition-all duration-200 bg-white opacity-100'
+            : 'absolute left-0 right-0 bottom-0 h-[2px] transition-all duration-200 bg-moss opacity-100'
+          : 'absolute left-0 right-0 bottom-0 h-[2px] transition-all duration-200 bg-transparent opacity-0';
+      }
     });
 
     if (ctaPill) {
       ctaPill.className = isDark
-        ? 'hidden md:inline-flex items-center justify-center h-[38px] px-4.5 rounded-full text-[13px] font-medium transition-all duration-200 whitespace-nowrap bg-white text-[#151823] hover:bg-white/90 shadow-[0_2px_10px_rgba(0,0,0,0.12)]'
-        : 'hidden md:inline-flex items-center justify-center h-[38px] px-4.5 rounded-full text-[13px] font-medium transition-all duration-200 whitespace-nowrap bg-[#151823] text-white hover:bg-moss';
+        ? 'hidden md:inline-flex items-center justify-center h-[36px] px-4.5 rounded-full text-[13px] font-medium transition-all duration-200 whitespace-nowrap bg-white/14 hover:bg-white text-white hover:text-[#151823] border border-white/32 backdrop-blur-md'
+        : 'hidden md:inline-flex items-center justify-center h-[36px] px-4.5 rounded-full text-[13px] font-medium transition-all duration-200 whitespace-nowrap bg-[#151823] text-white hover:bg-moss border border-transparent';
     }
 
     if (toggleBtn) {
       toggleBtn.className = isDark
-        ? 'md:hidden inline-flex items-center justify-center w-[38px] h-[38px] rounded-full transition-colors cursor-pointer text-white hover:bg-white/12'
-        : 'md:hidden inline-flex items-center justify-center w-[38px] h-[38px] rounded-full transition-colors cursor-pointer text-ink hover:bg-black/[0.05]';
+        ? 'md:hidden inline-flex items-center justify-center w-[40px] h-[40px] rounded-full transition-colors cursor-pointer text-white hover:bg-white/12'
+        : 'md:hidden inline-flex items-center justify-center w-[40px] h-[40px] rounded-full transition-colors cursor-pointer text-ink hover:bg-black/[0.05]';
     }
   }
 
   function syncNavbar() {
     if (!isHeroAdaptive) return;
     const heroEl = document.querySelector<HTMLElement>('[data-fullbleed-hero]');
-    const threshold = heroEl ? heroEl.offsetHeight - 76 : 460;
+    const threshold = heroEl ? Math.max(80, heroEl.offsetHeight - 88) : 460;
     const drawerOpen = drawer && !drawer.classList.contains('hidden');
     applySurface(window.scrollY > threshold || drawerOpen ? 'light' : 'dark');
   }

@@ -8,7 +8,7 @@ export type ProjectSector =
 
 export type ProjectServiceTag =
   | 'WELL 官方 PV / 预检'
-  | 'LEED 空气检测与 IAQ 监测'
+  | '7×24 空气实时监测'
   | 'Cx / BECx 与外围护诊断'
   | '多体系技术与性能支持';
 
@@ -238,15 +238,15 @@ export const PROJECTS: ProjectItem[] = [
     city: '香港 · 甲级办公空间',
     region: '香港',
     sector: '金融与跨国办公',
-    serviceTag: 'LEED 空气检测与 IAQ 监测',
+    serviceTag: '7×24 空气实时监测',
     certifications: ['7×24 持续监测', '11 台终端 · 6 项指标'],
     area: '跨国企业甲级办公空间',
     year: '2023 年投运',
     roleSummary: '布设 11 台连续监测终端，7×24 实时追踪 6 项核心空气参数并接入公区大屏公开与云端留存',
     featured: false,
     hasDetailPage: true,
-    image: '/images/case-hk-iaq-office.webp',
-    imageAlt: '现代甲级写字楼健康办公与大堂空间',
+    image: '/images/case-hk-iaq-monitoring.webp',
+    imageAlt: '香港甲级办公空间 7×24 IAQ 连续监测终端实景',
     overview:
       '针对跨国企业员工对办公室内空气透明度的持续关注，智禹于 2023 年在香港甲级办公空间落地 11 台 IAQ 连续监测终端，构建集感知采集、大屏公开与云端趋势管理于一体的长期室内空气质量监测体系。',
     scopeItems: [
@@ -372,6 +372,8 @@ export const PROJECTS: ProjectItem[] = [
     roleSummary: '高端住宅项目 WELL 空气质量与饮用水质预检测（Pre-PV）',
     featured: false,
     hasDetailPage: false,
+    image: '/images/case-st-georges.webp',
+    imageAlt: '香港加多利山低密健康住宅建筑外景',
   },
   {
     slug: 'hang-seng-bank',
@@ -385,6 +387,8 @@ export const PROJECTS: ProjectItem[] = [
     roleSummary: '区域领先银行机构办公空间健康与绿色建筑性能技术支持',
     featured: false,
     hasDetailPage: false,
+    image: '/images/case-hang-seng.webp',
+    imageAlt: '香港中环恒生银行总行大厦建筑实拍',
   },
   {
     slug: 'ubs-shanghai',
@@ -398,6 +402,8 @@ export const PROJECTS: ProjectItem[] = [
     roleSummary: '国际金融机构上海总部办公环境品质与认证技术协同实践',
     featured: false,
     hasDetailPage: false,
+    image: '/images/case-ubs-shanghai.webp',
+    imageAlt: '瑞银上海办公机构标识立面实景',
   },
   {
     slug: 'linkedin-china',
@@ -411,6 +417,8 @@ export const PROJECTS: ProjectItem[] = [
     roleSummary: '跨国科技企业中国区办公空间健康环境验证与技术支持',
     featured: false,
     hasDetailPage: false,
+    image: '/images/case-linkedin-china.webp',
+    imageAlt: '领英中国办公空间前台接待区实景',
   },
   {
     slug: 'hks-shanghai',
@@ -424,6 +432,8 @@ export const PROJECTS: ProjectItem[] = [
     roleSummary: '国际知名建筑设计事务所自用办公空间可持续性能验证实践',
     featured: false,
     hasDetailPage: false,
+    image: '/images/case-hks-shanghai.webp',
+    imageAlt: '现代建筑设计事务所上海办公空间实景',
   },
   {
     slug: 'msd-china',
@@ -437,6 +447,8 @@ export const PROJECTS: ProjectItem[] = [
     roleSummary: '跨国医药生命科学企业办公与环境品质验证技术支持',
     featured: false,
     hasDetailPage: false,
+    image: '/images/case-msd-china.webp',
+    imageAlt: '默沙东中国总部办公大楼建筑外观',
   },
   {
     slug: 'landsea-hongqiao',
@@ -450,6 +462,8 @@ export const PROJECTS: ProjectItem[] = [
     roleSummary: '上海绿色科技健康住宅建筑物理与环境性能验证支持',
     featured: false,
     hasDetailPage: false,
+    image: '/images/case-landsea-hongqiao.webp',
+    imageAlt: '上海虹桥绿色科技低密健康住宅建筑外景',
   },
   {
     slug: 'sino-ocean-zhongshan',
@@ -463,6 +477,8 @@ export const PROJECTS: ProjectItem[] = [
     roleSummary: '大型住宅社区绿色与健康人居环境性能技术支持实践',
     featured: false,
     hasDetailPage: false,
+    image: '/images/case-sino-ocean-zhongshan.webp',
+    imageAlt: '广东中山当代健康住宅社区庭院实景',
   },
   {
     slug: 'ikea-xuhui-shanghai',
@@ -476,6 +492,8 @@ export const PROJECTS: ProjectItem[] = [
     roleSummary: '大型零售商业空间室内环境品质与可持续改造技术支持',
     featured: false,
     hasDetailPage: false,
+    image: '/images/case-ikea-xuhui.webp',
+    imageAlt: '现代北欧风商业中庭自然采光焕新空间',
   },
 ];
 
@@ -490,7 +508,7 @@ export const ALL_SECTORS: ProjectSector[] = [
 
 export const ALL_SERVICE_TAGS: ProjectServiceTag[] = [
   'WELL 官方 PV / 预检',
-  'LEED 空气检测与 IAQ 监测',
+  '7×24 空气实时监测',
   'Cx / BECx 与外围护诊断',
   '多体系技术与性能支持',
 ];

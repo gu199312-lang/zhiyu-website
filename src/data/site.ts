@@ -74,10 +74,10 @@ export const KPI_ITEMS: KpiItem[] = [
     accent: 'champagne',
   },
   {
-    value: '7',
+    value: '8',
     unit: '大专项',
     label: '验证与技术能力',
-    detail: 'WELL 五维 · LEED 空气 · LCA · Cx/BECx · 声学 · 建材 · 物理模拟',
+    detail: 'WELL 五维 · LEED 空气 · LCA · Cx/BECx · 声学 · 建材 · 7×24 监测 · 物理模拟',
     accent: 'moss',
   },
   {
